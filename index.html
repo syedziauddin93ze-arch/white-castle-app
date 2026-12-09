@@ -396,6 +396,10 @@ html.h3d .link-btn{background:rgba(255,248,236,.9);border-radius:22px;box-shadow
 .stag::after{content:'';position:absolute;left:50%;bottom:-7px;width:2px;height:7px;margin-left:-1px;background:#8A5A12}
 .stag .sc{min-width:17px;height:17px;border-radius:9px;background:#3B2308;color:#FFE8A8;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;font-size:10px}
 .stag:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.stag.dn::after{display:none}
+.stag.dn{transform-origin:50% 0;height:17px;padding:0 2px 0 14px;font-size:9.5px;border-radius:4px}
+.stag.dn::before{inset:-6px -6px}
+.stag.dn .sc{min-width:13px;height:13px;border-radius:7px;font-size:8.5px;padding:0 3px}
 .srail{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:100%;max-width:420px;z-index:8;display:flex;gap:8px;overflow-x:auto;padding:4px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .srail::-webkit-scrollbar{display:none}
 .srail[hidden]{display:none}
@@ -2036,6 +2040,26 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       '</svg>';
   }
 
+  // small-items drawer (apothecary wall): wooden front with an inspection window that fills with the contents, brass name plate and knob
+  function drawerSVG(it, u, extra) {
+    var c = it.color, sh = shade(c, -30), dk = shade(c, -45);
+    return svgOpen(it, extra, '0 0 100 130') +
+      '<defs>' +
+      '<linearGradient id="dw' + u + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#B98A55"/><stop offset=".5" stop-color="#9A6D3E"/><stop offset="1" stop-color="#6E4A26"/></linearGradient>' +
+      '<linearGradient id="gr' + u + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="' + c + '"/><stop offset="1" stop-color="' + sh + '"/></linearGradient>' +
+      '<clipPath id="ck' + u + '"><rect x="16" y="26" width="68" height="96" rx="4"/></clipPath>' +
+      '</defs>' +
+      '<ellipse cx="50" cy="126" rx="42" ry="4" fill="#000" opacity=".35"/>' +
+      '<rect x="6" y="14" width="88" height="110" rx="7" fill="url(#dw' + u + ')" stroke="#4A3018" stroke-width="2"/>' +
+      '<rect x="14" y="24" width="72" height="100" rx="5" fill="#2A1C10"/>' +
+      '<g clip-path="url(#ck' + u + ')"><g class="lvl" data-role="grain"><path d="M12 30 Q20 24 28 28 T44 28 T60 28 T76 28 T92 28 V124 H12 Z" fill="url(#gr' + u + ')"/>' + dots(7, 16, dk, 16, 84, 34, 120, 1) + '</g></g>' +
+      '<rect x="16" y="26" width="68" height="96" rx="4" fill="#fff" opacity=".1"/>' +
+      '<rect x="20" y="52" width="60" height="26" rx="3" fill="#E0B24A" stroke="#7A5412" stroke-width="1.4"/>' +
+      plate(22, 54, 56, 22, it.name, 8.5) +
+      '<circle cx="50" cy="104" r="5" fill="#E0B24A" stroke="#7A5412" stroke-width="1.4"/>' +
+      '</svg>';
+  }
+
   function tinSVG(it, u, extra) {
     var c = it.color;
     return svgOpen(it, extra, '0 0 100 130') +
@@ -2291,8 +2315,9 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
   }
 
   function buildSVG(it, u, extra) {
+    if (it.group === 'small' && it.type !== 'bag') return drawerSVG(it, u, extra);
     switch (it.type) {
-      case 'jar': return jarSVG(it, u, extra);
+      case 'jar': return it.group === 'small' ? drawerSVG(it, u, extra) : jarSVG(it, u, extra);
       case 'tin': return tinSVG(it, u, extra);
       case 'eggs': return eggsSVG(it, u, extra);
       case 'meat': return meatSVG(it, u, extra);
@@ -2321,6 +2346,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (m) m.style.transform = 'scale(1,' + s.toFixed(3) + ')';
       svg.classList.toggle('spilling', over > 0);
     }
+    if (it.group === 'small' && it.type !== 'bag') { var gd = role('grain'); if (gd) gd.style.transform = 'translateY(' + (96 * (1 - ratio)).toFixed(2) + 'px)'; return; }
     switch (it.type) {
       case 'jar':
         var g = role('grain');
@@ -2480,7 +2506,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
 
   function capNote(it, a) {
     var t;
-    if (it.type === 'jar') t = 'Jar holds ' + it.cap + ' g. Low below ' + it.low + ' g.';
+    if (it.group === 'small') t = 'Drawer holds ' + it.cap + ' g. Low below ' + it.low + ' g.';
+    else if (it.type === 'jar') t = 'Jar holds ' + it.cap + ' g. Low below ' + it.low + ' g.';
     else if (it.type === 'tin') t = 'Tin holds ' + it.cap + ' g. Low below ' + it.low + ' g.';
     else if (it.type === 'eggs') t = 'Tray of 30. Low at ' + it.low + ' eggs.';
     else if (it.type === 'meat') t = 'One pack is 1000 g. Low below ' + fracStr(it.low) + ' pack.';
@@ -2627,7 +2654,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
   (function () {
     var scene, camera, renderer, canvas, host, lantern, lampLight, roomG, objs = [], byItem = {}, hits = [], hitsF = [], zonePts = {}, homeHits = [];
     var dirty = true, lastRender = 0, lastTs = 0, cw = 0, ch = 0, M = {}, G = {}, texCache = {}, labels = [], raycaster, ndc, inputDone = false;
-    var BASEZ = 1.2, EYE = 1.55, LOWQ = !!window.WCMOBILE;
+    var BASEZ = 1.5, EYE = 1.55, LOWQ = !!window.WCMOBILE;
     var D2R = Math.PI / 180;
 
     function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -3009,7 +3036,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     // kraft paper name label: ONE font size per container class; the text only shrinks when a single word would not fit; two lines at most
     var PPM = 2600;
     function kraftBG(x, W, H) {
-      var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#E4C896'); g.addColorStop(1, '#CFAE74');
+      var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F0DBAA'); g.addColorStop(1, '#DDBE86');
       x.fillStyle = g; rrect(x, 2, 2, W - 4, H - 4, Math.round(H * .08)); x.fill();
       var i, r = rnd(W + H);
       for (i = 0; i < 220; i++) { x.fillStyle = 'rgba(' + (r() > .5 ? '120,84,40' : '255,240,200') + ',' + (.05 + r() * .09).toFixed(2) + ')'; x.fillRect(r() * W, r() * H, 1 + r() * 7, 1); }
@@ -3027,9 +3054,9 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         var wide = false; lines.forEach(function (l) { if (x.measureText(l).width > maxW) wide = true; });
         if (lines.length <= 2 && !wide && fs * lines.length * 1.1 < H * .76) break;
       }
-      x.fillStyle = '#3A210A'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = '#220E02'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = Math.max(1.5, fs * .06); x.strokeStyle = '#220E02';
       var y0 = H / 2 - (lines.length - 1) * fs * .55;
-      lines.forEach(function (l, i) { x.fillText(l, W / 2, y0 + i * fs * 1.1 + fs * .04); });
+      lines.forEach(function (l, i) { x.strokeText(l, W / 2, y0 + i * fs * 1.1 + fs * .04); x.fillText(l, W / 2, y0 + i * fs * 1.1 + fs * .04); });
     }
     // physical label size w x h (metres) and the class font size fm (metres): same class = same type size, whatever the item
     function labelMat(it, w, h, fm) {
@@ -3085,7 +3112,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var it = obj.it, low = isLow(it), txt = tkText(it);
       if (!obj.awake) {   // baked far view: only remember that the zone's atlas is out of date
         var fk = txt + (low ? '!' : '') + Math.round(Math.min(2, obj.ratio()) * 60);
-        if (obj.farKey !== fk) { obj.farKey = fk; var zf = zones[it.group]; if (zf && zf.far) zf.far.dirty = true; }
+        if (obj.farKey !== fk) { obj.farKey = fk; var zf = zones[it.place === 'fridge' ? zoneOf(fgOf(it)) : it.group]; if (zf && zf.far) zf.far.dirty = true; }
         return;
       }
       var k = txt + (low ? '!' : '') + TKF;
@@ -3352,13 +3379,29 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function jarGeo(r, h, hb, lo) {
       var key = r.toFixed(4) + '|' + h.toFixed(4) + (lo ? 'l' : 'h'); if (JGC[key]) return JGC[key];
       if (lo) return (JGC[key] = lathe(thick([[0, 0], [r * .88, 0], [r * .99, h * .05], [r * 1.0, h * .15], [r * 1.0, hb - h * .03], [r * .93, hb + h * .03], [r * .8, hb + h * .08], [r * .74, h * .9], [r * .78, h * .94], [r * .74, h * .96], [r * .8, h * .985]], r * .055, h * .07), 22));
-      var th = [[r * .8, h * .915], [r * .745, h * .93], [r * .78, h * .942], [r * .745, h * .955], [r * .78, h * .966]];
-      var pts = [[0, 0], [r * .74, 0], [r * .87, h * .006], [r * .95, h * .025], [r * .99, h * .055], [r * 1.0, h * .12], [r * 1.008, h * .4], [r * 1.0, hb - h * .03], [r * .975, hb], [r * .93, hb + h * .03], [r * .85, hb + h * .06], [r * .77, hb + h * .09], [r * .735, h * .905]].concat(th).concat([[r * .8, h * .978], [r * .77, h * .99]]);
-      return (JGC[key] = lathe(thick(pts, r * .055, h * .07), 40));
+      // moulded heavy base with a ring and a groove, thick wall (visible at the rim), threaded neck with three thread rings
+      var th = [[r * .8, h * .912], [r * .757, h * .92], [r * .8, h * .929], [r * .757, h * .938], [r * .8, h * .947], [r * .757, h * .956], [r * .8, h * .965]];
+      var pts = [[0, 0], [r * .72, 0], [r * .9, h * .003], [r * 1.025, h * .012], [r * 1.04, h * .03], [r * 1.03, h * .046], [r * .985, h * .058], [r * .992, h * .072], [r * 1.0, h * .12], [r * 1.008, h * .4], [r * 1.0, hb - h * .03], [r * .975, hb], [r * .93, hb + h * .03], [r * .85, hb + h * .06], [r * .77, hb + h * .09], [r * .735, h * .905]].concat(th).concat([[r * .82, h * .975], [r * .84, h * .988], [r * .79, h * .995]]);
+      return (JGC[key] = lathe(thick(pts, r * .075, h * .085), 40));
+    }
+    // medium-detail version used by the merged (far) batch: same silhouette, thick wall and base ring, 12 segments, no thread rings (the lid hides them)
+    var JFC = {};
+    function jarFarGeo(r, h, hb) {
+      var key = r.toFixed(4) + '|' + h.toFixed(4); if (JFC[key]) return JFC[key];
+      var pts = [[0, 0], [r * .76, 0], [r * .93, h * .006], [r * 1.035, h * .02], [r * 1.035, h * .045], [r * .99, h * .06], [r * 1.0, h * .1], [r * 1.005, hb - h * .02], [r * .93, hb + h * .035], [r * .8, hb + h * .08], [r * .765, h * .9], [r * .8, h * .95], [r * .78, h * .985]];
+      return (JFC[key] = lathe(thick(pts, r * .075, h * .085), 12));
+    }
+    var JLF = {};
+    function lidFarGeo(r, h) {
+      var key = r.toFixed(4) + '|' + h.toFixed(4); if (JLF[key]) return JLF[key];
+      var lr = r * .83, y0 = h * .935, lh = h * .085;
+      var g = lathe([[0, y0 + lh], [lr * .55, y0 + lh], [lr * .62, y0 + lh * .93], [lr, y0 + lh * .86], [lr * 1.01, y0 + lh * .5], [lr, y0], [lr * .9, y0 + lh * .05]], 12);
+      var kr = lr * .24, kh = lh * .95, kn = lathe([[0, y0 + lh + kh], [kr * .7, y0 + lh + kh * .94], [kr, y0 + lh + kh * .6], [kr * .75, y0 + lh * .98], [0, y0 + lh * .98]], 8);
+      return (JLF[key] = mergeGeos([{ g: g, m: new THREE.Matrix4(), c: new THREE.Color(1, 1, 1) }, { g: kn, m: new THREE.Matrix4(), c: new THREE.Color(.82, .78, .72) }]));
     }
     function lidGeo(r, h, col, lo) {
       var key = r.toFixed(4) + '|' + h.toFixed(4) + col + (lo ? 'l' : 'h'); if (LGC[key]) return LGC[key];
-      if (lo) { var lr0 = r * .83, y00 = h * .935, lh0 = h * .085, pl = [[0, y00 + lh0], [lr0 * .9, y00 + lh0 * .92], [lr0, y00 + lh0 * .8], [lr0, y00 + lh0 * .05], [lr0 * .9, y00 + lh0 * .08]]; var gl = new THREE.LatheGeometry(pl.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 20); return (LGC[key] = mergeGeos([{ g: gl, m: new THREE.Matrix4(), c: new THREE.Color(col) }])); }
+      if (lo) { var lr0 = r * .83, y00 = h * .935, lh0 = h * .085, pl = [[0, y00 + lh0], [lr0 * .9, y00 + lh0 * .92], [lr0, y00 + lh0 * .8], [lr0, y00 + lh0 * .05], [lr0 * .9, y00 + lh0 * .08]]; var gl = new THREE.LatheGeometry(pl.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 20), kr0 = lr0 * .24, kn0 = new THREE.LatheGeometry([[0, y00 + lh0 * 1.95], [kr0 * .7, y00 + lh0 * 1.9], [kr0, y00 + lh0 * 1.55], [kr0 * .75, y00 + lh0 * .98], [0, y00 + lh0 * .98]].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 8); return (LGC[key] = mergeGeos([{ g: gl, m: new THREE.Matrix4(), c: new THREE.Color(col) }, { g: kn0, m: new THREE.Matrix4(), c: new THREE.Color(col).multiplyScalar(.85) }])); }
       var lr = r * .83, y0 = h * .935, lh = h * .085, c = new THREE.Color(col), parts = [];
       var pts = [[0, y0 + lh], [lr * .6, y0 + lh], [lr * .66, y0 + lh * .96], [lr * .78, y0 + lh * .94], [lr * .96, y0 + lh * .9], [lr, y0 + lh * .82], [lr * 1.0, y0 + lh * .1], [lr * .98, y0], [lr * .9, y0 + lh * .08]];
       var g = new THREE.LatheGeometry(pts.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 36), pa = g.attributes.position, i;
@@ -3366,22 +3409,24 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       g.computeVertexNormals();
       parts.push({ g: g, m: new THREE.Matrix4(), c: c });
       var ring = new THREE.TorusGeometry(lr * .52, lh * .06, 4, 24); parts.push({ g: ring, m: mat4(0, y0 + lh * 1.0, 0, Math.PI / 2, 0, 0), c: c.clone().multiplyScalar(1.1) });
+      var kr = lr * .24, kh = lh * .95, kn = new THREE.LatheGeometry([[0, y0 + lh + kh], [kr * .62, y0 + lh + kh * .96], [kr * .94, y0 + lh + kh * .8], [kr, y0 + lh + kh * .5], [kr * .8, y0 + lh * 1.05], [kr * .55, y0 + lh * .98], [0, y0 + lh * .98]].map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 14);
+      parts.push({ g: kn, m: new THREE.Matrix4(), c: c.clone().multiplyScalar(.82) });
       return (LGC[key] = mergeGeos(parts));
     }
     var JSEAL = null, SEALG = {};
     function sealGeo(r, h, lo) { var k = r.toFixed(4) + h.toFixed(4) + (lo ? 'l' : 'h'); return SEALG[k] || (SEALG[k] = new THREE.TorusGeometry(r * .8, h * .014, lo ? 4 : 6, lo ? 20 : 36)); }
-    function lidColor(it) { var q = hash(it.id) % 20; return q < 11 ? 0xC9962E : q < 15 ? 0x2B2724 : q < 18 ? 0xC4C7CA : 0xB8662E; }
+    function lidColor(it) { var q = hash(it.id) % 20; return q < 8 ? 0xC9962E : q < 12 ? 0x2B2724 : q < 15 ? 0xC4C7CA : q < 17 ? 0xB8662E : 0x8A5A2E; }
     function jarGlassMat() {
       if (M.jarGlass) return M.jarGlass;
       var P = THREE, c = cv(128, 128), x = c.getContext('2d'), r = rnd(3), i;
       x.fillStyle = 'rgb(16,16,16)'; x.fillRect(0, 0, 128, 128);
       for (i = 0; i < 9; i++) { var cx = r() * 128, cy = 20 + r() * 88, g = x.createRadialGradient(cx, cy, 0, cx, cy, 6 + r() * 9); g.addColorStop(0, 'rgba(120,120,120,.55)'); g.addColorStop(1, 'rgba(120,120,120,0)'); x.fillStyle = g; x.fillRect(cx - 18, cy - 18, 36, 36); }
       for (i = 0; i < 4; i++) { x.strokeStyle = 'rgba(100,100,100,.25)'; x.lineWidth = 2 + r() * 3; x.beginPath(); var sx = r() * 128; x.moveTo(sx, 0); x.quadraticCurveTo(sx + 20, 64, sx - 10, 128); x.stroke(); }
-      var m = M.jarGlass = new P.MeshPhysicalMaterial({ transparent: true, opacity: .2, roughness: 1, roughnessMap: ctex(c, [2, 1], true), metalness: 0, reflectivity: .8, clearcoat: .6, clearcoatRoughness: .08, depthWrite: false, side: P.DoubleSide, envMapIntensity: 1.5 });
+      var m = M.jarGlass = new P.MeshPhysicalMaterial({ transparent: true, opacity: .27, roughness: 1, roughnessMap: ctex(c, [2, 1], true), metalness: 0, reflectivity: .8, clearcoat: .6, clearcoatRoughness: .08, depthWrite: false, side: P.DoubleSide, envMapIntensity: 1.5 });
       m.color.set(0xDDF2EE).convertSRGBToLinear(); m.userData.env = 'glass';
       m.onBeforeCompile = function (sh) {
         sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>',
-          'float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.2);\n gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.36,0.62,0.55) * (0.55 + 0.45 * length(gl_FragColor.rgb)), fr * 0.5);\n gl_FragColor.a = clamp(gl_FragColor.a * (0.6 + 2.6 * fr), 0.0, 0.85);\n#include <dithering_fragment>');
+          'float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 1.8);\n gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.42,0.78,0.7) * (0.6 + 0.5 * length(gl_FragColor.rgb)), fr * 0.62);\n gl_FragColor.a = clamp(gl_FragColor.a * (0.7 + 3.4 * fr), 0.0, 0.92);\n#include <dithering_fragment>');
       };
       return m;
     }
@@ -3397,7 +3442,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function lodStep(now) {
       if (now - lodT < 200 || !camera) return; lodT = now;
       var i, o, cands = [], builds = 0;
-      if (LOWQ) { for (i = 0; i < objs.length; i++) if (objs[i].det) jarDetail(objs[i], false); return; }
+      if (window.WCQ < 1) { for (i = 0; i < objs.length; i++) if (objs[i].det) jarDetail(objs[i], false); return; }
       camera.updateMatrixWorld(true); _pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
       var lim = Z.on ? 1.9 : 1.1;
       for (i = 0; i < objs.length; i++) {
@@ -3409,13 +3454,16 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       }
       cands.sort(function (a, b) { return a.d - b.d; });
       for (i = 0; i < cands.length; i++) {
-        if (i < JD.max) { if ((!cands[i].o.det || !cands[i].o.det.g.visible) && builds < 5) { jarDetail(cands[i].o, true); builds++; dirty = true; } }
-        else if (cands[i].o.det) jarDetail(cands[i].o, false);
+        if (i < JD.max) { if (LOWQ) { if (cands[i].o.geoLOD !== 'h') { jarShape(cands[i].o, true); dirty = true; } } else if ((!cands[i].o.det || !cands[i].o.det.g.visible) && builds < 5) { jarDetail(cands[i].o, true); builds++; dirty = true; } }
+        else if (LOWQ) jarShape(cands[i].o, false); else if (cands[i].o.det) jarDetail(cands[i].o, false);
       }
     }
-    function jarDetail(o, on) {
+    function jarShape(o, on) {
       var hi = on ? 'h' : 'l';
       if (o.geoLOD !== hi && o.glass) { o.geoLOD = hi; o.glass.geometry = jarGeo(o.jr, o.jh, o.jhb, !on); o.lid.geometry = lidGeo(o.jr, o.jh, lidColor(o.it), !on); o.seal.geometry = sealGeo(o.jr, o.jh, !on); }
+    }
+    function jarDetail(o, on) {
+      jarShape(o, on);
       if (!on) { if (o.det && o.det.g.visible) { o.det.g.visible = false; JD.count--; } return; }
       if (o.det) { if (!o.det.g.visible) { o.det.g.visible = true; JD.count++; o.applyDet(); } return; }
       var K = o.K, r = o.jr, h = o.jh, hb = o.jhb, geo = grainGeo(K.geo), small = r < .08, kN = small ? .55 : 1, rr = rnd(hash(o.it.id) % 9973 + 11), i;
@@ -3454,9 +3502,24 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       o.det = det; o.g.add(det.g); JD.count++; det.g.visible = true;
       o.applyDet();
     }
+    // jar size by need (radius, height in metres): big wide jars for rice / flour / atta, medium for dals and grains, small for spices and seeds, tiny apothecary jars for the smallest, tall narrow for pasta and the like
+    function jarSize(it) {
+      var cap = it.cap, nm = (it.id + ' ' + it.name).toLowerCase(), hv = (hash(it.id + 'js') % 1000) / 1000, r, h;
+      if (cap >= 2000) { r = .062; h = .185; }
+      else if (cap >= 1000) { r = .05; h = .156; }
+      else if (cap >= 500) { r = .045; h = .138; }
+      else if (cap >= 300) { r = .041; h = .122; }
+      else if (cap >= 150) { r = .037; h = .108; }
+      else if (cap >= 60) { r = .033; h = .096; }
+      else { r = .028; h = .078; }
+      if (cap >= 500 && /rice|atta|flour|maida|besan|sooji|rava|sugar|oats|poha|wheat/.test(nm)) { r *= 1.12; h *= 1.05; }
+      if (cap >= 150 && /pasta|spaghetti|vermicelli|noodle|macaroni|papad|breadstick|rose ?water|essence/.test(nm)) { r *= .82; h *= 1.28; }
+      if (cap <= 150 && /saffron|hing|asafoetida|vanilla|musk|edible|mace|nutmeg|cardamom|clove/.test(nm)) { r *= .86; h *= .9; }
+      return [r * (.97 + hv * .06), h * (.96 + hv * .08)];
+    }
     function buildJar(it) {
-      var small = !!it.small, f = clamp(Math.cbrt(it.cap / (small ? 150 : 1000)), .9, 1.12);
-      var r = (small ? .04 : .046) * f * FSC, h = (small ? .115 : .15) * f * FSC, hb = h * .8, g = new THREE.Group(), obj = { it: it, g: g };
+      var small = !!it.small, sz = jarSize(it);
+      var r = sz[0] * FSC, h = sz[1] * FSC, hb = h * .8, g = new THREE.Group(), obj = { it: it, g: g };
       var K = contentFor(it), fm = contentMat(it, K, lazyNow ? { map: null, bump: null } : contentTex(it, K)), lumpy = !(K.kind === 'powder' || K.kind === 'cream');
       obj.K = K; obj.jr = r; obj.jh = h; obj.jhb = hb; obj.farT = 'jar'; obj.wakeTex = function () { var TX = contentTex(it, K); fm.map = TX.map; fm.bumpMap = TX.bump; fm.needsUpdate = true; };
       var glass = mesh(jarGeo(r, h, hb, true), jarGlassMat()); g.add(glass); obj.glass = glass; obj.lidM = null;
@@ -3465,8 +3528,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var lid = new THREE.Mesh(lidGeo(r, h, lidColor(it), true), PM.metalV); g.add(lid);
       var seal = new THREE.Mesh(new THREE.TorusGeometry(r * .8, h * .014, 4, 20), JSEAL || (JSEAL = new THREE.MeshLambertMaterial({ color: new THREE.Color(0xB5472A).convertSRGBToLinear(), emissive: 0x1A0804 })));
       seal.rotation.x = Math.PI / 2; seal.position.y = h * .933; g.add(seal); obj.lid = lid; obj.seal = seal;
-      var lw = small ? .062 : .078, lh = small ? .044 : .06, la = lw / (r + .004) / D2R;
-      g.add(mesh(arcGeo(r + .004, lh, -la / 2, la), labelMat(it, lw, lh, small ? .0125 : .0155), 0, h * .44, 0)); obj.labG = { r: r + .004, w: lw, h: lh, y: h * .44 };
+      var lk = clamp(r / (small ? .04 : .046), .6, 1.3), lw = (small ? .068 : .086) * lk, lh = (small ? .048 : .066) * lk, la = lw / (r + .004) / D2R;
+      g.add(mesh(arcGeo(r + .004, lh, -la / 2, la), labelMat(it, lw, lh, (small ? .0142 : .0178) * lk), 0, h * .44, 0)); obj.labG = { r: r + .004, w: lw, h: lh, y: h * .44 };
       g.add(mesh(arcGeo(r * 1.012, hb * .8, -62, 7), M.shine, 0, hb * .5 + h * .03, 0));
       var md = mound(obj, g, r * .86, hb, h * .3, it.color), fh = 0;
       obj.applyDet = function () {
@@ -3506,7 +3569,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
     function buildTin(it, isCan) {
       var f, r, h;
-      if (isCan) { f = clamp(Math.cbrt(it.cap / 400), .9, 1.3); r = .036 * f; h = .09 * f; } else { f = clamp(Math.cbrt(it.cap / 150), .85, 1.25); r = .041 * f; h = .105 * f; }
+      if (isCan) { f = clamp(Math.cbrt(it.cap / 400), .9, 1.3); r = .036 * f; h = .09 * f; } else { f = clamp(Math.cbrt(it.cap / 150), .78, it.group === 'gspices' ? 1.1 : 1.4); r = .041 * f; h = .105 * f * (it.cap >= 500 ? .95 : 1); }
       var g = new THREE.Group(), obj = { it: it, g: g }, shaker = !isCan && it.group === 'gspices';
       var bodyM = isCan ? new THREE.MeshPhongMaterial({ color: it.color, specular: 0xffffff, shininess: 60 }) : M.tin;
       g.add(mesh(tinBodyGeo(r, h, isCan), bodyM));
@@ -3523,7 +3586,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         var tab = mesh(new THREE.TorusGeometry(r * .2, h * .008, 5, 16), M.tin, 0, ly + lh * 1.02, r * .3); tab.rotation.x = Math.PI / 2 - .2; lg.add(tab);
       }
       var lw = isCan ? .068 : .07, lh2 = .052, la = lw / (r + .004) / D2R;
-      g.add(mesh(arcGeo(r + .004, lh2, -la / 2, la), labelMat(it, lw, lh2, .0145), 0, h * .5, 0)); obj.labG = { r: r + .004, w: lw, h: lh2, y: h * .5 }; obj.farT = isCan ? 'can' : 'tin'; obj.fr = r; obj.fh2 = h;
+      g.add(mesh(arcGeo(r + .004, lh2, -la / 2, la), labelMat(it, lw, lh2, .0164), 0, h * .5, 0)); obj.labG = { r: r + .004, w: lw, h: lh2, y: h * .5 }; obj.farT = isCan ? 'can' : 'tin'; obj.fr = r; obj.fh2 = h;
       g.add(mesh(arcGeo(r + .003, h * .72, 58, 16), M.dark, 0, h * .5, 0));
       var gg = new THREE.CylinderGeometry(r + .005, r + .005, 1, 6, 1, true, 59 * D2R, 14 * D2R); gg.translate(0, .5, 0);
       var gauge = new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ color: isCan ? 0xFFE9B0 : it.color, side: THREE.DoubleSide })); gauge.position.y = h * .14; g.add(gauge);
@@ -3550,7 +3613,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function buildSack(it) {
       var f = clamp(Math.cbrt(it.cap / 10000), .62, 1), rw = .17 * f, h = .62 * f, g = new THREE.Group(), obj = { it: it, g: g };
       var bt = M.burlap.map.clone(), bb = M.burlap.bumpMap.clone(); [bt, bb].forEach(function (t) { t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3.2, 2.6); });
-      var mat = new THREE.MeshPhongMaterial({ map: bt, bumpMap: bb, bumpScale: .12, color: new THREE.Color(it.color).lerp(new THREE.Color(0xD9BE8C), .35), emissive: 0x2c2414, specular: 0x1a1608, shininess: 6 });
+      var mat = new THREE.MeshPhongMaterial({ map: bt, bumpMap: bb, bumpScale: .12, color: new THREE.Color(it.color).lerp(new THREE.Color(0xD9BE8C), .35), emissive: 0x2c2414, specular: 0x1a1608, shininess: 6, side: THREE.DoubleSide });
       SACKM.push(mat);
       var body = new THREE.Mesh(sackBody(rw, it.id.length * 7 + 3), mat);
       var sg = new THREE.Group(); sg.scale.set(rw, 1, rw * .74); sg.add(body); g.add(sg);
@@ -3561,12 +3624,13 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         var c = Math.min(cur, 1), over = Math.max(0, cur - 1), s = over > 0 ? Math.min(1, over / .35) : 0;
         var sy = h * (.42 + .58 * c); body.scale.y = sy; mouth.position.y = sy * .99; mouth.scale.set(1 + s * .12, .74 * (1 + s * .12), 1);
         sg.scale.x = rw * (1 + s * .1); patch.position.y = sy * .42; patch.visible = c > .06;
+        obj.dot.position.set(0, sy * .99 + rw * .2 * .74 + .016, rw * .74 * .86); obj.dot.scale.setScalar(.014);
         md(s); obj.moundMesh.position.y = sy * 1.02;
       };
       return finish(obj, g, rw * 2.1, h * 1.1, rw * 1.5);
     }
     function buildBottle(it) {
-      var f = clamp(Math.cbrt(it.cap / 1000), .85, 1.2), r = .04 * f * FSC, h = .2 * f * FSC, g = new THREE.Group(), obj = { it: it, g: g };
+      var f = clamp(Math.cbrt(it.cap / 1000), .7, 1.38), r = .04 * f * FSC, h = .2 * (it.cap >= 1000 ? f * 1.05 : f * (it.cap <= 300 ? .95 : 1)) * FSC, g = new THREE.Group(), obj = { it: it, g: g };
       g.add(mesh(lathe(thick([[0, 0], [r * .9, 0], [r, h * .025], [r, h * .56], [r * .92, h * .63], [r * .4, h * .78], [r * .34, h * .87], [r * .36, h * .95]], r * .07, h * .05), 24), M.glass));
       var liq = new THREE.Mesh(G.cyl, fillMat(it.color)); liq.scale.set(r * .92, .001, r * .92); liq.position.y = h * .03; g.add(liq);
       g.add(cylM(r * .42, h * .07, M.brass, 0, h * .93, 0));
@@ -3856,7 +3920,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var zf = -.13, zb = -.575, W = .8;
       hitsTo = hitsF;
       // zone plates on the back wall
-      plate(fin, 'FREEZER', .15, -.3, 1.81, -.572, 0); plate(fin, 'FRIDGE', .15, -.3, 1.33, -.572, 0); plate(fin, 'CRISPER', .15, -.3, .47, -.572, 0);
+      plate(fin, 'FRIDGE', .15, -.3, 1.33, -.572, 0); plate(fin, 'CRISPER', .15, -.3, .47, -.572, 0);
       // ceiling light bars
       fin.add(box(.5, .006, .05, M.lightBar, 0, 1.376, -.06)); fin.add(box(.5, .006, .05, M.lightBar, 0, 1.856, -.06));
       // freezer: frosted shelf, basket
@@ -3877,16 +3941,22 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
 
       // ---- items: every group is laid out by relayoutF, the same general algorithm for the demo items and for items added later ----
       var SA2 = SA + .003, SB2 = SB + .003, SC2 = SC + .003, RZ = -.062, TKZ = -.1135, tkf = zf + .004;
+      // bins: every row stands in a clear tray on a small riser (back rows one step higher); the basket, door rack and crisper drawers are the bins themselves
+      var isBott = function (it) { return it.type === 'bottle' || it.type === 'jug'; }, isLeft = function (it) { return /leftover|cooked|marinated|curry|rice|dal|fruit|salad|turkey|dough|hummus|baba/.test((it.id + ' ' + it.name).toLowerCase()); };
       FGC = {
-        frz1: { par: fin, rows: [[1.626, -.2], [1.626, -.34], [1.626, -.48]], tky: 1.62 + .004, tkz: tkf, W: .74 },
-        frz2: { par: bk, rows: [[1.442, -.33], [1.442, -.47]], tky: 1.432 + .03, tkz: .0185, W: .7 },
-        shelfA: { par: fin, rows: [[SA2, -.28], [SA2, -.45]], tky: SA + .004, tkz: tkf, W: .74 },
-        shelfB: { par: fin, rows: [[SB2, -.27], [SB2, -.45]], tky: SB + .004, tkz: tkf, W: .74 },
-        shelfC: { par: fin, rows: [[SC2, -.3], [SC2, -.46]], tky: SC + .004, tkz: tkf, W: .74 },
-        door: { par: rack, rows: [[.403, RZ], [.783, RZ]], ry: Math.PI, tkOff: .0, tkz: TKZ, W: .72, xc: -.45, even: true },
-        drawV: { par: dv, rows: [[.123, -.2], [.123, -.33], [.123, -.46]], W: .7 },
-        drawH: { par: dh, rows: [[.308, -.25], [.308, -.45]], W: .7 }
+        frzM: { par: bk, rows: [[1.442, -.19], [1.442, -.33], [1.442, -.47]], tky: 1.432 + .045, tkz: .0185, W: .7, noTray: true, step: .02, bins: [{ n: 'Meat & fish' }] },
+        frzS: { par: fin, rows: [[1.626, -.18], [1.626, -.29], [1.626, -.4], [1.626, -.51]], W: .35, xc: -.19, riser: .012, step: .02, bins: [{ n: 'Bread & snacks' }] },
+        frzV: { par: fin, rows: [[1.626, -.18], [1.626, -.29], [1.626, -.4], [1.626, -.51]], W: .35, xc: .19, riser: .012, step: .02, bins: [{ n: 'Veg & desserts' }] },
+        shelfA: { par: fin, rows: [[SA2, -.26], [SA2, -.38], [SA2, -.5]], W: .74, riser: .024, step: .03, bins: [{ n: 'Dairy & eggs' }] },
+        shelfB: { par: fin, rows: [[SB2, -.26], [SB2, -.38], [SB2, -.5]], W: .74, riser: .024, step: .03, bins: [{ n: 'Yogurt & cheese' }, { n: 'Leftovers', t: isLeft }] },
+        shelfC: { par: fin, rows: [[SC2, -.26], [SC2, -.38], [SC2, -.5]], W: .74, riser: .024, step: .03, bins: [{ n: 'Raw meat & fish' }] },
+        door: { par: rack, rows: [[.783, RZ], [.403, RZ]], ry: Math.PI, W: .72, xc: -.45, lipAll: true, spill: true, bins: [{ n: 'Sauces, pickles, butter' }, { n: 'Bottles & water', t: isBott }] },
+        drawV: { par: dv, rows: [[.123, -.08], [.123, -.2], [.123, -.33], [.123, -.46]], W: .7, noTray: true, step: .03, bins: [{ n: 'Vegetables' }] },
+        drawH: { par: dh, rows: [[.308, -.25], [.308, -.45]], W: .7, noTray: true, step: .045, bins: [{ n: 'Herbs & fruit' }] }
       };
+      M.binM = new P.MeshPhongMaterial({ color: 0xFFFFFF, vertexColors: true, transparent: true, opacity: .62, specular: 0xffffff, shininess: 110, depthWrite: false, side: P.DoubleSide });
+      plate(fin, 'BREAD & SNACKS', .15, -.19, 1.84, -.572, 0); plate(fin, 'VEG & DESSERTS', .15, .19, 1.84, -.572, 0); plate(fin, 'MEAT & FISH', .15, 0, 1.56, -.572, 0);
+      [fin, bk, dv, dh, rack].forEach(mergeKids);
       Object.keys(FGC).forEach(relayoutF);
       fin.visible = false; rack.visible = false;   // closed solid door: nothing inside is drawn
       // tags float at the compartment edges; invisible hit boards sit on the back wall (behind every item) and on the door
@@ -3899,6 +3969,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var k = sm01((kf - .6) / .4);
       if (FIN.dv) { FIN.dv.position.z = FIN.pull.dv * k; FIN.dh.position.z = FIN.pull.dh * k; FIN.bk.position.z = FIN.pull.bk * k; }
     }
+    // fridge produce is drawn smaller so a whole crisper fits without paging; the layout and pop animation read o.fs
+    function scaleF(a, k) { a.fs = k; a.w *= k; a.h *= k; a.d *= k; return a; }
     function buildFItem(it) {
       var a;
       switch (it.type) {
@@ -3910,8 +3982,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         case 'block': return buildBlock(it);
         case 'meat': return buildMeat(it);
         case 'bag': return buildBag(it);
-        case 'bin': return buildProduce(it);
-        case 'herb': return buildHerb(it);
+        case 'bin': a = buildProduce(it); return scaleF(a, .62);
+        case 'herb': a = buildHerb(it); return scaleF(a, .85);
       }
       return buildJar(it);
     }
@@ -3948,11 +4020,46 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var zn = zones.small; if (zn && zn.far && !zn.detail) setZoneDetail(zn, true);
       o.pull = performance.now(); dirty = true;
     };
+    // merge the plain static meshes that are direct children of a group, by material (cabinet shell, glass shelves, drawers, door rack)
+    function mergeKids(g) {
+      var groups = {}, order = [];
+      g.children.slice().forEach(function (k) {
+        if (!k.isMesh || k.isInstancedMesh || k.children.length || !k.visible) return; var mt = k.material;
+        if (!mt || mt.lab || mt === M.hit || (mt.map && mt.map.isCanvasTexture && !mt.userData.mergeOK) || mt.userData.noMerge) return;
+        k.updateMatrix(); var key = mt.uuid + (k.receiveShadow ? 'r' : '') + (k.castShadow ? 'c' : '');
+        if (!groups[key]) { groups[key] = { mat: mt, rs: k.receiveShadow, cs: k.castShadow, parts: [], ro: k.renderOrder }; order.push(key); }
+        groups[key].parts.push({ g: k.geometry, m: k.matrix.clone(), c: null }); g.remove(k);
+      });
+      order.forEach(function (key) { var gr = groups[key], m = new THREE.Mesh(mergeGeos(gr.parts), gr.mat); m.receiveShadow = gr.rs; m.castShadow = gr.cs; m.renderOrder = gr.ro; g.add(m); });
+    }
+    // fridge items: parts that never change with the amount are merged by material (a milk jug drops from ~17 meshes to ~7), found by comparing the item at three fill levels
+    function mergeStaticItem(o) {
+      var g = o.g, P = THREE, lv = [.3, 1, .6], sigs = [], kids = g.children.slice(), groups = {}, order = [];
+      function sig(n) { var t = ''; n.traverse(function (m) { m.updateMatrix(); t += (m.visible ? 1 : 0) + ':' + m.matrix.elements.map(function (x) { return Math.round(x * 5000); }).join(',') + (m.isInstancedMesh ? 'c' + m.count : '') + ';'; }); return t; }
+      lv.forEach(function (c, i) { o.apply(c); sigs[i] = kids.map(sig); });
+      function flat(n, Mp, out) {
+        var Mn = Mp.clone().multiply(n.matrix);
+        if (n.isMesh) { var mt = n.material; if (n.isInstancedMesh || !mt || mt.lab || mt === M.hit || mt === M.shadow || mt === M.red || !n.visible) return false; out.push({ g: n.geometry, m: Mn, mat: mt }); }
+        for (var i = 0; i < n.children.length; i++) if (!flat(n.children[i], Mn, out)) return false;
+        return true;
+      }
+      kids.forEach(function (k, i) {
+        if (sigs[0][i] !== sigs[1][i] || sigs[1][i] !== sigs[2][i]) return;
+        k.updateMatrix(); var out = [];
+        if (!flat(k, new P.Matrix4(), out) || !out.length) return;
+        // flat() composes k's own matrix; parts are in the item's frame
+        out.forEach(function (q) { var key = q.mat.uuid; if (!groups[key]) { groups[key] = { mat: q.mat, parts: [] }; order.push(key); } groups[key].parts.push({ g: q.g, m: q.m, c: null }); });
+        g.remove(k);
+      });
+      order.forEach(function (key) { var gr = groups[key]; g.add(new P.Mesh(mergeGeos(gr.parts), gr.mat)); });
+      o.apply(0);
+    }
     function buildItem(it) {
       var o, lz = lazyOK(it); lazyNow = lz;
       if (it.group === 'small' && it.place === 'pantry') { o = buildDrawer(it); lazyNow = false; o.cur = 0; o.tgt = 0; o.ratio = function () { return it.amount / it.cap; }; o.ticket = new THREE.Mesh(G.plane, new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -3 })); o.awake = false; o.lazy = true; objs.push(o); byItem[it.id] = o; o.g.visible = false; o.ticket.visible = false; o.apply(0); drawTicket(o); return o; }
-      if (it.place === 'fridge') { var ph = hitsTo; hitsTo = hitsF; o = buildFItem(it); hitsTo = ph; }
+      if (it.place === 'fridge') { var ph = hitsTo; hitsTo = hitsF; o = buildFItem(it); hitsTo = ph; if (it.type !== 'jar' && it.type !== 'bottle') mergeStaticItem(o); if (o.sh) o.sh.visible = false; }
       else if (it.type === 'bin') o = buildBasketProduce(it);
+      else if (it.group === 'wspices' && (it.type === 'jar' || !it.type)) { FSC = .8; o = buildJar(it); FSC = 1; }
       else if (it.type === 'tin') o = buildTin(it, false);
       else if (it.type === 'can') o = buildTin(it, true);
       else if (it.type === 'sack') o = buildSack(it);
@@ -3970,7 +4077,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
     // shelf items of the pantry start asleep: no canvases, hidden, drawn by the zone's baked far batch. wakeObj makes the real thing.
     var lazyNow = false;
-    function lazyOK(it) { var c = it.place === 'pantry' && ZC[it.group]; return !!c && !c.noFar; }
+    function lazyOK(it) { if (it.place === 'fridge') return true; var c = it.place === 'pantry' && ZC[it.group]; return !!c && !c.noFar; }
     function wakeObj(o) {
       if (o.awake) return; o.awake = true;
       o.g.traverse(function (m) { if (m.userData && m.userData.om) { m.material = m.userData.om; m.userData.om = null; } var l = m.material && m.material.lab; if (l) l.wake(); });
@@ -4099,11 +4206,22 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       FG = { cyl: new P.CylinderGeometry(1, 1, 1, 10, 1, false), plane: new P.PlaneGeometry(1, 1), sph: new P.SphereGeometry(1, 6, 4), jar: {}, arcs: {}, arc: function (r, h, a, l) { var k = [r, h, a, l].join(); return FG.arcs[k] || (FG.arcs[k] = new P.CylinderGeometry(r, r, h, 3, 1, true, a * D2R, l * D2R)); } };
       FG.cyl.translate(0, .5, 0); FG.box = new P.BoxGeometry(1, 1, 1); FG.box.translate(0, .5, 0);
       FARM = {
-        glass: new P.MeshPhongMaterial({ color: 0xDDEFEA, transparent: true, opacity: .4, specular: 0xffffff, shininess: 90, side: P.DoubleSide, depthWrite: false }), metal: PM.metalV, matte: PM.matteV, shine: M.shine,
+        glass: new P.MeshPhongMaterial({ color: 0x9ED8CA, transparent: true, opacity: .13, specular: 0xffffff, shininess: 110, side: P.DoubleSide, depthWrite: false }), metal: PM.metalV, matte: PM.matteV, shine: M.shine,
         fill: new P.MeshLambertMaterial({ vertexColors: true, emissive: 0x16110a }),
+        grain: new P.MeshLambertMaterial({ vertexColors: true, emissive: 0x16110a }),
         shadow: M.shadow
       };
-      (function () { var bt = M.burlap.map.clone(); bt.needsUpdate = true; bt.wrapS = bt.wrapT = P.RepeatWrapping; bt.repeat.set(3.2, 2.6); FARM.burlap = new P.MeshLambertMaterial({ map: bt, vertexColors: true, emissive: 0x2c2414 }); })();
+      (function () { var bt = M.burlap.map.clone(); bt.needsUpdate = true; bt.wrapS = bt.wrapT = P.RepeatWrapping; bt.repeat.set(3.2, 2.6); FARM.burlap = new P.MeshLambertMaterial({ map: bt, vertexColors: true, emissive: 0x2c2414, side: P.DoubleSide }); })();
+      // far glass: fresnel rim so the jars read as glass from a distance (thick double wall + brighter, tinted edges)
+      FARM.glass.onBeforeCompile = function (sh) {
+        sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', 'float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 1.7);\n gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.55,0.88,0.8), fr * 0.6);\n gl_FragColor.a = clamp(gl_FragColor.a * (0.7 + 5.0 * fr), 0.0, 0.8);\n#include <dithering_fragment>');
+      };
+      // baked-looking grain for the merged view: a cheap object-space speckle on the contents (no textures)
+      FARM.grain.onBeforeCompile = function (sh) {
+        sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGP = position;');
+        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGP;\nfloat gh(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}')
+          .replace('#include <color_fragment>', '#include <color_fragment>\n float gn = gh(floor(vGP*vec3(190.0))); float gn2 = gh(floor(vGP*vec3(85.0))+3.1); diffuseColor.rgb *= 0.55 + 0.7*gn + 0.35*gn2;');
+      };
       FG.sacks = {}; FG.sack = function (seed) { return FG.sacks[seed] || (FG.sacks[seed] = sackBody(1, seed)); }; FG.mouth = new P.TorusGeometry(1, .23, 6, 18);
     }
     function remapUV(g, u0, u1, vb, vt) { var uv = g.attributes.uv, i; for (i = 0; i < uv.count; i++) uv.setXY(i, u0 + uv.getX(i) * (u1 - u0), vb + uv.getY(i) * (vt - vb)); return g; }
@@ -4120,6 +4238,31 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       }
       return c;
     }
+    // generic far shape for fridge items: the item's own meshes are merged (vertex colours from their materials) with the fill state at the current amount; labels go to the atlas
+    var BAKE_SKIP = null;
+    function bakeObj(o, B, Mi) {
+      var P = THREE, labs = [], r = Math.min(1, Math.max(0, o.ratio()));
+      o.apply(r);
+      function rec(node, Mp) {
+        var Mn;
+        if (node === o.g) Mn = new P.Matrix4(); else { if (!node.visible) return; node.updateMatrix(); Mn = Mp.clone().multiply(node.matrix); }
+        if (node.isMesh) {
+          var mt = node.material;
+          if (mt && mt.visible !== false && mt !== M.hit && mt !== M.shadow && mt !== M.red) {
+            if (mt.lab) labs.push({ g: node.geometry, m: Mn, e: mt.lab });
+            else {
+              var col = mt.color ? mt.color.clone() : new P.Color(1, 1, 1), bk = mt.transparent ? B.glass : B.matte, k, mm = new P.Matrix4();
+              if (node.isInstancedMesh) { for (k = 0; k < node.count; k++) { node.getMatrixAt(k, mm); bk.push({ g: node.geometry, m: Mi.clone().multiply(Mn).multiply(mm), c: mt.transparent ? null : col }); } }
+              else bk.push({ g: node.geometry, m: Mi.clone().multiply(Mn), c: mt.transparent ? null : col });
+            }
+          }
+        }
+        node.children.forEach(function (c) { rec(c, Mn); });
+      }
+      rec(o.g, null);
+      o.apply(o.cur);
+      return labs;
+    }
     function farBuild(zn) {
       if (!FG) farInit();
       var far = zn.far || (zn.far = {}), list = zn.list || [], P = THREE, i;
@@ -4131,7 +4274,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var x = far.c.getContext('2d'), W = FAC.W, yT0 = rowsL * FAC.LH;
       x.clearRect(0, 0, W, H);
       var frames = zn.frames || [{ par: zn.g, list: list }], base = 0, Bs = [], B, Mi = new P.Matrix4();
-      frames.forEach(function () { Bs.push({ glass: [], metal: [], matte: [], fill: [], shadow: [], atlas: [], shine: [], burlap: [], wood: [] }); });
+      frames.forEach(function () { Bs.push({ glass: [], metal: [], matte: [], fill: [], grain: [], shadow: [], atlas: [], shine: [], burlap: [], wood: [] }); });
       frames.forEach(function (fr, fi) { B = Bs[fi]; fr.list.forEach(function (o, i0) { var idx = base + i0;
         var it = o.it, col = idx % cols, row = Math.floor(idx / cols), lx = col * FAC.CW, ly = row * FAC.LH, tx = col * FAC.CW, ty = yT0 + row * FAC.TH;
         var lc = farLabelCell(it); if (lc) x.drawImage(lc, 0, 0, lc.width, lc.height, lx, ly, FAC.CW, FAC.LH);
@@ -4140,21 +4283,21 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         function M4(px, py, pz, rx, ry, rz, sx, sy, sz) { return Mi.clone().multiply(mat4(px, py, pz, rx, ry, rz, sx, sy, sz)); }
         var ratio = Math.min(1, Math.max(0, o.ratio())), low = isLow(it), T = o.farT, e = texCache['L' + it.id];
         // contact shadow
-        if (!o.tbl && T !== 'drawer') B.shadow.push({ g: G.plane, m: M4(0, .004, 0, -Math.PI / 2, 0, 0, o.w * 1.9, o.d * 1.9, 1) });
-        var lab = o.labG, lg;
+        if (!o.tbl && !o.rail && T !== 'drawer') B.shadow.push({ g: G.plane, m: M4(0, .004, 0, -Math.PI / 2, 0, 0, o.w * 1.9, o.d * 1.9, 1) });
+        var lab = o.labG, lg, bakeLabs = null;
         if (T === 'jar') {
           var r = o.jr, h = o.jh, hb = o.jhb, fh = (hb * .97 - h * .045) * ratio, lr = r * .83, lh = h * .085;
-          B.glass.push({ g: farGlassGeo(r, h, hb), m: Mi }); B.shine.push({ g: FG.arc(r * 1.012, hb * .8, -62, 7), m: M4(0, hb * .5 + h * .03, 0, 0, 0, 0, 1, 1, 1) });
-          if (fh > .004) B.fill.push({ g: FG.cyl, m: M4(0, h * .07, 0, 0, 0, 0, r * .885, fh, r * .885), c: lin(o.K.col).multiplyScalar(.82) });
+          B.glass.push({ g: window.WCQ < 1 ? farGlassGeo(r, h, hb) : jarFarGeo(r, h, hb), m: Mi.clone() }); B.shine.push({ g: FG.arc(r * 1.012, hb * .8, -62, 7), m: M4(0, hb * .5 + h * .03, 0, 0, 0, 0, 1, 1, 1) });
+          if (fh > .004) B[o.K.kind === 'cream' || window.WCQ < 1 ? 'fill' : 'grain'].push({ g: FG.cyl, m: M4(0, h * .07, 0, 0, 0, 0, r * .885, fh, r * .885), c: lin(o.K.col).multiplyScalar(.82) });
           B.matte.push({ g: FG.cyl, m: M4(0, h * .925, 0, 0, 0, 0, r * .8, h * .03, r * .8), c: lin(0xB5472A) });
-          B.metal.push({ g: FG.cyl, m: M4(0, h * .935, 0, 0, 0, 0, lr, lh, lr), c: lin(lidColor(it)) });
+          if (window.WCQ < 1) B.metal.push({ g: FG.cyl, m: M4(0, h * .935, 0, 0, 0, 0, lr, lh, lr), c: lin(lidColor(it)) }); else B.metal.push({ g: lidFarGeo(r, h), m: Mi.clone(), c: lin(lidColor(it)) });
         } else if (T === 'tin' || T === 'can') {
           var tr = o.fr, th = o.fh2;
           B.metal.push({ g: FG.cyl, m: M4(0, 0, 0, 0, 0, 0, tr, th * .98, tr), c: lin(T === 'can' ? it.color : 0xD9D0BC) });
           B.metal.push({ g: FG.cyl, m: M4(0, th * .98, 0, 0, 0, 0, tr * 1.04, th * .17, tr * 1.04), c: lin(T === 'can' ? 0xCFCFCF : it.color) });
         } else if (T === 'bottle') {
           var br = o.fr, bh = o.fh2;
-          B.glass.push({ g: farGlassGeo(br, bh, bh * .6), m: Mi });
+          B.glass.push({ g: farGlassGeo(br, bh, bh * .6), m: Mi.clone() });
           if (ratio > .02) B.fill.push({ g: FG.cyl, m: M4(0, bh * .03, 0, 0, 0, 0, br * .92, bh * .52 * ratio, br * .92), c: lin(it.color) });
           B.metal.push({ g: FG.cyl, m: M4(0, bh * .9, 0, 0, 0, 0, br * .42, bh * .07, br * .42), c: lin(0xC9962E) });
         } else if (T === 'sack') {
@@ -4174,24 +4317,30 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           B.matte.push({ g: FG.box, m: M4(0, 0, 0, 0, 0, 0, o.w, .13 * CK, o.d), c: lin(0x2F6FA3) });
           for (var bi = 0; bi < 6; bi++) B.fill.push({ g: FG.cyl, m: M4((bi % 3 - 1) * .125 * CK, .02 * CK, (Math.floor(bi / 3) - .5) * .11 * CK, 0, 0, 0, .042 * CK, .31 * CK, .042 * CK), c: lin(0x8CC4E8) });
         } else {
-          B.matte.push({ g: FG.cyl, m: M4(0, 0, 0, 0, 0, 0, o.w * .5, o.h, o.d * .5), c: lin(it.color) });
+          bakeLabs = bakeObj(o, B, Mi);
         }
         if (lab) {
           var la = lab.w / lab.r / D2R, lgeo = new P.CylinderGeometry(lab.r, lab.r, lab.h, 6, 1, true, -la / 2 * D2R, la * D2R);
           B.atlas.push({ g: remapUV(lgeo, (lx + 1) / W, (lx + FAC.CW - 1) / W, 1 - (ly + FAC.LH - 1) / H, 1 - (ly + 1) / H), m: M4(0, lab.y, 0, 0, 0, 0, 1, 1, 1) });
         }
+        if (bakeLabs) bakeLabs.forEach(function (l) { B.atlas.push({ g: remapUV(l.g.clone(), (lx + 1) / W, (lx + FAC.CW - 1) / W, 1 - (ly + FAC.LH - 1) / H, 1 - (ly + 1) / H), m: Mi.clone().multiply(l.m) }); });
         // ticket: same transform as the real one
         var tk = o.ticket; tk.updateMatrix();
-        B.atlas.push({ g: remapUV(new P.PlaneGeometry(1, 1), (tx + 1) / W, (tx + FAC.CW - 1) / W, 1 - (ty + FAC.TH - 1) / H, 1 - (ty + 1) / H), m: tk.matrix.clone() });
-        if (low) { if (T === 'drawer') B.matte.push({ g: FG.sph, m: M4(-DRW.W / 2 + .012, DRW.H - .012, DRW.D + .005, 0, 0, 0, .014, .014, .014), c: lin(0xFF3B2A) }); else B.matte.push({ g: FG.sph, m: M4(0, o.h + .012, o.d * .18, 0, 0, 0, .02, .02, .02), c: lin(0xFF3B2A) }); }
+        if (o.tkB && fr.par !== zn.g) { (B.bb = B.bb || []).push({ o: o, g: remapUV(new P.PlaneGeometry(1, 1), (tx + 1) / W, (tx + FAC.CW - 1) / W, 1 - (ty + FAC.TH - 1) / H, 1 - (ty + 1) / H) }); }
+        else B.atlas.push({ g: remapUV(new P.PlaneGeometry(1, 1), (tx + 1) / W, (tx + FAC.CW - 1) / W, 1 - (ty + FAC.TH - 1) / H, 1 - (ty + 1) / H), m: tk.matrix.clone() });
+        if (low) { if (T === 'drawer') B.matte.push({ g: FG.sph, m: M4(-DRW.W / 2 + .012, DRW.H - .012, DRW.D + .005, 0, 0, 0, .014, .014, .014), c: lin(0xFF3B2A) }); else if (T === 'sack') B.matte.push({ g: FG.sph, m: M4(0, o.fh2 * (.42 + .58 * ratio) * .99 + o.fr * .15 + .016, o.fr * .64, 0, 0, 0, .014, .014, .014), c: lin(0xFF3B2A) }); else B.matte.push({ g: FG.sph, m: M4(0, o.h + .012, o.d * .18, 0, 0, 0, .02, .02, .02), c: lin(0xFF3B2A) }); }
       }); base += fr.list.length; });
       far.t.needsUpdate = true;
-      far.gs = []; far.meshes = [];
-      var mats = { wood: PM.woodV, burlap: FARM.burlap, shine: FARM.shine, glass: FARM.glass, metal: FARM.metal, matte: FARM.matte, fill: FARM.fill, shadow: FARM.shadow, atlas: far.mat };
+      far.gs = []; far.meshes = []; far.bbm = [];
+      var mats = { wood: PM.woodV, burlap: FARM.burlap, shine: FARM.shine, glass: FARM.glass, metal: FARM.metal, matte: FARM.matte, fill: FARM.fill, grain: FARM.grain, shadow: FARM.shadow, atlas: far.mat };
       frames.forEach(function (fr, fi) {
         var gf = new P.Group(); far.gs.push(gf);
+        (Bs[fi].bb || []).forEach(function (e) {   // tickets that must keep facing the viewer while a turntable spins: own meshes, turned in tableStep
+          var m = new P.Mesh(e.g, far.mat), tk = e.o.ticket; m.position.copy(tk.position); m.scale.copy(tk.scale); m.rotation.order = 'YXZ'; m.rotation.set(tk.rotation.x, tk.rotation.y, 0);
+          gf.add(m); far.meshes.push(m); (far.bbm = far.bbm || []).push({ m: m, o: e.o });
+        });
         Object.keys(Bs[fi]).forEach(function (k) {
-          if (!Bs[fi][k].length) return;
+          if (k === 'bb' || !Bs[fi][k].length) return;
           var m = new P.Mesh(mergeGeos(Bs[fi][k]), mats[k]); if (k === 'shadow') m.renderOrder = -1; gf.add(m); far.meshes.push(m);
         });
         gf.visible = !zn.detail; fr.par.add(gf);
@@ -4215,11 +4364,27 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var n = 0; Object.keys(zones).forEach(function (g) { var zn = zones[g]; if (n < 2 && zn.far && zn.far.dirty && !zn.detail) { farBuild(zn); n++; } });
     }
     // ---------- pages: a shelf shows one page of items at a time (keeps the room light on phones); the zoom header pages through the rest ----------
-    var PAGE = {}, ZONE_OF = { frz1: 'freezer', frz2: 'freezer', shelfA: 'fridge', shelfB: 'fridge', shelfC: 'fridge', door: 'door', drawV: 'veg', drawH: 'veg' };
+    var PAGE = {}, ZONE_OF = { frzM: 'freezer', frzS: 'freezer', frzV: 'freezer', shelfA: 'fridge', shelfB: 'fridge', shelfC: 'fridge', door: 'door', drawV: 'veg', drawH: 'veg' };
+    // fridge items keep their stored group (frz1, shelfC ...); where they stand is decided here by name, so the freezer reads as three bins, raw meat sits apart, and the door has a sauce bin and a bottle bin
+    var RAWF = { frz1: 1, frz2: 1, shelfA: 1, shelfB: 1, shelfC: 1, door: 1, drawV: 1, drawH: 1 };
+    function fgOf(it) {
+      if (FPLACE[it.id]) return FPLACE[it.id];
+      var g = it.group, nm = (it.id + ' ' + it.name).toLowerCase();
+      if (g === 'frz1' || g === 'frz2') {
+        if (/paratha|roti|chapati|naan|samosa|roll|nugget|fries|pizza|dough|pastry|bread|chips|cutlet|snack/.test(nm)) return 'frzS';
+        if (/beef|lamb|mutton|goat|chicken|kebab|fish|shrimp|prawn|meat|turkey/.test(nm)) return 'frzM';
+        return 'frzV';
+      }
+      if (g === 'shelfC' && !(it.type === 'meat' || (/chicken|beef|lamb|goat|fish|steak|mince|bacon|sausage|strips|meat/.test(nm) && !/cooked|salad|fruit/.test(nm)))) return 'shelfB';
+      return g;
+    }
+    // rough slot width of one item (metres, with its gap) used to decide whether a group still fits its bins without paging
+    function fSlot(it) { var t = it.type; return t === 'eggs' ? .33 : t === 'meat' ? .22 : t === 'jug' ? (it.id === 'juice' ? .12 : .21) : t === 'tub' ? .15 : t === 'block' ? .13 : t === 'bag' ? .16 : t === 'herb' ? .12 : t === 'bin' ? .14 : .115; }
+    var FCAPW = { frzM: 1.9, frzS: 1.2, frzV: 1.2, shelfA: 2.0, shelfB: 2.0, shelfC: 2.0, door: 1.38, drawV: 2.7, drawH: 1.4 };
     function zoneOf(g) { return ZONE_OF[g] || g; }
-    function pageSize(g) { if (g === 'produce') return 9999; if (ZC[g] && !ZC[g].noFar) return window.WCQ >= 1 ? 9999 : 18; if (ZONE_OF[g] && window.WCQ >= 1) return window.WCQ >= 2 ? 14 : 10; var q = window.WCQ >= 2 ? 1 : window.WCQ === 1 ? .85 : .65, b; if (ZONE_OF[g]) b = 8; else { var c = ZC[g]; if (!c) b = 12; else if (c.floor) b = 12; else if (g === 'gspices' || g === 'wspices') b = 12; else b = c.u === 'back' ? 8 : 6; } return Math.max(3, Math.round(b * q)); }
+    function pageSize(g) { if (g === 'produce') return 9999; if (ZC[g] && !ZC[g].noFar) return window.WCQ >= 1 ? 9999 : 18; if (ZONE_OF[g] && window.WCQ >= 1) { var fa = groupAll(g), ft = 0; fa.forEach(function (it) { ft += fSlot(it); }); var fc = FCAPW[g] || 1.2; return ft <= fc ? 9999 : Math.max(3, Math.floor(fa.length * fc / ft)); } var q = window.WCQ >= 2 ? 1 : window.WCQ === 1 ? .85 : .65, b; if (ZONE_OF[g]) b = 8; else { var c = ZC[g]; if (!c) b = 12; else if (c.floor) b = 12; else if (g === 'gspices' || g === 'wspices') b = 12; else b = c.u === 'back' ? 8 : 6; } return Math.max(3, Math.round(b * q)); }
     function pageSlice(g, all) { var ps = pageSize(g); if (all.length <= ps) return all; var pg = Math.min(PAGE[zoneOf(g)] || 0, Math.ceil(all.length / ps) - 1); return all.slice(pg * ps, (pg + 1) * ps); }
-    function groupAll(g) { return ZONE_OF[g] ? ITEMS.filter(function (it) { return it.place === 'fridge' && (FPLACE[it.id] || it.group) === g; }) : ITEMS.filter(function (i) { return i.group === g; }); }
+    function groupAll(g) { return ZONE_OF[g] ? ITEMS.filter(function (it) { return it.place === 'fridge' && fgOf(it) === g; }) : ITEMS.filter(function (i) { return i.group === g; }); }
     function groupsOfZone(z) { var r = []; Object.keys(ZONE_OF).forEach(function (g) { if (ZONE_OF[g] === z) r.push(g); }); return r.length ? r : [z]; }
     function unbuild(it) {
       var o = byItem[it.id]; if (!o) return;
@@ -4249,12 +4414,12 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     };
     var TBL = { R0: .17, R1: .1, R2: .035 };
     var ZC = {
-      flours: { u: 'back', y: CT, rows: [CT], ct: 1, px: -.76, cx: -.49, L: 1.06, plate: 'Flours' }, grains: { u: 'back', y: 1.28, rows: [1.52, 1.28], L: 1.12, cx: -.48, plate: 'Grains & millets' }, small: { u: 'back', kind: 'drawers', y: 1.32, cols: 6, nrows: 8, x0: .16, W: .88, y0: 1.32, py: .115, fw: .9, dmax: 2.2, plate: 'Small items' }, lentils: { u: 'back', y: 1.76, rows: [2.0, 1.76], L: 1.12, cx: -.48, plate: 'Lentils & dals' }, sacks: { u: 'back', floor: true },
+      flours: { u: 'back', y: CT, rows: [CT], ct: 1, px: -.76, cx: -.49, L: 1.06, plate: 'Flours' }, grains: { u: 'back', y: 1.28, rows: [1.52, 1.28], L: 1.12, cx: -.48, plate: 'Grains & millets' }, small: { u: 'back', kind: 'drawers', y: 1.32, cols: 6, nrows: 8, x0: .1, W: .88, y0: 1.32, py: .115, fw: .9, dmax: 2.2, plate: 'Small items' }, lentils: { u: 'back', y: 1.76, rows: [2.0, 1.76], L: 1.12, cx: -.48, plate: 'Lentils & dals' }, sacks: { u: 'back', floor: true },
       oils: { u: 'back', y: CT, rows: [CT], ct: 1, px: .36, cx: .55, L: .94, perRow: 5, tray: 1, ris: .04, plate: 'Oils & ghee' },
-      snacks: { u: 'left', y: 1.34, rows: [1.62, 1.34], plate: 'Biscuits & snacks' }, tea: { u: 'left', y: 1.94, rows: [1.94], plate: 'Tea & coffee' },
+      snacks: { u: 'left', y: 1.34, rows: [1.62, 1.34], bin: 1, plate: 'Biscuits & snacks' }, tea: { u: 'left', y: 1.94, rows: [1.94], plate: 'Tea & coffee' },
       sauces: { u: 'left', y: CT, kind: 'table', ct: 1, px: -.34, fw: 1.0, dmax: 2.4, plate: 'Sauces & pickles', tables: [{ x: -.34, z: .3, tiers: [{ R: .17, dy: 0 }] }, { x: .34, z: .3, tiers: [{ R: .17, dy: 0 }] }] },
-      gspices: { u: 'right', y: CT, kind: 'table', ct: 1, px: -.34, fw: 1.0, dmax: 2.4, plate: 'Ground spices', tables: [{ x: -.34, z: .3, tiers: [{ R: .17, dy: 0 }, { R: .1, dy: .1 }, { R: .035, dy: .2 }] }, { x: .34, z: .3, tiers: [{ R: .17, dy: 0 }, { R: .1, dy: .1 }, { R: .035, dy: .2 }] }] },
-      baking: { u: 'right', y: 1.36, rows: [1.58, 1.36], plate: 'Baking & dry fruit' }, canned: { u: 'right', y: 1.82, rows: [1.82], perRow: 6, plate: 'Canned' }, wspices: { u: 'right', y: 2.22, rows: [2.58, 2.4, 2.22], plate: 'Whole spices' }
+      gspices: { u: 'right', y: CT, kind: 'table', ct: 1, px: -.34, fw: 1.0, dmax: 2.4, plate: 'Ground spices', tables: [{ x: -.34, z: .3, tiers: [{ R: .2, dy: 0 }, { R: .12, dy: .1 }, { R: .035, dy: .2 }] }, { x: .34, z: .3, tiers: [{ R: .2, dy: 0 }, { R: .12, dy: .1 }, { R: .035, dy: .2 }] }] },
+      baking: { u: 'right', y: 1.36, rows: [1.58, 1.36], bin: 1, plate: 'Baking & dry fruit' }, canned: { u: 'right', y: 1.82, rows: [1.82], perRow: 6, plate: 'Canned' }, wspices: { u: 'right', y: 2.12, rows: [2.66, 2.48, 2.3, 2.12], rail: 1, plate: 'Whole spices' }
     };
     function tiersOf(list, L, stagger) {
       var gap = .012, avg = 0, cur = 0, tiers = [[]];
@@ -4271,7 +4436,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
     // ---------- turntables: lazy Susans and spice carousels. Every table is a pivot Group; its items, tickets and far batch all ride on it. ----------
     function layoutTables(zn, bb) {
-      var c = zn.c, list = zn.list, tbs = c.tables, nT = tbs.length, per = Math.ceil(list.length / nT), frames = [], slot = .105;
+      var c = zn.c, list = zn.list, tbs = c.tables, nT = tbs.length, per = Math.ceil(list.length / nT), frames = [], slot = .105, aw = 0;
+      list.forEach(function (o) { aw += o.w; }); if (list.length) slot = clamp(aw / list.length + .01, .09, .105);
       zn.piv = []; zn.frames = frames;
       tbs.forEach(function (tb, ti) {
         var its = list.slice(ti * per, (ti + 1) * per), piv = new THREE.Group(), A = new Acc(), tiers = tb.tiers, caps = [], tot = 0, counts, rem, k, i, base0 = .03;
@@ -4280,20 +4446,21 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         counts = caps.map(function (cp) { return Math.min(cp, Math.floor(its.length * cp / tot)); });
         rem = its.length - counts.reduce(function (s, v) { return s + v; }, 0);
         for (k = 0; rem > 0 && k < 40; k++) { if (counts[k % tiers.length] < caps[k % tiers.length]) { counts[k % tiers.length]++; rem--; } }
+        for (k = 0; rem > 0 && k < 200; k++) { if (tiers[k % tiers.length].R >= .05) { counts[k % tiers.length]++; rem--; } }   // never leave an item off the table (an orphan would draw its ticket at full size)
         A.add('woodV', G.cyl, 0, 0, 0, 0, 0, 0, tiers[0].R + .09, base0, tiers[0].R + .09, 0x6B4A2C);
         A.add('metalV', G.cyl, 0, base0 - .004, 0, 0, 0, 0, tiers[0].R + .097, .008, tiers[0].R + .097, 0xC9962E);
         var idx = 0, maxTop = 0;
         tiers.forEach(function (tr, kt) {
           var by = base0 + tr.dy + .012, n = counts[kt];
           if (tr.dy > 0) { A.add('metalV', G.cyl, 0, base0, 0, 0, 0, 0, .016, tr.dy, .016, 0x4A4C4F); }
-          A.add('metalV', G.cyl, 0, base0 + tr.dy, 0, 0, 0, 0, tr.R + .05, .012, tr.R + .05, 0xA9ACAF);
+          A.add('metalV', G.cyl, 0, base0 + tr.dy, 0, 0, 0, 0, tr.R + .035, .012, tr.R + .035, 0xA9ACAF);
           for (i = 0; i < n; i++) {
             var o = its[idx++]; if (!o) break;
             var a = n === 1 ? 0 : (i / n) * Math.PI * 2 + kt * .5, rr = n === 1 ? 0 : tr.R, tk = o.ticket;
             o.g.position.set(rr * Math.sin(a), by, rr * Math.cos(a)); o.g.rotation.y = a; o.g.scale.setScalar(1); piv.add(o.g); o.tbl = tb;
             tk.visible = true; sizeTk(tk); tk.rotation.order = 'YXZ';
             if (kt === 0) { var Rr = rr + o.d / 2 + .03; tk.position.set(Rr * Math.sin(a), by + TKH / 2 * Math.sin(1.0) + .004, Rr * Math.cos(a)); tk.rotation.set(-1.0, a, 0); }
-            else { var Rt = rr + o.d / 2 + .006; tk.position.set(Rt * Math.sin(a), by + o.h * .84, Rt * Math.cos(a)); tk.rotation.set(-.1, a, 0); }
+            else { var Rt = rr + o.d / 2 + .006; tk.position.set(Rt * Math.sin(a), by + o.h * .84, Rt * Math.cos(a)); tk.rotation.set(-.1, a, 0); o.tkB = true; }
             piv.add(tk); maxTop = Math.max(maxTop, by + o.h); if (o.sh) o.sh.visible = false;
           }
         });
@@ -4351,21 +4518,38 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           if (!bal.some(function (tt) { return rowPos(tt, 0).total > L; })) rl = bal;
         }
         list.forEach(function (o) { avgH += o.h; }); avgH = list.length ? avgH / list.length : .2; ris = c.ris || (avgH < .25 ? clamp(avgH * .62, RIS, .12) : RIS);
+        var isRail = !!c.rail, RA = isRail || c.bin ? new Acc() : null, RZ0 = .24;
         rl.forEach(function (t, ri) {
           var bi = Math.min(ri, nr - 1), k = Math.max(0, ri - (nr - 1)), y = rowsY[bi], rp = rowPos(t, cx), ty = y + k * ris + (c.tray ? .03 : 0), zmin = 9, zmax = 0, ctRow = c.ct && y === CT;
           if (k === 0) zEdge = DEPTH - .05;
           t.forEach(function (o, j) {
-            var x = rp.xs[j], z = k === 0 ? zEdge - o.d / 2 : Math.max(.06 + o.d / 2, zEdge - o.d / 2), tk = o.ticket;
-            place(o, zn.g, x, ty, z); zmin = Math.min(zmin, z - o.d / 2); zmax = Math.max(zmax, z + o.d / 2);
+            var x = rp.xs[j], z = isRail ? RZ0 : k === 0 ? zEdge - o.d / 2 : Math.max(.06 + o.d / 2, zEdge - o.d / 2), tk = o.ticket, by = isRail ? y - o.h - .05 : ty + (c.bin && k === 0 ? .012 : 0);
+            place(o, zn.g, x, by, z); zmin = Math.min(zmin, z - o.d / 2); zmax = Math.max(zmax, z + o.d / 2);
             tk.visible = true; tk.rotation.set(0, 0, 0);
             sizeTk(tk);
-            if (k === 0) {
+            if (isRail) {   // hanging bottle: a wire from the lid to the rail, the weight tag hangs under the bottle
+              o.rail = true; if (o.sh) o.sh.visible = false;
+              tk.position.set(x, by - TKH / 2 - .004, z + o.d / 2 + .002);
+              RA.add('metalV', G.cyl, x, y - .058, RZ0, 0, 0, 0, .0016, .058, .0016, 0x8A8C8E); RA.add('metalV', G.ring, x, y - .006, RZ0, 0, 0, 0, .011, .011, .011, 0xC9962E);
+            } else if (k === 0) {
               if (ctRow) { tk.rotation.x = -1.0; tk.position.set(x, y + TKH / 2 * Math.sin(1.0) + .004, (zEdge + CD) / 2 + .004); }   // worktop: the ticket lies on the stone in front of its item
               else tk.position.set(x, y - TKH / 2 - .003, DEPTH + .0215);                                         // shelf: on the front edge of the board, right under the item
             } else { tk.position.set(x, ty + o.h * .84, z + o.d / 2 + .006); tk.rotation.x = -.1; }                  // raised rows: a tag on the lid / neck of the item itself
             zn.g.add(tk);
-            bb.u0 = Math.min(bb.u0, x - o.w / 2); bb.u1 = Math.max(bb.u1, x + o.w / 2); bb.y1 = Math.max(bb.y1, ty + o.h * 1.05 + .03);
+            bb.u0 = Math.min(bb.u0, x - o.w / 2); bb.u1 = Math.max(bb.u1, x + o.w / 2); bb.y1 = Math.max(bb.y1, isRail ? y + .04 : ty + o.h * 1.05 + .03);
           });
+          if (isRail && t.length) {   // the rail itself: a brass rod on two wall brackets
+            var xa = rp.xs[0] - .08, xb = rp.xs[t.length - 1] + .08;
+            RA.add('metalV', G.cyl, xa, y, RZ0, 0, 0, -Math.PI / 2, .006, xb - xa, .006, 0xC9962E);
+            [xa + .03, xb - .03].forEach(function (bx) { RA.box('metalV', .012, .012, RZ0, bx, y - .004, RZ0 / 2, 0, 0, 0, 0x2A2C2E); RA.box('metalV', .03, .09, .008, bx, y, .004, 0, 0, 0, 0x2A2C2E); });
+          }
+          if (c.bin && k === 0 && t.length) {   // open wooden bin / basket the row stands in
+            var bw = rp.total + .05, bzf = DEPTH - .035, bzb = zmin - .022, bd = bzf - bzb, bzc = (bzf + bzb) / 2, bh = .042;
+            RA.box('woodV', bw, .012, bd, cx, y + .006, bzc, 0, 0, 0, 0x8A6A3E);
+            RA.box('woodV', bw, bh, .012, cx, y + bh / 2, bzf - .006, 0, 0, 0, 0xA37F4C); RA.box('woodV', bw, bh * 1.2, .012, cx, y + bh * .6, bzb + .006, 0, 0, 0, 0x9A7444);
+            [-1, 1].forEach(function (sd) { RA.box('woodV', .012, bh, bd, cx + sd * (bw / 2 - .006), y + bh / 2, bzc, 0, 0, 0, 0x9A7444); });
+            RA.box('metalV', bw * .96, .008, .008, cx, y + bh + .002, bzf - .006, 0, 0, 0, 0x6B4A2C);
+          }
           if (k > 0) {
             var zend = zmax + .02, hh = k * ris;
             zn.g.add(box(rp.total + .06 - .006 * k, hh, zend - .02, M.woodLite, 0, y + hh / 2, (zend + .02) / 2));
@@ -4373,6 +4557,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           }
           zEdge = zmin - .015;
         });
+        if (RA) RA.flush(zn.g);
         if (!list.length) { bb.u0 = -.4; bb.u1 = .4; bb.y1 = maxY + .3; }
         if (bb.u1 - bb.u0 < 1.1) { var cu0 = (bb.u0 + bb.u1) / 2; bb.u0 = cu0 - .55; bb.u1 = cu0 + .55; }
         bb.y0 = minY - .1; bb.y1 = Math.max(bb.y1, maxY + .22);
@@ -4403,6 +4588,9 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       }
       zn.bb = bb;
       zn.anchor = new THREE.Vector3((bb.u0 + bb.u1) / 2, bb.y1 + .05, az);
+      // shelf zones: the name tag hangs under the zone's last board (below the gram tickets) instead of floating over the row above
+      zn.dn = !c.floor && !c.rail && ((!c.kind && typeof minY === 'number') || c.kind === 'table') && list.length > 0;
+      if (zn.dn) { if (c.ct) zn.anchor.set((bb.u0 + bb.u1) / 2, CT - .05, CD + .015); else zn.anchor.set((bb.u0 + bb.u1) / 2, minY - TKH - .012, DEPTH + .03); }
       un.g.updateMatrixWorld(true);
       zn.aw = un.g.localToWorld(zn.anchor.clone());
       zn.an = new THREE.Vector3(Math.sin(un.ry), 0, Math.cos(un.ry));
@@ -4412,7 +4600,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function buildUnits() {
       Object.keys(UNITS).forEach(function (k) {
         var un = UNITS[k], boards = [];
-        Object.keys(ZC).forEach(function (gid) { var c = ZC[gid]; if (c.u === k && !c.floor && c.kind !== 'drawers') { var rr = (c.rows || [c.y]).slice().sort(function (p, q) { return q - p; }); rr.forEach(function (yy, ii) { boards.push({ y: yy, name: ii === 0 ? c.plate : '', ct: !!c.ct && yy === CT, px: c.px, L: c.L, cx: c.cx }); }); } });
+        Object.keys(ZC).forEach(function (gid) { var c = ZC[gid]; if (c.u === k && !c.floor && c.kind !== 'drawers' && !c.rail) { var rr = (c.rows || [c.y]).slice().sort(function (p, q) { return q - p; }); rr.forEach(function (yy, ii) { boards.push({ y: yy, name: ii === 0 ? c.plate : '', ct: !!c.ct && yy === CT, px: c.px, L: c.L, cx: c.cx }); }); } });
         boards.sort(function (a, b) { return a.y - b.y; }); boards.push({ y: un.top, name: '', cap: true });
         boards.forEach(function (b) { if (b.ct) { b.skip = true; } });
         un.g = buildUnit(un.W, un.H, boards); un.g.position.set(un.x, 0, un.z); un.g.rotation.y = un.ry; roomG.add(un.g);
@@ -5214,6 +5402,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       g.position.set(FX, 0, FZ); g.rotation.y = Math.PI / 2; roomG.add(g); F.g = g; FU.g = g;
       g.traverse(function (o) { if (o.isMesh && o.geometry.type === 'BoxGeometry' && o.material && !o.material.transparent && o.material !== M.hit) o.receiveShadow = true; });
       buildFridgeInterior(g, F.fr);
+      mergeKids(g);
       // tap-to-open hit boards in front of the closed doors
       [['freezer', 1.66, .5], ['fridge', .72, 1.4]].forEach(function (a) {
         var m = new P.Mesh(G.box, M.hit); m.scale.set(W, a[2], .1); m.position.set(0, a[1], -.03); m.userData.zone = a[0]; g.add(m); F.body.push(m);
@@ -5232,6 +5421,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         zones[id] = { gid: id, c: d.c, un: FU, g: new P.Group(), zh: [], bb: { u0: cu - .4, u1: cu + .4, y0: d.y0, y1: d.y1 }, fridge: true,
           aw: d.tag ? g.localToWorld(new P.Vector3(0, d.tag, .12)) : null, an: new P.Vector3(1, 0, 0) };
       });
+      fridgeFar();
     }
     F.setOpen = function (kz, kf) {
       F.kz = kz; F.kf = kf;
@@ -5650,6 +5840,35 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       applyPose(p); clipTo(p.r);
     }
     T.stat = function () { var i = renderer ? renderer.info : null; return { objs: objs.length, tex: i && i.memory.textures, geo: i && i.memory.geometries, calls: i && i.render.calls, tris: i && i.render.triangles, prog: i && i.programs && i.programs.length }; };
+    // debug: pairwise footprint/height intersection of items inside every zone (world space), plus items poking through the board above
+    T.sizes = function (gid) { var zn = zones[gid]; return zn ? (zn.list || []).map(function (o) { return [o.it.id, o.farT, +o.w.toFixed(3), +o.d.toFixed(3), +o.h.toFixed(3), !!o.tbl, o.g.parent ? 1 : 0].join(' '); }) : []; };
+    T.dump = function (gid, k) { var zn = zones[gid], out = []; if (!zn) return out; var piv = (zn.piv || [])[k || 0]; if (!piv) return out; piv.traverse(function (o) { if (o.isMesh && o.parent === piv) out.push({ geo: o.geometry.type, mat: o.material.type, vis: o.visible, pos: o.position.toArray().map(function (v) { return +v.toFixed(3); }), sc: o.scale.toArray().map(function (v) { return +v.toFixed(3); }), ro: o.renderOrder, op: o.material.opacity, tr: o.material.transparent, wire: !!(o.material.map) }); }); return out; };
+    T.pickAll = function (cx, cy) {   // debug: every mesh under a screen point, nearest first
+      var r = canvas.getBoundingClientRect(), v = new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), rc = new THREE.Raycaster();
+      camera.updateMatrixWorld(true); rc.setFromCamera(v, camera);
+      return rc.intersectObjects(scene.children, true).slice(0, 8).map(function (h) { var o = h.object, m = o.material || {}; return { d: +h.distance.toFixed(2), type: o.geometry && o.geometry.type, mat: m.type, col: m.color && m.color.getHexString(), map: !!m.map, vis: o.visible, par: o.parent && (o.parent.name || o.parent.type), pos: o.position.toArray().map(function (q) { return +q.toFixed(2); }), sc: o.scale.toArray().map(function (q) { return +q.toFixed(2); }), uid: o.userData && Object.keys(o.userData).join() }; });
+    };
+    T.nearBox = function (x0, x1, y0, y1, z0, z1) {   // debug: visible meshes whose world box meets the given box
+      scene.updateMatrixWorld(true); var out = [], bx = new THREE.Box3(), q = new THREE.Box3(new THREE.Vector3(x0, y0, z0), new THREE.Vector3(x1, y1, z1));
+      scene.traverseVisible(function (o) { if (!o.isMesh || !o.geometry) return; o.geometry.computeBoundingBox(); if (!o.geometry.boundingBox) return; bx.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if (!bx.intersectsBox(q)) return; var m = o.material || {}; var sz = bx.getSize(new THREE.Vector3()); out.push({ g: o.geometry.type, mat: m.type, col: m.color && m.color.getHexString(), bl: m.blending, tr: m.transparent, op: m.opacity, ro: o.renderOrder, sz: [sz.x, sz.y, sz.z].map(function (v) { return +v.toFixed(2); }), c: bx.getCenter(new THREE.Vector3()).toArray().map(function (v) { return +v.toFixed(2); }), uid: Object.keys(o.userData || {}).join() }); });
+      return out;
+    };
+    T.scn = function () { return scene; };
+    T.overlap = function (tol) {
+      tol = tol == null ? .006 : tol; scene.updateMatrixWorld(true); var out = [], V = new THREE.Vector3();
+      Object.keys(zones).forEach(function (gid) {
+        var zn = zones[gid], L = (zn.list || []).filter(function (o) { return o.g && o.w; }), tbl = zn.c && zn.c.kind === 'table', A = [];
+        L.forEach(function (o) { o.g.getWorldPosition(V); var qy = new THREE.Euler().setFromQuaternion(o.g.getWorldQuaternion(new THREE.Quaternion()), 'YXZ').y, sw90 = Math.abs(Math.sin(qy)) > .7; A.push({ id: o.it.id, x: V.x, y: V.y, z: V.z, hw: (sw90 ? o.d : o.w) / 2, hd: (sw90 ? o.w : o.d) / 2, h: o.h }); });
+        for (var i = 0; i < A.length; i++) for (var j = i + 1; j < A.length; j++) {
+          var a = A[i], b = A[j], oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (oy <= .01) continue;
+          var pen;
+          if (tbl) pen = (Math.max(a.hw, a.hd) + Math.max(b.hw, b.hd)) - Math.hypot(a.x - b.x, a.z - b.z);
+          else pen = Math.min((a.hw + b.hw) - Math.abs(a.x - b.x), (a.hd + b.hd) - Math.abs(a.z - b.z));
+          if (pen > tol) out.push({ zone: gid, a: a.id, b: b.id, pen: +pen.toFixed(3), pa: [a.x, a.y, a.z, a.hw, a.hd, a.h].map(function (v) { return +v.toFixed(2); }), pb: [b.x, b.y, b.z, b.hw, b.hd, b.h].map(function (v) { return +v.toFixed(2); }) });
+        }
+      });
+      return out;
+    };
     T.drawn = function () {   // debug: visible meshes in the frustum, grouped by what owns them
       camera.updateMatrixWorld(true); scene.updateMatrixWorld(true); _pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
       var res = {}, zg = {}; Object.keys(zones).forEach(function (g) { zg[zones[g].g.uuid] = g; });
@@ -5675,10 +5894,20 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       tb.ang = (tb.ang || 0) + d; tb.piv.rotation.y = tb.ang; tb.vel = (tb.vel || 0) * .5 + (d / dt) * .5; tb.drag = true; dirty = true;
     };
     T.tableRelease = function (tb, now) { tb.drag = false; if (now - (tb.lt || 0) > 120) tb.vel = 0; tb.vel = clamp(tb.vel || 0, -9, 9); };
+    var _bv = new THREE.Vector3();
+    // upper-tier / centre tickets on a turntable are signs, not part of the spinning object: they keep facing the camera
+    function faceTickets(zn, tb) {
+      if (!tb.piv || !tb.zn) return;
+      tb.piv.updateWorldMatrix(true, false); _bv.copy(camera.position); tb.piv.worldToLocal(_bv);
+      var q = function (tk) { tk.rotation.y = Math.atan2(_bv.x - tk.position.x, _bv.z - tk.position.z); };
+      var fr = (zn.frames || [])[zn.c.tables.indexOf(tb)]; if (fr) fr.list.forEach(function (o) { if (o.tkB) q(o.ticket); });
+      if (zn.far && zn.far.bbm) zn.far.bbm.forEach(function (e) { if (e.o.tbl === tb) q(e.m); });
+    }
     function tableStep(dt) {
       var any = false;
       Object.keys(zones).forEach(function (g) {
         var zn = zones[g]; if (!zn.c.tables) return;
+        if (T.on && (dirty || any)) zn.c.tables.forEach(function (tb) { faceTickets(zn, tb); });
         zn.c.tables.forEach(function (tb) {
           if (!tb.piv || tb.drag || !tb.vel || Math.abs(tb.vel) < .03) { if (tb.vel && !tb.drag && Math.abs(tb.vel) < .03) tb.vel = 0; return; }
           tb.ang += tb.vel * dt; tb.vel *= Math.exp(-dt * 1.7); tb.piv.rotation.y = tb.ang; any = true;
@@ -5766,7 +5995,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     // ---------- shelf tags: gold plates (DOM, so they stay crisp and have a 44px hit area) pinned above each zone ----------
     var tagLay = null, tagMode = null, tv = null, tn = null;
     T.tagLayer = function (el) { tagLay = el; };
-    function anchorOf(id) { var z = zones[id]; return z && z.aw ? { p: z.aw, n: z.an } : null; }
+    function anchorOf(id) { var z = zones[id]; return z && z.aw ? { p: z.aw, n: z.an, dn: !!z.dn } : null; }
     function updateTags() {
       if (!tagLay || !camera) return;
       if (!tv) { tv = new THREE.Vector3(); tn = new THREE.Vector3(); }
@@ -5782,7 +6011,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
             face = a.n ? a.n.dot(tn.copy(camera.position).sub(a.p)) : 1;
             if (tv.z < 1 && tv.z > -1 && face > .15 && (!r || (sx > r.left + 36 && sx < r.right - 36 && sy > r.top + 40 && sy < r.bottom - 64))) {
               vis = true; s = clamp(2.2 / Math.max(.5, camera.position.distanceTo(a.p)), .8, 1.1);
-              el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,-100%) scale(' + s.toFixed(2) + ')';
+              el.classList.toggle('dn', !!a.dn); el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,' + (a.dn ? '2px' : '-100%') + ') scale(' + s.toFixed(2) + ')';
             }
           }
         }
@@ -5806,12 +6035,12 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     };
 
     // ---------- live edits: add / remove / rebuild one item and lay out only its zone ----------
-    var fDimOn = false, pops = [], FGROUP = { frz1: 1, frz2: 1, shelfA: 1, shelfB: 1, shelfC: 1, door: 1, drawV: 1, drawH: 1 };
-    function relayout(gid) { if (ZC[gid]) layoutZone(gid); else if (FGROUP[gid]) relayoutF(gid); else if (gid === 'produce') layoutProduce(); }
+    var fDimOn = false, pops = [], FGROUP = { frzM: 1, frzS: 1, frzV: 1, shelfA: 1, shelfB: 1, shelfC: 1, door: 1, drawV: 1, drawH: 1 };
+    function relayout(gid) { if (ZC[gid]) layoutZone(gid); else if (FGROUP[gid] || RAWF[gid]) relayoutFAll(); else if (gid === 'produce') layoutProduce(); }
     T.addItem = function (it, quiet) {
       if (!T.built) return;
       var o = byItem[it.id] || buildItem(it);
-      var ag = FPLACE[it.id] || it.group, aa = groupAll(ag), ai = aa.indexOf(it); if (ai >= 0 && ag !== 'produce') PAGE[zoneOf(ag)] = Math.floor(ai / pageSize(ag));
+      var ag = it.place === 'fridge' ? fgOf(it) : it.group, aa = groupAll(ag), ai = aa.indexOf(it); if (ai >= 0 && ag !== 'produce') PAGE[zoneOf(ag)] = Math.floor(ai / pageSize(ag));
       o.cur = 0; o.tgt = 0; o.apply(0); drawTicket(o); o.dot.visible = isLow(it);
       relayout(it.group);
       o.tgt = o.ratio();
@@ -5835,48 +6064,90 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (!pops.length) return;
       for (var i = pops.length - 1; i >= 0; i--) {
         var o = pops[i], k = (now - o.pop) / 460;
-        if (k >= 1) { o.g.scale.setScalar(1); o.ticket.visible = !!o.awake; pops.splice(i, 1); }
-        else { var q = k - 1, sc = 1 + 2.70158 * q * q * q + 1.70158 * q * q; o.g.scale.setScalar(Math.max(.01, sc)); o.ticket.visible = !!o.awake && k > .45; }
+        if (k >= 1) { o.g.scale.setScalar(o.fs || 1); o.ticket.visible = !!o.awake; pops.splice(i, 1); }
+        else { var q = k - 1, sc = 1 + 2.70158 * q * q * q + 1.70158 * q * q; o.g.scale.setScalar(Math.max(.01, sc) * (o.fs || 1)); o.ticket.visible = !!o.awake && k > .45; }
       }
       dirty = true;
     }
     // ---------- fridge layout: rows of items per group; a full row spills into a second row behind it ----------
     var FGC = {}, FPLACE = { juice: 'door', butter: 'door' };
-    function placeF(o, cfg, x, y, z, row, gap) {
-      var par = cfg.par, tk = o.ticket, ry = cfg.ry || 0;
-      o.g.position.set(x, y, z); o.g.rotation.y = ry; o.g.scale.setScalar(1); par.add(o.g);
-      tk.visible = true; tk.material.polygonOffset = false; tk.rotation.set(0, ry, 0); sizeTk(tk);
-      if (o.tkLocal) { tk.position.set(x, y + o.tkLocal.y, z + o.tkLocal.z); tk.rotation.set(-.3, 0, 0); }
-      else if (row === 0) { tk.position.set(x, cfg.tkOff != null ? y + cfg.tkOff : cfg.tky, cfg.tkz); }
-      else { tk.position.set(x, y + o.h * .86, z + (ry ? -1 : 1) * (o.d / 2 + .012)); tk.rotation.x = -.1; }
-      par.add(tk);
-    }
+    function rowW(l) { var t = 0; l.forEach(function (o) { t += sw(o); }); return t + .012 * Math.max(0, l.length - 1); }
     function relayoutF(gid) {
       var cfg = FGC[gid]; if (!cfg) return;
-      var list = [], nr = cfg.rows.length, rows = [], i;
-      if (cfg.rz) cfg.rz.forEach(function (m) { if (m.parent) m.parent.remove(m); }); cfg.rz = [];
+      var list = [], rows = [], P = THREE, j, ry = cfg.ry || 0, dir = ry ? -1 : 1;
+      if (cfg.rz) cfg.rz.forEach(function (m) { if (m.parent) m.parent.remove(m); m.geometry.dispose(); }); cfg.rz = [];
       pageVisible(gid, groupAll(gid)).forEach(function (it) { list.push(byItem[it.id] || buildItem(it)); });
       cfg.list = list;
-      if (cfg.even) {
-        list = list.slice().sort(function (a, b) { return b.h - a.h; });
-        var per = Math.max(1, Math.ceil(list.length / nr)); for (i = 0; i < nr; i++) rows.push(list.slice(i * per, (i + 1) * per));
-      } else rows = tiersOf(list, cfg.W, false);
-      rows.forEach(function (t, k) {
-        if (!t.length) return;
-        var rc = cfg.rows[Math.min(k, nr - 1)], z = rc[1] - Math.max(0, k - (nr - 1)) * .16, tot = 0, n = t.length, gap, x;
-        t.forEach(function (o) { tot += sw(o); });
-        var yk = rc[0] + (!cfg.even && k >= 1 ? k * .035 : 0);
+      var bins = cfg.bins || [{ n: '' }], parts = bins.map(function () { return []; });
+      list.forEach(function (o) { var bi = 0; for (j = 1; j < bins.length; j++) if (bins[j].t && bins[j].t(o.it)) bi = j; parts[bi].push(o); });
+      if (cfg.spill && bins.length > 1) { while (parts[0].length > 1 && rowW(parts[0]) > cfg.W) parts[1].push(parts[0].pop()); }
+      parts.forEach(function (pl, bi) { if (!pl.length) return; tiersOf(pl, cfg.W, false).forEach(function (t) { if (t.length) rows.push({ bi: bi, items: t }); }); });
+      var nr = cfg.rows.length, R = cfg.riser || 0, step = cfg.step || 0, tray = [], I4 = new P.Matrix4();
+      function tp(w, h, d, x, y, z, c) { tray.push({ g: G.box, m: mat4(x, y, z, 0, 0, 0, w, h, d), c: lin(c) }); }
+      // rows must not interpenetrate: each row starts behind the previous one's back edge; if the compartment is too shallow the deeper items of a row are scaled to fit
+      var zlim = cfg.zlim != null ? cfg.zlim : (cfg.par === FIN.rack ? null : -.55), zPrev = null, dPrev = 0, zs = [];
+      rows.forEach(function (rw, gi) {
+        var t = rw.items, rc0 = cfg.rows[Math.min(gi, nr - 1)], zz = rc0[1] - Math.max(0, gi - (nr - 1)) * .14, dm0 = 0, k0 = 1;
+        t.forEach(function (o) { if (o.w0 == null) { o.w0 = o.w; o.h0 = o.h; o.d0 = o.d; o.fs0 = o.fs || 1; } o.w = o.w0; o.h = o.h0; o.d = o.d0; o.fs = o.fs0; dm0 = Math.max(dm0, o.d); });
+        if (zPrev !== null && cfg.par !== FIN.rack) { var need = zPrev - dPrev / 2 - dm0 / 2 - .008; if (need < zz) zz = need; }
+        if (zlim !== null && zz - dm0 / 2 < zlim) { k0 = clamp((zz - zlim) * 2 / dm0, .6, 1); if (zz - dm0 * k0 / 2 < zlim) zz = zlim + dm0 * k0 / 2; if (k0 < 1) { dm0 = 0; t.forEach(function (o) { o.w = o.w0 * k0; o.h = o.h0 * k0; o.d = o.d0 * k0; o.fs = o.fs0 * k0; dm0 = Math.max(dm0, o.d); }); } }
+        zs.push(zz); zPrev = zz; dPrev = dm0;
+      });
+      rows.forEach(function (rw, gi) {
+        var t = rw.items, n = t.length, rc = cfg.rows[Math.min(gi, nr - 1)], z = zs[gi], lev = gi * step, tot = 0, gap, x, dmax = 0, hmax = 0;
+        t.forEach(function (o) { tot += sw(o); dmax = Math.max(dmax, o.d); hmax = Math.max(hmax, o.h); });
         gap = n > 1 ? clamp((cfg.W * .8 - tot) / (n - 1), .012, .09) : 0;
         if (tot + gap * (n - 1) > cfg.W) gap = n > 1 ? Math.max(.004, (cfg.W - tot) / (n - 1)) : 0;
-        x = (cfg.xc || 0) - (tot + gap * (n - 1)) / 2;
-        t.forEach(function (o) { var cx = x + sw(o) / 2; x += sw(o) + gap; placeF(o, cfg, cx, yk, z, k, gap); });
-        if (yk > rc[0]) { var rzb = box(tot + gap * (n - 1) + .04, yk - rc[0], .16, M.glassSh, (cfg.xc || 0), rc[0] + (yk - rc[0]) / 2, z); cfg.par.add(rzb); (cfg.rz = cfg.rz || []).push(rzb); }
+        var rwid = tot + gap * (n - 1), xc = cfg.xc || 0, y0 = rc[0] + (cfg.noTray ? 0 : R + lev + .008), zf = z + dir * (dmax / 2 + .016);
+        if (!cfg.noTray) {   // clear tray on a small riser
+          var tw = Math.min(cfg.W + .04, rwid + .045), td = dmax + .03, lipH = .04, ty = rc[0] + R + lev;
+          tp(tw - .06, R + lev, td - .04, xc, rc[0] + (R + lev) / 2, z, 0x6F98A6);
+          tp(tw, .008, td, xc, ty + .004, z, 0x8FBAC8);
+          tp(tw, lipH, .006, xc, ty + lipH / 2, z + dir * (td / 2 - .003), 0xA6D2DE); tp(tw, lipH + .02, .006, xc, ty + (lipH + .02) / 2, z - dir * (td / 2 - .003), 0xA6D2DE);
+          tp(.006, lipH, td, xc - tw / 2 + .003, ty + lipH / 2, z, 0xA6D2DE); tp(.006, lipH, td, xc + tw / 2 - .003, ty + lipH / 2, z, 0xA6D2DE);
+          tp(tw, .006, .01, xc, ty + lipH, z + dir * (td / 2 - .005), 0xFFFFFF);
+        }
+        x = xc - rwid / 2;
+        t.forEach(function (o) {
+          var cx = x + sw(o) / 2, tk = o.ticket; x += sw(o) + gap;
+          o.g.position.set(cx, y0, z); o.g.rotation.y = ry; o.g.scale.setScalar(o.fs || 1); cfg.par.add(o.g);
+          tk.material.polygonOffset = false; tk.rotation.set(0, ry, 0); sizeTk(tk); cfg.par.add(tk);
+          if (o.tkLocal) { tk.position.set(cx, y0 + o.tkLocal.y, z + o.tkLocal.z); tk.rotation.set(-.3, 0, 0); }
+          else if (cfg.noTray && (gi === 0 || cfg.lipAll)) tk.position.set(cx, cfg.lipAll ? rc[0] : cfg.tky, cfg.tkz);
+          else if (!cfg.noTray && (gi === 0 || cfg.lipAll)) tk.position.set(cx, y0 + .018, zf);
+          else { tk.position.set(cx, y0 + (o.h < .09 ? o.h + .05 : o.h * .8), z + dir * (o.d / 2 + .012)); tk.rotation.x = -.1; }
+        });
       });
+      if (tray.length) { var tm = new P.Mesh(mergeGeos(tray), M.binM); cfg.par.add(tm); cfg.rz.push(tm); }
       dirty = true;
     }
+    function relayoutFAll() { Object.keys(FGC).forEach(relayoutF); fridgeFar(); }
+    // the four compartments are far-batch zones like the pantry shelves: one merged mesh set and one label atlas each; real items only when a compartment is zoomed into
+    var FZG = { freezer: ['frzM', 'frzS', 'frzV'], fridge: ['shelfA', 'shelfB', 'shelfC'], veg: ['drawV', 'drawH'], door: ['door'] };
+    function fridgeFar() {
+      Object.keys(FZG).forEach(function (zid) {
+        var zn = zones[zid]; if (!zn) return;
+        var fr = [], list = [];
+        FZG[zid].forEach(function (g) { var cfg = FGC[g]; if (!cfg || !cfg.list) return; var f = null; fr.forEach(function (x) { if (x.par === cfg.par) f = x; }); if (!f) { f = { par: cfg.par, list: [] }; fr.push(f); } cfg.list.forEach(function (o) { f.list.push(o); }); });
+        fr.forEach(function (f) { f.list.forEach(function (o) { list.push(o); }); });
+        zn.frames = fr.length ? fr : null; zn.list = list; zn.far = zn.far || {};
+        var det = !!zn.detail;
+        list.forEach(function (o) { if (det) { wakeObj(o); o.g.visible = true; o.ticket.visible = true; } else { o.g.visible = false; o.ticket.visible = false; } });
+        farBuild(zn);
+      });
+    }
     // which compartment an item belongs to, for dimming and counting
-    function fShelfOf(o) { var g = FPLACE[o.it.id] || o.it.group; return g === 'frz1' || g === 'frz2' ? 'freezer' : g === 'door' ? 'door' : g === 'drawV' || g === 'drawH' ? 'veg' : 'fridge'; }
+    function fShelfOf(o) { return ZONE_OF[fgOf(o.it)] || 'fridge'; }
+    function dimFarZone(zn, on) {
+      if (!zn || !zn.far || !zn.far.gs) return;
+      zn.far.gs.forEach(function (gg) { gg.traverse(function (m) {
+        if (!m.isMesh || !m.material) return;
+        if (on) { if (m.material.visible !== false && !m.userData.om) { m.userData.om = m.material; m.material = twinOf(m.material); } }
+        else if (m.userData.om) { m.material = m.userData.om; m.userData.om = null; }
+      }); });
+    }
     function fDim(focus) {
+      ['freezer', 'fridge', 'veg', 'door'].forEach(function (zid) { var zn = zones[zid]; if (!zn) return; var on = !!focus && zid !== focus; if (on !== !!zn.fdim) { zn.fdim = on; dimFarZone(zn, on); } });
       objs.forEach(function (o) {
         if (o.it.place !== 'fridge') return;
         var on = focus && fShelfOf(o) !== focus;
@@ -7087,7 +7358,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     closeRoom();
   });
 
-  window.WC = { stat: function () { return T.stat(); }, drawn: function () { return T.drawn(); }, get items() { return ITEMS; }, byId: byId, short: short, saveStore: saveStore, refreshAll: refreshAll, toast: toast };
+  window.WC = { stat: function () { return T.stat(); }, drawn: function () { return T.drawn(); }, overlap: function (t) { return T.overlap(t); }, dump: function (g, k) { return T.dump(g, k); }, pickAll: function (x, y) { return T.pickAll(x, y); }, nearBox: function () { return T.nearBox.apply(T, arguments); }, scene: function () { return T.scn(); }, sizes: function (g) { return T.sizes(g); }, get items() { return ITEMS; }, byId: byId, short: short, saveStore: saveStore, refreshAll: refreshAll, toast: toast };
   updateGlance();
   routeHash();
   // the hallway is the home screen: build it right after the first paint (the DOM home shows nothing but text meanwhile)

@@ -767,7 +767,20 @@ body.cs-on .toast.show{visibility:visible}
 .btag.sel{max-width:110px}.btag.sh{max-width:90px}
 .ic-m span.tg{color:#F6F1DE}.ic-m span.tg.sh{color:#FFF1E6}.ic-m span.tg.nt{color:#F6EBD3}.ic-m span.tg.ad{color:#F0DA8C}
 </style>
-<style>html.gl-lost body::after{content:"Restoring the 3D view\2026";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#f3e6c8;color:#3b2615;padding:10px 16px;border-radius:10px;z-index:99999;font:600 15px system-ui}</style></head>
+<style>html.gl-lost body::after{content:"Restoring the 3D view\2026";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#f3e6c8;color:#3b2615;padding:10px 16px;border-radius:10px;z-index:99999;font:600 15px system-ui}</style><style>
+#stockWrap .sheet{display:flex;flex-direction:column;overflow:hidden;max-height:92svh}
+#stockWrap .abody{overflow-y:auto;flex:1;min-height:0;padding-bottom:8px}
+.sgh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;font:700 17px 'Alegreya',Georgia,serif;color:#3B2616}
+.sgh small{font:700 12px 'Nunito Sans',sans-serif;opacity:.75}
+.srow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 8px;margin:0;background:transparent;border:0;border-bottom:1px dashed rgba(90,58,34,.3);font:700 14.5px 'Nunito Sans',sans-serif;color:#3B2616;text-align:left;cursor:pointer}
+.srow i{flex:0 0 22px;height:22px;border:2px solid #7A5A2E;border-radius:5px;background:#FFF8EC;display:grid;place-items:center}
+.srow[aria-pressed="true"] i{background:#C9992E}
+.srow[aria-pressed="true"] i::after{content:'';width:6px;height:11px;border:solid #2B1A0A;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.srow em{margin-left:auto;font-style:normal;font-size:11.5px;opacity:.6;white-space:nowrap}
+.srow:focus-visible{outline:2px solid #6B4A0E;outline-offset:1px}
+</style>
+<style>.zpg{flex:none;width:44px;min-height:44px;display:grid;place-items:center;border-radius:22px;border:1.5px solid #6B4A0E;background:linear-gradient(180deg,#F0CD6A,#C9992E 55%,#A67A1C);color:#2B1A0A;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3)}.zpg svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.zpg[hidden]{display:none}</style>
+</head>
 <body>
 
 <svg class="wall" aria-hidden="true">
@@ -821,7 +834,7 @@ body.cs-on .toast.show{visibility:visible}
       <div class="gl-txt" id="glanceTxt"></div>
     </div></div>
 
-    <div class="footer-row"><button class="link-btn" id="resetBtn" type="button">Reset demo stock</button> <button class="link-btn" id="qualBtn" type="button">Quality</button></div>
+    <div class="footer-row"><button class="link-btn" id="resetBtn" type="button">Reset demo stock</button> <button class="link-btn" id="stockBtn" type="button">Stock list</button> <button class="link-btn" id="qualBtn" type="button">Quality</button></div>
   </section>
 
   <section class="room" id="roomPantry" hidden aria-label="Pantry, inside">
@@ -989,6 +1002,7 @@ body.cs-on .toast.show{visibility:visible}
     <div class="abody">
     <div class="arow" id="aQuickRow"><div class="alab">Quick add</div><div class="qscroll" id="aQuick"></div></div>
     <div class="arow"><label class="alab" for="aName">Name</label><input id="aName" class="tinput" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Kashmiri chili powder"></div>
+    <div class="arow"><label class="alab" for="aBrand">Brand (optional)</label><input id="aBrand" class="tinput" type="text" maxlength="30" autocomplete="off" placeholder="e.g. Tilda, Shan, Kirkland"></div>
     <div class="arow" id="aFormRow"><div class="alab">Form</div><div class="opts" id="aForm"></div></div>
     <div class="arow" id="aContRow"><div class="alab">Container</div><div class="opts" id="aCont"></div></div>
     <div class="arow" id="aUnitRow"><div class="alab">Unit</div><div class="opts" id="aUnit"></div></div>
@@ -1004,6 +1018,25 @@ body.cs-on .toast.show{visibility:visible}
   </div>
 </div>
 
+
+<!-- Stock list sheet -->
+<div class="sheet-wrap" id="stockWrap">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+    <div class="irons" aria-hidden="true"><i></i><i></i></div>
+    <div class="grab"></div>
+    <div class="s-head">
+      <div><h2 class="s-title" id="stTitle">Your stock list</h2><div class="s-group" id="stSub">Pick your cuisines, then untick what you never keep</div></div>
+      <button class="icon-btn" id="stClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="abody">
+      <div class="arow"><div class="alab">Cuisines you cook</div><div class="opts" id="stCuis"></div></div>
+      <div class="arow"><label class="alab" for="stN">People at home</label><input id="stN" class="tinput" type="number" inputmode="numeric" min="1" max="20" step="1"></div>
+      <div class="arow"><label class="alab" for="stQ">Find an item</label><input id="stQ" class="tinput" type="search" autocomplete="off" placeholder="e.g. lentils, tahini"></div>
+      <div id="stList"></div>
+    </div>
+    <button class="btn btn-gold save" id="stSave" type="button">Save and restock</button>
+  </div>
+</div>
 
 <!-- Cook confirm -->
 <div class="cook-wrap" id="cookWrap">
@@ -1026,7 +1059,7 @@ body.cs-on .toast.show{visibility:visible}
 <script id="wcguard">
 /* WebGL safety net: survive context loss (phones drop GL contexts under memory pressure) and tell the user instead of freezing */
 (function(){var n=0;function wrap(){var T=window.THREE;if(!T||!T.WebGLRenderer||T.__wcg)return !!(T&&T.__wcg);T.__wcg=1;var O=T.WebGLRenderer;
-function R(o){var r=new O(o),c=r.domElement;c.addEventListener('webglcontextlost',function(e){e.preventDefault();n++;document.documentElement.classList.add('gl-lost');},false);
+function R(o){var r=new O(o),c=r.domElement;var fl=r.forceContextLoss;r.forceContextLoss=function(){c.__wcOff=1;return fl&&fl.apply(r,arguments)};var ds=r.dispose;r.dispose=function(){c.__wcOff=1;return ds.apply(r,arguments)};c.addEventListener('webglcontextlost',function(e){e.preventDefault();if(c.__wcOff)return;n++;document.documentElement.classList.add('gl-lost');},false);
 c.addEventListener('webglcontextrestored',function(){document.documentElement.classList.remove('gl-lost');setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},50);},false);return r;}
 R.prototype=O.prototype;T.WebGLRenderer=R;return true;}
 var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function(){clearInterval(t)},20000);})();
@@ -1339,7 +1372,551 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     { id: 'coriander', q: 0.25, t: 'Coriander 1/4 bunch' }
   ];
 
-  var ITEMS = JSON.parse(JSON.stringify(DEMO));
+  // ================= Stock catalog: what a household keeps, by cuisine base. Plain names (everything is halal). =================
+  var CAT_DSL = `@lentils jar 1000
+Moong whole (sabut);#6E8A3A;;;dpba
+Masoor whole (sabut);#7A5A3A;;;dpb
+Red lentils (split);#E8733F;;;a k u c
+Green lentils;#7A8A4A;;;kuc
+Brown lentils;#6A4A2A;;;auc-
+Chickpeas dried;#E7CF9A;;;a k u c
+Lobia (black-eyed peas);#E7D3A5;;;dpb
+Matar (dried peas);#9DB46A;;;dpbk
+Split peas yellow;#E2C95A;;;kuc
+Split peas green;#8FB05A;;;kuc
+Horse gram (kulthi);#7A5A3A;;;d-
+Moth beans;#B58A4A;;;d-
+Fava beans (foul);#8A6A3A;;;a
+Black beans;#2B2420;;;uc
+Pinto beans;#C9A67A;;;uc
+Navy beans;#F0E8D0;;;kuc
+Kidney beans light;#C0654A;;;kuc
+Butter beans;#EFE6C8;;;kuc-
+Chitra rajma;#B5654A;1500;;dpb-
+Mung dal chilka;#9DAF4A;;;dpb-
+@grains jar 1000
+Brown rice;#C9A878;;;*
+Quinoa;#E7D3A0;;;uc-
+Couscous;#F0DFA8;;;ak uc
+Bulgur;#C9A05A;;;a
+Freekeh;#8A8A4A;;;a-
+Barley (jau);#D9C18A;;;a d k
+Pearl barley;#E3D3A0;;;k
+Jowar;#E3C98A;;;d-
+Bajra;#B79A66;;;d-
+Foxtail millet;#E8C45A;;;d-
+Dalia (broken wheat);#E0C48A;;;dpb
+Sabudana (tapioca pearls);#F5F0E4;;;dpb
+Rolled oats;#E8DCC0;;;kuc
+Pasta (spaghetti);#EBCB7A;;;*
+Pasta (penne);#E8C070;;;*
+Egg noodles;#F0D58A;;;*-
+Rice noodles;#F2EEE0;;;*-
+Macaroni;#F2D08A;;;uck
+Cornflakes;#E8B85A;;;kuc
+Muesli;#C9A878;;;kuc-
+@flours jar 2000
+Corn flour (makki);#F0D66A;;;dpb
+Cornstarch;#F7F3E8;500;;*
+Self-raising flour;#F2E8D2;;;k
+Bread flour;#F2E6C8;;;kuc
+Whole wheat flour;#EBD6A4;;;uc
+Semolina (fine);#EED38A;;;a k
+Jowar flour;#E3D2A8;;;d-
+Bajra flour;#BFA87A;;;d-
+Multigrain atta;#C9A56A;;;d-
+Sattu;#C9A06A;;;db-
+Kuttu atta;#B9852A;;;d-
+Almond flour;#E5D2AA;500;;uc-
+Chapati flour (fine atta);#E2C58A;;;pb
+Singhara atta;#E8DEC8;;;d-
+@sacks sack 5000
+Brown rice (5 kg);#C9A878;;;uc-
+Idli rice (5 kg);#EFE6CC;;;d-
+Parboiled rice (10 kg);#E8D49A;10000;;dpb
+Jasmine rice (5 kg);#F4EEDD;;;*-
+Long grain rice (5 kg);#F1E7CB;;;kuc
+Egyptian rice (5 kg);#F0E6CF;;;a
+Jaggery (5 kg);#B8772C;;;d-
+Potato sack (10 lb);#C9A66A;4500;;kuc
+@tea tin 250
+Black tea (loose);#4A2E1C;500;;dpb
+Tea bags (black);#5A3A22;200;;kuc
+Karak chai tea;#6A3A22;500;;ap
+Coffee beans;#4B2A18;500;;*
+Ground coffee;#4B2A18;500;;uck
+Arabic coffee (cardamom);#6A4A2A;250;;a
+Turkish coffee;#3A2218;250;;a
+Hot chocolate;#6B3F22;500;;kuc
+Horlicks;#C8A878;500;;dpbk-
+Bournvita;#6B3F22;500;;d-
+Milo;#6A8A3A;400;;b-
+Herbal tea bags;#9B5A3A;100;;*-
+Chamomile tea;#E8D08A;60;;*-
+Mint tea;#7FB05A;100;;a-
+Hibiscus tea;#9B2742;100;;a-
+Cardamom (tea masala);#8A5A2A;100;;dp-
+Tang;#F29A2E;500;;a-
+Juice crystals;#E8732F;500;;a-
+@sauces jar 400
+Ketchup;#C0392B;;;*
+Mustard (yellow);#D9B22A;;;uck c
+Mayonnaise;#FFF6DA;;;*
+Soy sauce;#3A1C0C;500;bottle;*
+Hot sauce;#B02A1E;300;bottle;uck c
+Worcestershire sauce;#4A2A18;300;bottle;kuc-
+BBQ sauce;#6A2A1E;;;uc
+Brown sauce (HP);#5A3018;;;k
+Salad cream;#F2E6B2;;;k-
+Tahini;#D9B67A;;;a c-
+Harissa;#B52A1E;;;a-
+Pomegranate molasses;#5A1A24;300;bottle;a-
+Green chili sauce;#6A8A2E;;;dpb
+Schezwan sauce;#B03A1E;;;d-
+Sriracha;#C0301E;;bottle;uc-
+Mango pickle;#C9862B;;;dpb
+Mixed pickle;#A8772A;;;dpb
+Lime pickle;#B8962A;;;dpb
+Mint chutney;#5A9A3A;;;dpb-
+Tamarind chutney;#6A3A1E;;;dpb-
+Tamarind paste;#5A3018;;;dpb a
+Peanut butter;#C9923A;;;kuc
+Jam (strawberry);#9B2742;;;kuc
+Honey;#E5A62A;;;*
+Maple syrup;#A86A1E;300;bottle;uc
+Pasta sauce;#C0392B;;;kuc
+Vinegar (white);#E9E2C9;500;bottle;*
+Apple cider vinegar;#C9A05A;500;bottle;*-
+Olives (jar);#6A7A3A;;;a k uc
+Pickled turnips;#E0A0B0;;;a-
+Hummus (jar);#E8C98A;;;a-
+@snacks tin 500
+Digestive biscuits;#C9A06A;;;kuc
+Tea biscuits;#D9B87A;;;dpbk-
+Marie biscuits;#E8D4A0;;;dpb
+Cream biscuits;#E8C888;;;*-
+Cookies;#B8825A;;;uc
+Crackers;#E3C88A;;;*
+Chips (potato);#E8C95A;;;*
+Tortilla chips;#E3B24A;;;uc
+Popcorn kernels;#F2E4A8;;;uc-
+Pretzels;#B8783A;;;uc-
+Peanuts roasted;#C9923A;;;*
+Trail mix;#9A6A3A;;;uc-
+Granola bars;#B8923A;;;uc
+Namkeen mix;#E0A83A;;;dpb
+Bombay mix;#D9A03A;;;k-
+Murukku;#E2B44A;;;d-
+Khakra;#D9B56A;;;d-
+Makhana (fox nuts);#F2EBD8;;;d-
+Papad;#E8D49A;;;dpb
+Mamra / murmura mix;#F0E4C0;;;dpb-
+Roasted chana;#C9A06A;;;dpb
+Rusk;#C9985A;;;dpb
+Chocolate bars;#4A2A1C;;;*-
+Turkish delight;#E8B8C0;;;a-
+Maamoul / date cookies;#C99A5A;;;a-
+Rice cakes;#F0E6CC;;;uc-
+@oils bottle 1000
+Vegetable oil;#E8C860;;;*
+Canola oil;#E8D060;;;uc
+Extra virgin olive oil;#9A9A3A;;;a k uc
+Cooking spray;#E8E0B8;;;uc-
+Sesame oil;#C98A1F;;;d-
+Groundnut oil;#E8B83C;;;dpb-
+Rice bran oil;#E8C860;;;d-
+Corn oil;#F0D060;;;a-
+Desi ghee (tin);#F2C14E;;can;dpb
+Butter ghee;#F2D060;;can;d-
+Vinegar cooking;#E9E2C9;500;;k-
+Sesame oil toasted;#8A5A1A;250;;*-
+@wspices jar 150
+Cumin seeds (jeera);#9C7A45;;;*
+Coriander seeds;#C9A858;;;*
+Black pepper whole;#3A2F28;;;*
+Cinnamon sticks;#8A5A2A;;;*
+Green cardamom;#7A9A4A;;;*
+Black cardamom;#4A2E1A;60;;dpb a
+Cloves;#4A2E1A;100;;*
+Bay leaves;#8A9A5A;;;*
+Fennel seeds;#B8B86A;;;dpba
+Fenugreek seeds;#C9A04A;;;dpba
+Nigella seeds (kalonji);#2B2420;;;dpba
+Poppy seeds (khus khus);#EFE6D2;100;;dpb
+Sesame seeds;#E8D8A8;;;*
+Flaxseed;#8A5A2A;;;uck c-
+Chia seeds;#6A5A4A;;;uc-
+Mustard seeds (black);#3A3026;;;dpb
+Mustard seeds (yellow);#D9B22A;;;uc-
+Cumin whole (black);#2B2420;;;dp-
+Dry red chilies;#B81D2E;;;*
+Saffron;#E8731F;5;;*
+Dried curry leaves;#5E7A3A;30;;dpb
+Dried mint;#6A8A4A;80;;a
+Dried thyme (zaatar herb);#6A7A4A;80;;a
+Dried oregano;#7A8A4A;60;;*
+Dried basil;#6A8A4A;50;;kuc
+Whole allspice;#5A3A22;80;;a
+Dried rose petals;#C0507A;50;;a-
+Dried lime (loomi);#5A4A2A;100;;a
+Mastic;#E8E0B8;30;;a-
+Juniper berries;#3A3A5A;50;;k-
+Pink peppercorns;#C07A8A;60;;uc-
+Dried rosemary;#5A6A3A;50;;kuc
+Dried parsley;#6A9A4A;40;;kuc
+Sumac;#9A2A3A;100;;a-
+Carom (ajwain);#B8A86A;;;dpb
+Asafoetida lumps;#C9A858;30;;d-
+Panch phoron;#8A7A4A;100;;b
+Wild mountain pepper (jaiphal);#7A4A2A;;;d-
+Stone flower (dagad phool);#6A5A3A;30;;d-
+@gspices tin 150
+Turmeric powder;#E8A81E;;;*
+Red chili powder;#C0261F;;;*
+Kashmiri chili powder;#B8201F;;;dpb
+Coriander powder;#C9A858;;;*
+Cumin powder;#9C7A45;;;*
+Garam masala;#8A5A2A;;;dpba
+Chaat masala;#C98A4A;;;dpb
+Biryani masala;#B8742A;;;dpba
+Tandoori masala;#C0501F;;;dpbk
+Chicken masala;#C0662A;;;dpb
+Meat masala;#B8582A;;;dpb
+Nihari masala;#A8542A;;;p b-
+Karahi masala;#B8522A;;;p-
+Pav bhaji masala;#B5421E;;;d-
+Sambar powder;#B8742A;;;d-
+Rasam powder;#B5552A;;;d-
+Chole masala;#9A4A2A;;;dpb
+Kitchen king masala;#B8742A;;;d-
+Amchur (dry mango);#D9B87A;;;dpb
+Hing (asafoetida powder);#C9A858;50;;dpb
+Black salt (kala namak);#6A4A5A;;;dpb
+Ginger powder (sonth);#D8B77A;;;dpb
+Garlic powder;#EBD8A8;;;*
+Onion powder;#EAD8B8;;;uck c
+Paprika;#C0301E;;;*
+Smoked paprika;#A8301E;;;uc
+Black pepper powder;#3A2F28;;;*
+White pepper;#D9C8A8;;;a k-
+Cinnamon powder;#9A5A2A;;;*
+Cardamom powder;#9AAA6A;;;dpba
+Nutmeg powder;#8A5A3A;;;*
+Cloves powder;#5A3A22;;;dp-
+Seven spice (baharat);#8A5A2A;;;a
+Ras el hanout;#A8582A;;;a-
+Zaatar;#7A8A4A;;;a
+Cumin & coriander (dhana jeera);#A88A4A;;;dpb-
+Italian seasoning;#7A8A4A;60;;kuc
+Chili flakes;#C0301E;;;*
+Cayenne pepper;#C0301E;;;uc-
+Curry powder;#D9A02A;;;k uc
+Chili powder (Tex-Mex);#B8421E;;;uc-
+Cajun seasoning;#B8602A;;;uc-
+Mixed herbs;#7A8A4A;50;;k
+Mixed spice (UK);#9A5A2A;;;k-
+Fine salt;#F7F7F2;500;;*
+Table salt;#F7F7F2;1000;;*
+Sea salt flakes;#F2F2EE;250;;kuc-
+@baking jar 500
+Plain flour (baking);#F2E6C8;1000;;*
+Granulated sugar;#EDE7DA;1000;;*
+Brown sugar;#B88A4A;;;*
+Icing sugar;#F7F5F0;;;*
+Caster sugar;#F0EAD8;;;k
+Baking powder;#F5F5F0;200;;*
+Baking soda;#F2F2F0;;;*
+Yeast (dry);#D9B87A;100;;*
+Vanilla extract;#6B3F22;60;bottle;*
+Cocoa powder;#4A2E1C;;;*
+Chocolate chips;#4A2A1C;;;uc
+Cooking chocolate;#3A2218;;;kuc-
+Sprinkles;#E87A9A;;;kuc-
+Food colouring;#D94A6A;60;bottle;*-
+Cornstarch (baking);#F7F3E8;;;uc-
+Condensed milk;#F7EBC8;;can;*
+Evaporated milk;#F0E6C8;;can;*
+Milk powder;#F5EFDD;;;dpba
+Custard powder;#F2D86A;;;dpbk
+Gelatine (halal);#E8D6A8;100;;*-
+Rose water;#E8B8C0;250;bottle;adp
+Orange blossom water;#F0D8A8;250;bottle;a-
+Dates (Medjool);#5A3018;;;*
+Dried apricots;#E0902A;;;a k uc
+Almonds;#D9B787;;;*
+Cashews;#E8D4A0;;;*
+Pistachios;#9DB46A;;;*
+Walnuts;#B08A5A;;;*
+Pecans;#8A5A2A;;;uc-
+Hazelnuts;#B88A4A;;;k uc-
+Pine nuts;#EBD8A8;100;;a-
+Raisins;#6A3A2A;;;*
+Sultanas;#C99A3A;;;k
+Dried cranberries;#B02A3A;;;uc
+Desiccated coconut;#F7F3E8;;;*
+Dried figs;#7A5A4A;;;a-
+Jaggery (gur);#B8772C;;;dpb
+Maple / golden syrup;#C98A2A;400;bottle;k-
+Molasses;#3A2010;300;bottle;uc-
+Vermicelli (seviyan);#EEDDB8;;;dpb a
+@canned can 400
+Chopped tomatoes;#D9473B;;;*
+Tomato paste;#B8301E;200;;*
+Chickpeas (canned);#E0B35C;;;*
+Black beans (canned);#2B2420;;;uc
+Kidney beans (canned);#8E3B2E;;;*
+Baked beans;#C9552B;;;kuc
+Fava beans (ful medames);#8A6A3A;;;a
+Sweet corn;#F2D23C;;;*
+Coconut milk;#F7F4EA;;;*
+Coconut cream;#F7F4EA;;;dpb-
+Tuna;#D9A5A0;160;;*
+Sardines;#9AA8B0;120;;*-
+Cream of mushroom soup;#C9B48A;;;uc-
+Tomato soup;#D9473B;;;kuc
+Mango pulp;#F2A62B;850;;dpb
+Pineapple slices;#F2D86A;;;*-
+Evaporated tomatoes;#B8301E;;;a-
+Green peas (canned);#7DB05A;;;*-
+Mushrooms (canned);#C9B48A;;;*-
+Grape leaves;#6A8A3A;;;a-
+Mixed beans;#B8754A;;;uck c-
+Lentil soup;#C98A3A;;;*-
+Jackfruit (young);#D8C97A;;;db-
+@produce bin 2000
+Onions;#D9A66A;;;*
+Tomatoes;#D9473B;;;*
+Potatoes;#C9A66A;;;*
+Garlic;#EFE6D6;500;;*
+Ginger;#D8B77A;500;;*
+Lemons;#F2D83C;;;*
+Sweet potatoes;#C98A5A;;;*
+Shallots;#B5658A;;;dpb a-
+Red onions;#9A2A5A;;;*-
+Butternut squash;#D98A3A;;;uck c-
+Plantain / raw banana;#8AAA4A;;;db-
+Yam (suran);#8A6A4A;;;d-
+Raw mango;#8AAA3A;;;dpb-
+Bananas;#F2D23C;;;*
+Apples;#C0392B;;;*
+Oranges;#F29A2E;;;*
+Pomegranates;#B02A3A;;;a d-
+Watermelon half;#D9473B;;;*-
+@frz1 bag 1000
+Chicken (whole pieces);#E7EEF3;2000;;*
+Chicken breast;#E9E3DA;2000;;kuc
+Chicken wings;#E3D8C8;1500;;uc-
+Peas;#5DAE5A;;;*
+Mixed vegetables;#7DB05A;;;*
+Sweet corn kernels;#F2D23C;;;*
+Spinach (frozen);#3E8F4A;;;d a
+Green beans (frozen);#5EA04A;;;*-
+Cauliflower florets;#EFEBD8;;;*-
+Okra (frozen);#6FAE4E;;;dpb-
+Berries mix;#8E2A5A;;;uck c
+Mango chunks;#F0A62B;;;*-
+Parathas;#E8C07A;6c;;dpb
+Roti / chapati;#E8D09A;12c;;dpb
+Naan;#E8C07A;6c;;dpb a
+Samosas;#D9A55B;12c;;dpb
+Spring rolls;#D9A858;12c;;a *-
+Kebabs (seekh);#B8602A;1000;;dpb a
+Chicken nuggets;#D9A858;1000;;uc
+Fish fillets;#C9D6E0;1000;;*
+Shrimp;#E8A890;1000;;*-
+French fries;#EBCB6A;1500;;kuc
+Pizza (frozen);#D9A04A;;;uc-
+Ready dough (puff pastry);#EBDCB0;500;;k uc-
+Bread loaf (frozen);#E8D0A0;;;*-
+Fish & chips;#D9B85A;;;k-
+@frz2 tub 1500
+Ice cream;#FFE3EC;;;*
+Kulfi;#F6E3B0;6c;;dpb
+Beef (frozen);#8E2A3A;1k;meat;*
+Lamb (frozen);#9A3A3A;1k;meat;*
+Mutton / goat (frozen);#8A2A3A;1k;meat;dpb a
+Ground beef (frozen);#A02A3A;1k;meat;*
+Ice cubes bag;#DCE8F0;;;*-
+Frozen yogurt;#F7EEF0;;;uc-
+Gulab jamun (frozen);#A85A2A;;;d-
+Biryani (ready);#E0B050;;;dpb-
+@shelfA jug 4000
+Milk;#FFFFFF;;;*
+Juice;#F29A2E;1500;;*
+Eggs;#F4EBDD;30c;eggs;*
+Almond milk;#F2E6D2;1000;;uc-
+Cream (single);#FFF6E0;500;;*-
+Laban / ayran;#FBF7EE;1000;;a
+Lassi;#FBEFD0;1000;;dpb-
+Orange juice;#F29A2E;2000;;*-
+Cold drink (cola);#3A1C10;2000;;*-
+Water jug;#8CC4E8;1500;;*-
+@shelfB tub 500
+Dahi (yogurt);#FBF7EE;;;dpb
+Greek yogurt;#FBF7EE;;;kuc a
+Labneh;#FFFDF2;400;;a
+Paneer;#FFFDF2;500;block;dpb
+Butter;#F7E08A;250;block;*
+Cheese slices;#F5C542;400;block;*
+Cheddar;#F2B03A;400;block;kuc
+Mozzarella;#FFFBEA;400;block;*
+Feta;#FFFDF2;300;block;a
+Halloumi;#FFF8DC;250;block;a k
+Cream cheese;#FFFDF2;250;block;uc
+Sour cream;#FFFEF2;;;uc
+Cottage cheese;#FFFDF2;;;uck c-
+Tofu;#F5ECD0;;block;*-
+Hummus;#E8C98A;;;a
+Baba ghanoush;#B8A878;;;a-
+Margarine;#F2D060;;block;k-
+Leftover curry;#E8B05A;750;;*-
+Leftover rice;#F6F0E0;600;;*-
+Leftover dal;#E8B05A;750;;dpb-
+Marinated chicken;#E0A070;1000;;*-
+Dough (atta, ready);#E2C58A;;;dpb-
+@shelfC tub 1000
+Ground beef;#B3263E;1k;meat;*
+Chicken tray;#E9A7A2;1k;meat;*
+Lamb chops;#A8303E;1k;meat;*
+Goat pieces;#9A2A3A;1k;meat;dpb a
+Chicken thighs;#E0A090;1k;meat;*
+Whole chicken;#E8B0A0;;;*
+Beef steak;#A02A3A;1k;meat;ku c
+Beef strips (shawarma);#A83A3A;1k;meat;a
+Fish (fresh);#B8C8D0;1k;meat;*-
+Beef bacon (halal);#C06A5A;250;;k uc-
+Beef sausages (halal);#C07A5A;400;;k uc-
+Deli turkey slices;#D9A8A0;200;;uc-
+Cut fruit box;#F5A04A;600;;*-
+Salad box;#7FB05A;400;;uc-
+Cooked chicken;#E9C0A0;;;*-
+@door jar 500
+Ginger-garlic paste;#D8C48A;;;dpb
+Ketchup (door);#C0392B;;;*
+Mayonnaise (door);#FFF6DA;;;*
+Mustard (door);#D9B22A;;;uck c-
+Soy sauce (door);#3A1C0C;;bottle;*-
+Chili sauce (door);#B03A1E;;;*
+Jam (door);#9B2742;;;kuc
+Honey (door);#E5A62A;;;*-
+Mango pickle (door);#C9862B;;;dpb
+Mint chutney (door);#5A9A3A;;;dpb-
+Tamarind chutney (door);#6A3A1E;;;dpb-
+Pasta sauce (door);#C0392B;;;kuc-
+Salad dressing;#E8D090;;bottle;kuc
+Garlic sauce (toum);#FFFDF0;;;a
+Tahini (door);#D9B67A;;;a-
+Maple syrup (door);#A86A1E;;bottle;uc-
+Water bottles;#8CC4E8;1500;bottle;*
+Milk (door);#FFFFFF;1000;jug;*-
+Pickles (cucumber);#6A8A3A;;;*-
+Olive spread;#6A7A3A;;;a-
+@drawV bin 1200
+Cucumbers;#6FAE4E;;;*
+Capsicum / bell peppers;#E0603A;800;;*
+Green chilies;#5E9E3A;250;;dpb a
+Carrots;#E8892B;;;*
+Spinach;#3E8F4A;500;;*
+Cauliflower;#EFEBD8;;;*
+Okra;#6FAE4E;;;dpb a-
+Cabbage;#9DC86A;;;*
+Eggplant (brinjal);#5A2A5A;;;*
+Green beans;#5EA04A;;;*
+Lettuce;#8DC860;;;*
+Broccoli;#4A8A3A;;;*
+Zucchini;#6A9A4A;;;*
+Mushrooms;#D9C8A8;400;;*
+Celery;#9AC87A;;;kuc
+Beetroot;#8E1F4A;;;*
+Radish (mooli);#F2E6EA;;;dpb a
+Bottle gourd (lauki);#9AC87A;;;dpb-
+Bitter gourd (karela);#4A8A3A;;;dpb-
+Ridge gourd (tori);#6AA050;;;d-
+Fenugreek leaves (methi);#4A8A3A;;;dpb-
+Drumstick (moringa);#7AAA4A;;;d-
+Corn on the cob;#F2D23C;;;uc-
+Asparagus;#6AAA4A;;;kuc-
+@drawH herb 3
+Coriander;#4F9A3A;;;*
+Mint;#2F8F62;;;*
+Parsley;#3E8A3A;;;*
+Curry leaves;#3A7A2A;;;dpb
+Spring onions;#8DC860;;;*
+Dill;#6AAA4A;;;a b-
+Basil;#3E8F3A;;;kuc a-
+Lemongrass;#BAC86A;;;b-
+Grapes;#8A4A8A;800;bin;*
+Strawberries;#D93A4A;500;bin;kuc
+Blueberries;#4A4A8A;400;bin;uc-
+Mangoes (ripe);#F0A62B;1500;bin;dpb
+Limes;#8DB63C;500;bin;*
+Pears;#BAC86A;1000;bin;kuc-
+Figs (fresh);#5A3A5A;400;bin;a-
+Grapefruit;#F29A8A;1000;bin;uc-`;
+  var CUIS = [['d', 'Desi'], ['a', 'Arabic'], ['p', 'Pakistani'], ['b', 'Bangladeshi'], ['k', 'UK'], ['u', 'US'], ['c', 'Canadian']];
+  var SETUP_KEY = 'wc-setup-v1';
+  var SETUP = (function () {
+    var s = null; try { s = JSON.parse(localStorage.getItem(SETUP_KEY) || 'null'); } catch (e) { }
+    if (!s || typeof s !== 'object') s = {};
+    s.c = Array.isArray(s.c) && s.c.length ? s.c.filter(function (x) { return /^[dapbkuc]$/.test(x); }) : ['d', 'c'];
+    if (!s.c.length) s.c = ['d', 'c'];
+    s.n = +s.n > 0 ? Math.min(+s.n, 20) : 2; s.ov = s.ov && typeof s.ov === 'object' ? s.ov : {};
+    return s;
+  })();
+  var CAT = [];
+  (function () {
+    var TARE0 = { jar: 180, tin: 90, bottle: 250, sack: 150, can: 60, bag: 0, tub: 0, block: 0, bin: 0, meat: 120, jug: 0, eggs: 0, herb: 0, crate: 0 };
+    var PLACE = { frz1: 'fridge', frz2: 'fridge', shelfA: 'fridge', shelfB: 'fridge', shelfC: 'fridge', door: 'fridge', drawV: 'fridge', drawH: 'fridge' };
+    var LIDS = ['#3E7CB1', '#D9473B', '#2E7D5B', '#C0354B', '#E0A02A', '#6A4A9A'];
+    function norm(n) { return n.toLowerCase().replace(/\(.*?\)/g, '').replace(/^frozen /, '').replace(/[^a-z0-9]/g, ''); }
+    function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
+    function mk(o) {
+      var it = { id: o.id, name: o.name, place: PLACE[o.group] || 'pantry', group: o.group, type: o.type, color: o.color, cap: o.cap, per: 1, cuis: o.cuis, opt: !!o.opt };
+      var f = .3 + .7 * hash(o.id);
+      if (o.kg) { it.per = 1000; it.cap = 1; it.low = .25; it.step = .25; it.tare = 120; it.amount = Math.max(.25, Math.round(f * 4) / 4); }
+      else if (o.count) { it.count = true; it.low = Math.max(1, Math.round(o.cap * .2)); it.step = 1; it.tare = 0; it.amount = Math.max(1, Math.round(o.cap * f)); }
+      else if (o.type === 'herb') { it.low = .5; it.step = .25; it.tare = 0; it.amount = Math.max(.5, Math.round(o.cap * f * 4) / 4); }
+      else { it.low = Math.round(o.cap * .2); it.step = stepFor(o.cap, false); it.tare = TARE0[o.type] || 0; it.amount = Math.max(it.step, Math.round(o.cap * f / it.step) * it.step); }
+      if (o.type === 'tub') it.lid = LIDS[Math.floor(hash(o.id + 'l') * LIDS.length)];
+      if (o.type === 'jar' && (o.cap <= 200 || it.place === 'fridge')) it.small = true;
+      if (o.name.length > 15) { var w = o.name.replace(/\s*\(.*\)/, '').split(' '); it.tag = w.length > 2 ? w.slice(0, 2).join(' ') : w.join(' '); }
+      return it;
+    }
+    // existing hand-made demo items: tag them with the cuisines that use them
+    var DC = { oats: '*', maida: '*', sooji: 'dpba', basmati: '*', sona: 'd', attasack: 'dpb', sugar: '*', salt: '*', chai: 'dpb', green: '*', coffee: '*', biscuits: '*', mayo: '*', soya: '*', sunflower: '*', olive: '*', coconutoil: '*', water: '*', chicken: '*', peas: '*', icecream: '*', frozenbeef: '*', milk: '*', juice: '*', eggs: '*', butter: '*', cheese: '*', beef: '*', tray: '*', fwater: '*', fruitbox: '*', coriander: '*', mint: '*', leftover: '*', leftrice: '*' };
+    var DG = { lentils: 'dpb', grains: 'dpb', flours: 'dpb', sacks: '*', tea: '*', sauces: 'dpb', snacks: 'dpb', oils: '*', wspices: 'dpba', gspices: 'dpba', baking: '*', canned: '*', produce: '*', drawV: '*', drawH: '*', frz1: '*', frz2: '*', shelfA: '*', shelfB: '*', shelfC: '*', door: '*' };
+    var RENAME = { chicken: 'Chicken (frozen)', frozenbeef: 'Beef (frozen)', beef: 'Ground beef' };
+    var seen = {};
+    DEMO.forEach(function (d) {
+      if (RENAME[d.id]) d.name = RENAME[d.id];
+      d.cuis = DC[d.id] || DG[d.group] || '*'; d.opt = false; seen[d.group + '|' + norm(d.name)] = 1; CAT.push(d);
+    });
+    var grp = null, dt = 'jar', dcap = 500, ids = {};
+    CAT_DSL.split('\n').forEach(function (ln) {
+      ln = ln.trim(); if (!ln) return;
+      if (ln.charAt(0) === '@') { var h = ln.slice(1).split(' '); grp = h[0]; dt = h[1]; dcap = +h[2]; return; }
+      var p = ln.split(';'), name = p[0].trim(), color = p[1] || '#E9B44C', capS = (p[2] || '').trim(), type = (p[3] || '').trim() || dt, cu = (p[4] || '*').replace(/\s+/g, ''), opt = false;
+      if (/-$/.test(cu)) { opt = true; cu = cu.slice(0, -1); }
+      var k = grp + '|' + norm(name); if (seen[k]) return; seen[k] = 1;
+      var kg = /k$/.test(capS) && capS !== '', count = /c$/.test(capS), cap = capS ? parseFloat(capS) : dcap;
+      if (kg) type = 'meat';
+      var id = 'c_' + slug(name) + '_' + grp; while (ids[id]) id += 'x'; ids[id] = 1;
+      CAT.push(mk({ id: id, name: name, group: grp, type: type, color: color, cap: cap, kg: kg, count: count, cuis: cu, opt: opt }));
+    });
+  })();
+  function catOn(it) {
+    if (SETUP.ov.hasOwnProperty(it.id)) return !!SETUP.ov[it.id];
+    if (it.opt) return false;
+    return catMatch(it);
+  }
+  function catMatch(it) {
+    if (it.cuis === '*' || it.cuis.indexOf('*') >= 0) return true;
+    for (var i = 0; i < SETUP.c.length; i++) if (it.cuis.indexOf(SETUP.c[i]) >= 0) return true;
+    return false;
+  }
+  var DEMO_MAP = {}; DEMO.forEach(function (d) { DEMO_MAP[d.id] = 1; });
+
+  var ITEMS = JSON.parse(JSON.stringify(CAT.filter(catOn).map(function (c) { var o = JSON.parse(JSON.stringify(c)); return o; })));
   var editing = null;
   var draft = null;
   var sheetSvg = null;
@@ -3406,7 +3983,30 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
       return u;
     }
     function place(o, unit, x, y, z) { o.g.position.set(x, y, z); o.g.scale.setScalar(1); unit.add(o.g); }
-    function itemsOf(gid) { return ITEMS.filter(function (i) { return i.group === gid; }).map(function (it) { return byItem[it.id] || buildItem(it); }); }
+    // ---------- pages: a shelf shows one page of items at a time (keeps the room light on phones); the zoom header pages through the rest ----------
+    var PAGE = {}, ZONE_OF = { frz1: 'freezer', frz2: 'freezer', shelfA: 'fridge', shelfB: 'fridge', shelfC: 'fridge', door: 'door', drawV: 'veg', drawH: 'veg' };
+    function zoneOf(g) { return ZONE_OF[g] || g; }
+    function pageSize(g) { if (g === 'produce') return 9999; var q = window.WCQ >= 2 ? 1 : window.WCQ === 1 ? .85 : .65, b; if (ZONE_OF[g]) b = 8; else { var c = ZC[g]; if (!c) b = 12; else if (c.floor) b = 6; else if (g === 'gspices' || g === 'wspices') b = 12; else b = c.u === 'back' ? 8 : 6; } return Math.max(3, Math.round(b * q)); }
+    function pageSlice(g, all) { var ps = pageSize(g); if (all.length <= ps) return all; var pg = Math.min(PAGE[zoneOf(g)] || 0, Math.ceil(all.length / ps) - 1); return all.slice(pg * ps, (pg + 1) * ps); }
+    function groupAll(g) { return ZONE_OF[g] ? ITEMS.filter(function (it) { return it.place === 'fridge' && (FPLACE[it.id] || it.group) === g; }) : ITEMS.filter(function (i) { return i.group === g; }); }
+    function groupsOfZone(z) { var r = []; Object.keys(ZONE_OF).forEach(function (g) { if (ZONE_OF[g] === z) r.push(g); }); return r.length ? r : [z]; }
+    function unbuild(it) {
+      var o = byItem[it.id]; if (!o) return;
+      if (o.g.parent) o.g.parent.remove(o.g); if (o.ticket.parent) o.ticket.parent.remove(o.ticket);
+      o.g.traverse(function (c) { if (c.userData && c.userData.id === it.id) { var i = hits.indexOf(c); if (i >= 0) hits.splice(i, 1); i = hitsF.indexOf(c); if (i >= 0) hitsF.splice(i, 1); } });
+      if (o.hit) { var k0 = hits.indexOf(o.hit); if (k0 >= 0) hits.splice(k0, 1); k0 = hitsF.indexOf(o.hit); if (k0 >= 0) hitsF.splice(k0, 1); }
+      var k = objs.indexOf(o); if (k >= 0) objs.splice(k, 1); k = pops.indexOf(o); if (k >= 0) pops.splice(k, 1);
+      try { if (o.ticket.material.map) o.ticket.material.map.dispose(); o.ticket.material.dispose(); } catch (e) { }
+      delete byItem[it.id]; delete texCache['L' + it.id]; labels = labels.filter(function (e) { return e.id !== it.id; });
+    }
+    function pageVisible(g, all) { var vis = pageSlice(g, all), keep = {}; vis.forEach(function (it) { keep[it.id] = 1; }); all.forEach(function (it) { if (!keep[it.id] && byItem[it.id]) unbuild(it); }); return vis; }
+    T.pageInfo = function (z) { var ps = 0, mx = 0; groupsOfZone(z).forEach(function (g) { var n = groupAll(g).length, p = Math.ceil(n / pageSize(g)); if (p > mx) mx = p; }); return { page: Math.min(PAGE[z] || 0, Math.max(0, mx - 1)), pages: Math.max(1, mx) }; };
+    T.pageGo = function (z, d) {
+      var inf = T.pageInfo(z), np = Math.max(0, Math.min(inf.pages - 1, inf.page + d)); if (np === inf.page) return false;
+      PAGE[z] = np; groupsOfZone(z).forEach(function (g) { relayout(g); });
+      if (Z.on && ZC[z]) T.zoomRefit(); dirty = true; return true;
+    };
+    function itemsOf(gid) { return pageVisible(gid, groupAll(gid)).map(function (it) { return byItem[it.id] || buildItem(it); }); }
 
     // ---------- zones: every shelf zone owns a Group inside its unit and is laid out from its item list.
     // Rows fill the board edge to edge; when a row is full the rest climb a stepped riser behind it (tier 1, tier 2 ...). ----------
@@ -3465,6 +4065,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
           zEdge = zmin - .015;
         });
         if (!list.length) { bb.u0 = -.4; bb.u1 = .4; bb.y1 = y + .3; }
+        if (bb.u1 - bb.u0 < 1.1) { var cu0 = (bb.u0 + bb.u1) / 2; bb.u0 = cu0 - .55; bb.u1 = cu0 + .55; }
         bb.y0 = y - .1; bb.y1 = Math.max(bb.y1, y + .22);
         var top = Math.min(y + .44, un.top - .04);
         zhit(zn, L, .16, .14, 0, y - .05, DEPTH - .03);
@@ -4731,6 +5332,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
       } else if (Z.moved) { p = zPose(); Z.moved = false; } else return;
       applyPose(p); clipTo(p.r);
     }
+    T.stat = function () { var i = renderer ? renderer.info : null; return { objs: objs.length, tex: i && i.memory.textures, geo: i && i.memory.geometries, calls: i && i.render.calls, tris: i && i.render.triangles, prog: i && i.programs && i.programs.length }; };
     T.zoomed = function () { return Z.on && Z.fly && Z.fly.out ? null : (Z.on ? Z.gid : null); };
     T.zoomTo = function (id, instant) {
       var zn = zones[id]; if (!zn || !T.on || S) return false;
@@ -4856,6 +5458,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     T.addItem = function (it, quiet) {
       if (!T.built) return;
       var o = byItem[it.id] || buildItem(it);
+      var ag = FPLACE[it.id] || it.group, aa = groupAll(ag), ai = aa.indexOf(it); if (ai >= 0 && ag !== 'produce') PAGE[zoneOf(ag)] = Math.floor(ai / pageSize(ag));
       o.cur = 0; o.tgt = 0; o.apply(0); drawTicket(o); o.dot.visible = isLow(it);
       relayout(it.group);
       o.tgt = o.ratio();
@@ -4898,7 +5501,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     function relayoutF(gid) {
       var cfg = FGC[gid]; if (!cfg) return;
       var list = [], nr = cfg.rows.length, rows = [], i;
-      ITEMS.forEach(function (it) { if (it.place === 'fridge' && (FPLACE[it.id] || it.group) === gid) list.push(byItem[it.id] || buildItem(it)); });
+      pageVisible(gid, groupAll(gid)).forEach(function (it) { list.push(byItem[it.id] || buildItem(it)); });
       cfg.list = list;
       if (cfg.even) {
         list = list.slice().sort(function (a, b) { return b.h - a.h; });
@@ -5261,7 +5864,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     if (!editing) return;
     draft = Object.assign({}, editing);
     $('#sTitle').textContent = editing.name;
-    $('#sGroup').textContent = groupName(editing.group);
+    $('#sGroup').textContent = groupName(editing.group) + (editing.brand ? ' · ' + editing.brand : '');
     var arch = $('#sArch');
     arch.classList.add('still');
     arch.innerHTML = buildSVG(draft, 'sh', 'sheet-svg');
@@ -5349,16 +5952,8 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
   }
 
   function resetDemo() {
-    ITEMS.filter(function (i) { return i.userAdded; }).forEach(function (it) {
-      ITEMS.splice(ITEMS.indexOf(it), 1);
-      if (T.built && (T.on || T.fOn)) T.removeItem(it.id, it.group);
-    });
-    DEMO.forEach(function (d) { var it = byId(d.id); if (it) Object.assign(it, JSON.parse(JSON.stringify(d))); });
-    try { localStorage.removeItem(LS_KEY); } catch (e) { }
-    if (zoomed) refitZoom();
-    if (!(T.built && (T.on || T.fOn))) rerenderRoom();
-    toast('Demo stock restored');
-    refreshAll(true); shelfCounts();
+    try { localStorage.removeItem(LS_KEY); localStorage.removeItem(SETUP_KEY); } catch (e) { }
+    toast('Stock restored'); setTimeout(function () { location.reload(); }, 300);
   }
 
   // ----- shelves (3D rooms): floating tags, bottom rail, zoom header. In the DOM fallback the old chips stay. -----
@@ -5397,11 +5992,13 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
   function mkZoomUI(host) {
     var h = document.createElement('div'), a = document.createElement('button');
     h.className = 'zhead zui'; h.hidden = true;
-    h.innerHTML = '<button class="zback" type="button" aria-label="Back to the room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Room</button><span class="zname" aria-live="polite"></span>';
+    h.innerHTML = '<button class="zback" type="button" aria-label="Back to the room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Room</button><span class="zname" aria-live="polite"></span><button class="zpg zprev" type="button" aria-label="Previous items" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="zpg znext" type="button" aria-label="More items" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
     a.className = 'zadd zui'; a.type = 'button'; a.hidden = true; a.setAttribute('aria-label', 'Add an item to this shelf');
     a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add';
     host.appendChild(h); host.appendChild(a);
     h.querySelector('.zback').addEventListener('click', backToRoom);
+    h.querySelector('.zprev').addEventListener('click', function () { if (zoomed && T.pageGo(zoomed, -1)) syncShelfUI(); });
+    h.querySelector('.znext').addEventListener('click', function () { if (zoomed && T.pageGo(zoomed, 1)) syncShelfUI(); });
     a.addEventListener('click', function () { openAdd(zoomed); });
     return { h: h, a: a };
   }
@@ -5425,7 +6022,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     ['pantry'].forEach(function (p) {
       var on = !!s && s.room === p, u = zUI[p];
       u.h.hidden = !on; u.a.hidden = !on;
-      if (on) u.h.querySelector('.zname').textContent = s.name + ' · ' + shelfItems(s).length;
+      if (on) { var pi = T.pageInfo ? T.pageInfo(s.id) : { page: 0, pages: 1 }; u.h.querySelector('.zname').textContent = s.name + ' · ' + shelfItems(s).length + (pi.pages > 1 ? ' · page ' + (pi.page + 1) + '/' + pi.pages : ''); u.h.querySelector('.zprev').hidden = pi.pages < 2 || pi.page === 0; u.h.querySelector('.znext').hidden = pi.pages < 2 || pi.page >= pi.pages - 1; }
     });
     rail.querySelectorAll('.spill').forEach(function (b) {
       var on = !!s && b.getAttribute('data-shelf') === s.id;
@@ -5489,6 +6086,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
       var d = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
       if (!d || typeof d !== 'object') return;
       if (d.amounts && typeof d.amounts === 'object') Object.keys(d.amounts).forEach(function (id) { var it = byId(id), a = num(d.amounts[id]); if (it && a !== null && a >= 0) it.amount = a; });
+      if (d.brands && typeof d.brands === 'object') Object.keys(d.brands).forEach(function (id) { var it = byId(id); if (it && typeof d.brands[id] === 'string') it.brand = d.brands[id].slice(0, 30); });
       if (d.tares && typeof d.tares === 'object') Object.keys(d.tares).forEach(function (id) { var it = byId(id), a = num(d.tares[id]); if (it && a !== null && a >= 0) it.tare = a; });
       if (Array.isArray(d.added)) d.added.forEach(function (a) {
         if (!a || typeof a.id !== 'string' || typeof a.name !== 'string' || byId(a.id) || !a.group || !GROUP_OK[a.group]) return;
@@ -5500,8 +6098,8 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
   }
   function saveStore() {
     try {
-      var d = { v: 1, amounts: {}, tares: {}, added: [] };
-      ITEMS.forEach(function (it) { if (it.userAdded) d.added.push(it); else { d.amounts[it.id] = it.amount; d.tares[it.id] = it.tare; } });
+      var d = { v: 1, amounts: {}, tares: {}, brands: {}, added: [] };
+      ITEMS.forEach(function (it) { if (it.userAdded) d.added.push(it); else { d.amounts[it.id] = it.amount; d.tares[it.id] = it.tare; if (it.brand) d.brands[it.id] = it.brand; } });
       localStorage.setItem(LS_KEY, JSON.stringify(d));
     } catch (e) { }
   }
@@ -5571,9 +6169,9 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     $('#aQuick').innerHTML = q.map(function (a, i) { return '<button class="qchip" type="button" data-q="' + i + '"><span class="qd" style="background:' + a[1] + '"></span>' + esc(a[0]) + '</button>'; }).join('');
     AD.quick = q;
     if (edit) {
-      $('#aName').value = edit.name; AD.color = edit.color; AD.c = edit.type; AD.unit = edit.count ? 'count' : edit.type === 'bottle' ? 'ml' : 'g'; AD.cap = edit.cap; AD.low = edit.low;
+      $('#aName').value = edit.name; $('#aBrand').value = edit.brand || ''; AD.color = edit.color; AD.c = edit.type; AD.unit = edit.count ? 'count' : edit.type === 'bottle' ? 'ml' : 'g'; AD.cap = edit.cap; AD.low = edit.low;
       $('#aAmt').value = edit.amount; $('#aTare').value = edit.tare || '';
-    } else { $('#aName').value = ''; $('#aAmt').value = ''; $('#aTare').value = ''; }
+    } else { $('#aName').value = ''; $('#aBrand').value = ''; $('#aAmt').value = ''; $('#aTare').value = ''; }
     addSync(true);
     $('#addWrap').classList.add('open');
     if (!edit) setTimeout(function () { try { $('#aName').focus({ preventScroll: true }); } catch (e) { } }, 350);
@@ -5620,7 +6218,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     if (AD.edit) {
       it = AD.edit;
       var changed = it.name !== name || it.cap !== cap || it.color !== AD.color;
-      it.name = name; it.tag = name.length > 15 ? undefined : it.tag; it.cap = cap; it.low = low; it.amount = amt; it.color = AD.color; it.tare = isNaN(tare) ? it.tare : tare; it.step = stepFor(cap, it.count);
+      it.brand = $('#aBrand').value.trim().slice(0, 30) || undefined; it.name = name; it.tag = name.length > 15 ? undefined : it.tag; it.cap = cap; it.low = low; it.amount = amt; it.color = AD.color; it.tare = isNaN(tare) ? it.tare : tare; it.step = stepFor(cap, it.count);
       closeAdd(); closeSheet();
       T.rebuildItem(it); if (!T.built || !(T.on || T.fOn)) rerenderRoom();
       toast('Saved: ' + label(it)); saveStore(); refreshAll(false); shelfCounts(); if (zoomed) refitZoom();
@@ -5628,6 +6226,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     }
     var type = AD.c, g = AD.place === 'pantry' ? AD.sid : groupFor(AD.sid);
     it = { id: 'u_' + slug(name) + '_' + Date.now().toString(36), name: name, place: AD.place, group: g, type: type, color: AD.color, amount: amt, cap: cap, low: low, step: stepFor(cap, count), tare: isNaN(tare) ? (count ? 0 : TARE_DEF[type] || 0) : tare, per: 1, userAdded: true };
+    var br = $('#aBrand').value.trim().slice(0, 30); if (br) it.brand = br;
     if (count) it.count = true;
     if (type === 'jar' && cap <= 200 && !count) it.small = true;
     if (type === 'jar' && AD.place === 'fridge') it.small = true;
@@ -6070,6 +6669,51 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
   window.addEventListener('popstate', routeHash);
 
   $('#resetBtn').addEventListener('click', resetDemo);
+  (function () {
+    var W = null, wrap = $('#stockWrap'), list = $('#stList'), q = $('#stQ'), qt = 0;
+    function defOn(it) { if (it.opt) return false; return match(it); }
+    function match(it) { if (it.cuis.indexOf('*') >= 0) return true; for (var i = 0; i < W.c.length; i++) if (it.cuis.indexOf(W.c[i]) >= 0) return true; return false; }
+    function on(it) { return W.ov.hasOwnProperty(it.id) ? !!W.ov[it.id] : defOn(it); }
+    function total() { var n = 0; CAT.forEach(function (it) { if (on(it)) n++; }); return n; }
+    function drawCuis() {
+      $('#stCuis').innerHTML = CUIS.map(function (c) { return '<button class="opt" type="button" data-cu="' + c[0] + '" aria-pressed="' + (W.c.indexOf(c[0]) >= 0) + '">' + c[1] + '</button>'; }).join('');
+    }
+    function drawList() {
+      var f = q.value.trim().toLowerCase(), h = '', cnt = total();
+      GROUPS.forEach(function (g) {
+        var rows = CAT.filter(function (it) { return it.group === g.id && (match(it) || W.ov[it.id]) && (!f || it.name.toLowerCase().indexOf(f) >= 0 || (it.brand || '').toLowerCase().indexOf(f) >= 0); });
+        if (!rows.length) return;
+        var on_ = rows.filter(on).length;
+        h += '<div class="sgh"><span>' + g.name + '</span><small>' + on_ + ' of ' + rows.length + '</small></div>';
+        rows.forEach(function (it) { h += '<button class="srow" type="button" data-id="' + it.id + '" aria-pressed="' + on(it) + '"><i></i>' + it.name.replace(/&/g, '&amp;').replace(/</g, '&lt;') + (it.opt ? '<em>optional</em>' : '') + '</button>'; });
+      });
+      list.innerHTML = h || '<p class="note">Nothing matches that search.</p>';
+      $('#stSave').textContent = 'Save and restock (' + cnt + ' items)';
+    }
+    function open_() { W = { c: SETUP.c.slice(), n: SETUP.n, ov: JSON.parse(JSON.stringify(SETUP.ov)) }; q.value = ''; $('#stN').value = W.n; drawCuis(); drawList(); wrap.classList.add('open'); list.parentNode.scrollTop = 0; }
+    function close_() { wrap.classList.remove('open'); }
+    $('#stockBtn').addEventListener('click', open_);
+    $('#stClose').addEventListener('click', close_);
+    wrap.addEventListener('click', function (e) {
+      if (e.target === wrap) { close_(); return; }
+      var cu = e.target.closest('[data-cu]');
+      if (cu) { var k = cu.getAttribute('data-cu'), i = W.c.indexOf(k); if (i >= 0) { if (W.c.length > 1) W.c.splice(i, 1); else toast('Keep at least one cuisine'); } else W.c.push(k); drawCuis(); drawList(); return; }
+      var r = e.target.closest('.srow');
+      if (r) {
+        var id = r.getAttribute('data-id'), it = CAT.filter(function (x) { return x.id === id; })[0], v = !on(it);
+        if (v === defOn(it)) delete W.ov[id]; else W.ov[id] = v;
+        r.setAttribute('aria-pressed', v); $('#stSave').textContent = 'Save and restock (' + total() + ' items)';
+        var gh = r.previousElementSibling; while (gh && !gh.classList.contains('sgh')) gh = gh.previousElementSibling;
+        if (gh) { var grp = CAT.filter(function (x) { return x.id === id; })[0].group, rows = list.querySelectorAll('.srow'), t = 0, n = 0, el = gh.nextElementSibling; while (el && !el.classList.contains('sgh')) { t++; if (el.getAttribute('aria-pressed') === 'true') n++; el = el.nextElementSibling; } gh.querySelector('small').textContent = n + ' of ' + t; }
+      }
+    });
+    q.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(drawList, 120); });
+    $('#stSave').addEventListener('click', function () {
+      var n = parseInt($('#stN').value, 10); W.n = n > 0 ? Math.min(n, 20) : 2;
+      try { localStorage.setItem(SETUP_KEY, JSON.stringify({ c: W.c, n: W.n, ov: W.ov })); } catch (e) { }
+      $('#stSave').textContent = 'Restocking…'; setTimeout(function () { location.reload(); }, 200);
+    });
+  })();
   (function () { var b = $('#qualBtn'), nm = ['Light', 'Balanced', 'High']; function lab() { b.textContent = 'Quality: ' + nm[window.WCQ]; } lab();
     b.addEventListener('click', function () { window.WCSETQ((window.WCQ + 1) % 3); lab(); b.textContent += ' (reloading)'; setTimeout(function () { location.reload(); }, 250); }); })();
 
@@ -6083,7 +6727,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     closeRoom();
   });
 
-  window.WC = { get items() { return ITEMS; }, byId: byId, short: short, saveStore: saveStore, refreshAll: refreshAll, toast: toast };
+  window.WC = { stat: function () { return T.stat(); }, get items() { return ITEMS; }, byId: byId, short: short, saveStore: saveStore, refreshAll: refreshAll, toast: toast };
   updateGlance();
   routeHash();
   // the hallway is the home screen: build it right after the first paint (the DOM home shows nothing but text meanwhile)

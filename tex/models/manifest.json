@@ -1,0 +1,443 @@
+{
+ "library": {
+  "Shelf_01": {
+   "dir": "Shelf_01",
+   "file": "Shelf_01_1k.json",
+   "height": 2.08
+  },
+  "bananas": {
+   "dir": "bananas",
+   "file": "bananas_1k.json",
+   "height": 0.179
+  },
+  "binder_notebook": {
+   "dir": "binder_notebook",
+   "file": "binder_notebook_1k.json",
+   "height": 0.025
+  },
+  "book_encyclopedia_set_01": {
+   "dir": "book_encyclopedia_set_01",
+   "file": "book_encyclopedia_set_01_1k.json",
+   "height": 0.237
+  },
+  "brass_pan_01": {
+   "dir": "brass_pan_01",
+   "file": "brass_pan_01_1k.json",
+   "height": 0.053
+  },
+  "brass_pot_01": {
+   "dir": "brass_pot_01",
+   "file": "brass_pot_01_1k.json",
+   "height": 0.291
+  },
+  "brass_pot_02": {
+   "dir": "brass_pot_02",
+   "file": "brass_pot_02_1k.json",
+   "height": 0.109
+  },
+  "carved_wooden_plate": {
+   "dir": "carved_wooden_plate",
+   "file": "carved_wooden_plate_1k.json",
+   "height": 0.038
+  },
+  "ceramic_pot": {
+   "dir": "ceramic_pot",
+   "file": "ceramic_pot_1k.json",
+   "height": 0.372
+  },
+  "ceramic_vase_01": {
+   "dir": "ceramic_vase_01",
+   "file": "ceramic_vase_01_1k.json",
+   "height": 0.4
+  },
+  "ceramic_vase_02": {
+   "dir": "ceramic_vase_02",
+   "file": "ceramic_vase_02_1k.json",
+   "height": 0.309
+  },
+  "ceramic_vase_03": {
+   "dir": "ceramic_vase_03",
+   "file": "ceramic_vase_03_1k.json",
+   "height": 0.414
+  },
+  "ceramic_vase_04": {
+   "dir": "ceramic_vase_04",
+   "file": "ceramic_vase_04_1k.json",
+   "height": 0.342
+  },
+  "clipboard": {
+   "dir": "clipboard",
+   "file": "clipboard_1k.json",
+   "height": 0.042
+  },
+  "food_apple_01": {
+   "dir": "food_apple_01",
+   "file": "food_apple_01_1k.json",
+   "height": 0.085
+  },
+  "food_avocado_01": {
+   "dir": "food_avocado_01",
+   "file": "food_avocado_01_1k.json",
+   "height": 0.12
+  },
+  "food_ginger_01": {
+   "dir": "food_ginger_01",
+   "file": "food_ginger_01_1k.json",
+   "height": 0.035,
+   "rx": 1.5708
+  },
+  "food_kiwi_01": {
+   "dir": "food_kiwi_01",
+   "file": "food_kiwi_01_1k.json",
+   "height": 0.07
+  },
+  "food_lime_01": {
+   "dir": "food_lime_01",
+   "file": "food_lime_01_1k.json",
+   "height": 0.055
+  },
+  "food_pears_asian_01": {
+   "dir": "food_pears_asian_01",
+   "file": "food_pears_asian_01_1k.json",
+   "height": 0.11
+  },
+  "food_pomegranate_01": {
+   "dir": "food_pomegranate_01",
+   "file": "food_pomegranate_01_1k.json",
+   "height": 0.09
+  },
+  "lemon": {
+   "dir": "lemon",
+   "file": "lemon_1k.json",
+   "height": 0.095
+  },
+  "planter_pot_clay": {
+   "dir": "planter_pot_clay",
+   "file": "planter_pot_clay_1k.json",
+   "height": 0.222
+  },
+  "potted_plant_01": {
+   "dir": "potted_plant_01",
+   "file": "potted_plant_01_1k.json",
+   "height": 1.35
+  },
+  "potted_plant_02": {
+   "dir": "potted_plant_02",
+   "file": "potted_plant_02_1k.json",
+   "height": 0.6
+  },
+  "potted_plant_04": {
+   "dir": "potted_plant_04",
+   "file": "potted_plant_04_1k.json",
+   "height": 0.24
+  },
+  "standing_chalkboard_01": {
+   "dir": "standing_chalkboard_01",
+   "file": "standing_chalkboard_01_1k.json",
+   "height": 1.509
+  },
+  "sweet_potato": {
+   "dir": "sweet_potato",
+   "file": "sweet_potato_1k.json",
+   "height": 0.13
+  },
+  "tea_set_01": {
+   "dir": "tea_set_01",
+   "file": "tea_set_01_1k.json",
+   "height": 0.165
+  },
+  "wicker_basket_01": {
+   "dir": "wicker_basket_01",
+   "file": "wicker_basket_01_1k.json",
+   "height": 0.117
+  },
+  "wine_bottles_01": {
+   "dir": "wine_bottles_01",
+   "file": "wine_bottles_01_1k.json",
+   "height": 0.331
+  },
+  "wooden_bowl_01": {
+   "dir": "wooden_bowl_01",
+   "file": "wooden_bowl_01_1k.json",
+   "height": 0.094
+  },
+  "wooden_bowl_02": {
+   "dir": "wooden_bowl_02",
+   "file": "wooden_bowl_02_1k.json",
+   "height": 0.073
+  },
+  "wooden_cutting_board": {
+   "dir": "wooden_cutting_board",
+   "file": "wooden_cutting_board_1k.json",
+   "height": 0.041
+  },
+  "wooden_display_shelves_01": {
+   "dir": "wooden_display_shelves_01",
+   "file": "wooden_display_shelves_01_1k.json",
+   "height": 1.556
+  },
+  "wooden_spoon": {
+   "dir": "wooden_spoon",
+   "file": "wooden_spoon_1k.json",
+   "height": 0.025
+  },
+  "yellow_onion": {
+   "dir": "yellow_onion",
+   "file": "yellow_onion_1k.json",
+   "height": 0.086
+  }
+ },
+ "plants": [
+  {
+   "key": "potted_plant_04",
+   "at": [
+    -1.72,
+    1.42,
+    -2.04
+   ],
+   "ry": 0.4,
+   "height": 0.24,
+   "pr": 1,
+   "repl": "sillplant"
+  },
+  {
+   "key": "planter_pot_clay",
+   "at": [
+    -1.4,
+    1.42,
+    -2.03
+   ],
+   "height": 0.15,
+   "pr": 1,
+   "herb": 0.22
+  },
+  {
+   "key": "potted_plant_01",
+   "at": [
+    1.3,
+    0,
+    2.62
+   ],
+   "ry": 2.2,
+   "height": 1.15,
+   "pr": 6,
+   "far": 9
+  },
+  {
+   "key": "potted_plant_02",
+   "at": [
+    -1.72,
+    0.94,
+    1.02
+   ],
+   "ry": 0.5,
+   "height": 0.5,
+   "pr": 4
+  }
+ ],
+ "bottles": [
+  {
+   "key": "wine_bottles_01",
+   "node": 0,
+   "at": [
+    -1.86,
+    0.94,
+    -1.82
+   ],
+   "pr": 3,
+   "repl": "props:bottlesL"
+  },
+  {
+   "key": "wine_bottles_01",
+   "node": 2,
+   "at": [
+    -1.76,
+    0.94,
+    -1.78
+   ],
+   "ry": 0.6,
+   "pr": 3
+  },
+  {
+   "key": "wine_bottles_01",
+   "node": 1,
+   "at": [
+    1.86,
+    0.94,
+    1.76
+   ],
+   "pr": 3,
+   "repl": "props:bottlesR"
+  },
+  {
+   "key": "wine_bottles_01",
+   "node": 3,
+   "at": [
+    1.8,
+    0.94,
+    1.63
+   ],
+   "ry": 1,
+   "pr": 3
+  }
+ ],
+ "decor": [
+  {
+   "special": "fruitbowl",
+   "at": [
+    1.66,
+    0.94,
+    1.42
+   ],
+   "ry": 0.3,
+   "pr": 2,
+   "repl": "props:bowlR"
+  },
+  {
+   "key": "wooden_cutting_board",
+   "at": [
+    -1.3,
+    0.94,
+    -1.99
+   ],
+   "rx": 1.3,
+   "wallz": -1.985,
+   "repl": "props:board",
+   "pr": 3
+  },
+  {
+   "key": "wooden_spoon",
+   "at": [
+    -1.05,
+    0.94,
+    -1.78
+   ],
+   "ry": 0.4,
+   "pr": 3
+  },
+  {
+   "key": "brass_pan_01",
+   "at": [
+    -0.72,
+    2.5,
+    -1.975
+   ],
+   "rx": 1.5708,
+   "rest": true,
+   "wallz": -1.975,
+   "pr": 4
+  },
+  {
+   "key": "brass_pot_01",
+   "on": "back",
+   "at": [
+    -0.2,
+    0,
+    0.25
+   ],
+   "height": 0.24,
+   "repl": "back:pot",
+   "pr": 3
+  },
+  {
+   "key": "ceramic_vase_01",
+   "on": "back",
+   "at": [
+    0.62,
+    0,
+    0.24
+   ],
+   "height": 0.36,
+   "repl": "back:jar",
+   "pr": 3
+  },
+  {
+   "key": "wooden_bowl_02",
+   "on": "back",
+   "at": [
+    0.86,
+    0,
+    0.27
+   ],
+   "repl": "back:bowl",
+   "pr": 3
+  },
+  {
+   "key": "ceramic_vase_03",
+   "on": "back",
+   "at": [
+    0.99,
+    0,
+    0.2
+   ],
+   "height": 0.38,
+   "pr": 3
+  },
+  {
+   "key": "tea_set_01",
+   "node": 5,
+   "on": "left",
+   "at": [
+    0.1,
+    0,
+    0.25
+   ],
+   "repl": "left:pot",
+   "pr": 3
+  },
+  {
+   "key": "tea_set_01",
+   "node": 1,
+   "on": "left",
+   "at": [
+    0.0,
+    0,
+    0.2
+   ],
+   "pr": 3
+  },
+  {
+   "key": "ceramic_vase_04",
+   "on": "left",
+   "at": [
+    -0.62,
+    0,
+    0.22
+   ],
+   "height": 0.32,
+   "pr": 3
+  },
+  {
+   "key": "ceramic_vase_02",
+   "on": "left",
+   "at": [
+    0.66,
+    0,
+    0.2
+   ],
+   "height": 0.28,
+   "pr": 4
+  },
+  {
+   "key": "brass_pot_02",
+   "on": "right",
+   "at": [
+    0.2,
+    0,
+    0.25
+   ],
+   "repl": "right:pot",
+   "pr": 3
+  },
+  {
+   "key": "carved_wooden_plate",
+   "on": "right",
+   "at": [
+    -0.6,
+    0,
+    0.25
+   ],
+   "pr": 4
+  }
+ ]
+}

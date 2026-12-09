@@ -1227,11 +1227,12 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     { id: 'tea', name: 'Tea, coffee & drinks', place: 'pantry', wall: 'left' },
     { id: 'sauces', name: 'Sauces & pickles', place: 'pantry', wall: 'left' },
     { id: 'snacks', name: 'Biscuits & snacks', place: 'pantry', wall: 'left' },
-    { id: 'oils', name: 'Oils & ghee', place: 'pantry', wall: 'left', floor: true },
+    { id: 'oils', name: 'Oils & ghee', place: 'pantry', wall: 'back' },
     { id: 'wspices', name: 'Whole spices', place: 'pantry', wall: 'right' },
     { id: 'gspices', name: 'Ground spices', place: 'pantry', wall: 'right', cls: 'rack' },
     { id: 'baking', name: 'Baking & dry fruit', place: 'pantry', wall: 'right' },
     { id: 'canned', name: 'Canned', place: 'pantry', wall: 'right' },
+    { id: 'small', name: 'Small items', place: 'pantry', wall: 'back' },
     { id: 'produce', name: 'Produce drawers', place: 'pantry', wall: 'right', floor: true },
     { id: 'frz1', name: 'Freezer top shelf', place: 'fridge', cls: 'fz' },
     { id: 'frz2', name: 'Freezer bottom shelf', place: 'fridge', cls: 'fz' },
@@ -1322,7 +1323,7 @@ var t=setInterval(function(){if(wrap())clearInterval(t)},30);setTimeout(function
     { id: 'raisins', name: 'Raisins', place: 'pantry', group: 'baking', type: 'jar', color: '#5B2B3A', amount: 280, cap: 500, low: 100, step: 25, tare: 180, per: 1 },
     { id: 'jaggery', name: 'Jaggery', place: 'pantry', group: 'baking', type: 'tin', color: '#B8772C', amount: 350, cap: 500, low: 100, step: 25, tare: 90, per: 1 },
     { id: 'bakingsoda', name: 'Baking soda', place: 'pantry', group: 'baking', type: 'tin', color: '#F5F5F0', amount: 80, cap: 200, low: 50, step: 10, tare: 90, per: 1 },
-    { id: 'yeast', name: 'Yeast', place: 'pantry', group: 'baking', type: 'tin', color: '#E9D9A6', amount: 30, cap: 100, low: 25, step: 5, tare: 90, per: 1 },
+    { id: 'yeast', name: 'Yeast', place: 'pantry', group: 'small', type: 'tin', color: '#E9D9A6', amount: 30, cap: 100, low: 25, step: 5, tare: 0, per: 1 },
     { id: 'tomatopuree', name: 'Tomato puree', place: 'pantry', group: 'canned', type: 'can', color: '#D9473B', amount: 400, cap: 800, low: 200, step: 50, tare: 60, per: 1 },
     { id: 'coconutmilk', name: 'Coconut milk', place: 'pantry', group: 'canned', type: 'can', color: '#F7F4EA', amount: 160, cap: 400, low: 200, step: 20, tare: 60, per: 1 },
     { id: 'chickpeas', name: 'Chickpeas', place: 'pantry', group: 'canned', type: 'can', color: '#E0B35C', amount: 400, cap: 400, low: 150, step: 50, tare: 60, per: 1 },
@@ -1441,7 +1442,6 @@ Jaggery (5 kg);#B8772C;;;d-
 Potato sack (10 lb);#C9A66A;4500;;kuc
 @tea tin 250
 Black tea (loose);#4A2E1C;500;;dpb
-Tea bags (black);#5A3A22;200;;kuc
 Karak chai tea;#6A3A22;500;;ap
 Coffee beans;#4B2A18;500;;*
 Ground coffee;#4B2A18;500;;uck
@@ -1451,8 +1451,6 @@ Hot chocolate;#6B3F22;500;;kuc
 Horlicks;#C8A878;500;;dpbk-
 Bournvita;#6B3F22;500;;d-
 Milo;#6A8A3A;400;;b-
-Herbal tea bags;#9B5A3A;100;;*-
-Chamomile tea;#E8D08A;60;;*-
 Mint tea;#7FB05A;100;;a-
 Hibiscus tea;#9B2742;100;;a-
 Cardamom (tea masala);#8A5A2A;100;;dp-
@@ -1624,21 +1622,15 @@ Granulated sugar;#EDE7DA;1000;;*
 Brown sugar;#B88A4A;;;*
 Icing sugar;#F7F5F0;;;*
 Caster sugar;#F0EAD8;;;k
-Baking powder;#F5F5F0;200;;*
 Baking soda;#F2F2F0;;;*
-Yeast (dry);#D9B87A;100;;*
-Vanilla extract;#6B3F22;60;bottle;*
 Cocoa powder;#4A2E1C;;;*
 Chocolate chips;#4A2A1C;;;uc
 Cooking chocolate;#3A2218;;;kuc-
-Sprinkles;#E87A9A;;;kuc-
-Food colouring;#D94A6A;60;bottle;*-
 Cornstarch (baking);#F7F3E8;;;uc-
 Condensed milk;#F7EBC8;;can;*
 Evaporated milk;#F0E6C8;;can;*
 Milk powder;#F5EFDD;;;dpba
 Custard powder;#F2D86A;;;dpbk
-Gelatine (halal);#E8D6A8;100;;*-
 Rose water;#E8B8C0;250;bottle;adp
 Orange blossom water;#F0D8A8;250;bottle;a-
 Dates (Medjool);#5A3018;;;*
@@ -1659,6 +1651,55 @@ Jaggery (gur);#B8772C;;;dpb
 Maple / golden syrup;#C98A2A;400;bottle;k-
 Molasses;#3A2010;300;bottle;uc-
 Vermicelli (seviyan);#EEDDB8;;;dpb a
+@small jar 100
+Masala packet (pav bhaji);#B3341F;100;;dpb
+Chaat masala sachet;#D9552B;50;;dpb
+Garam masala packet;#6E3B1F;100;;dpba
+Biryani masala packet;#7A3320;50;;dpba
+Sambar masala packet;#B5651D;100;;dpb
+Chole masala packet;#6E3B1F;100;;dpb
+Rasam powder packet;#B5552A;100;;dpb-
+Tandoori masala packet;#C7452B;50;;dpba
+Paneer masala packet;#C9792A;50;;dpb-
+Meat masala packet;#8E2A1C;100;;dpba
+Green tea bags;#7A9A4A;50;;*
+Black tea bags;#5A3A22;100;;*
+Peppermint tea bags;#7FB05A;50;;*-
+Lemon ginger tea bags;#D9B84A;50;;*-
+Masala chai sachets;#8A5A2A;100;;dpb
+Tulsi tea bags;#5E7A3A;50;;d-
+Vanilla sugar sachets;#F2E6C8;50;;*
+Jelly crystals;#D94A6A;100;;*-
+Saffron (kesar);#E8731F;5;;*
+Custard powder sachets;#F2D86A;50;;*-
+Cocoa sachets;#4A2E1C;50;;*-
+Hot chocolate sachets;#6B3F22;100;;*-
+Instant coffee sachets;#4B2A18;50;;*-
+ORS sachets;#E8E0C8;50;;*-
+Cumin seeds (refill);#8A6A3A;100;;dpba
+Coriander seeds (refill);#B58A3A;100;;dpba
+Cloves (refill);#4A2E1A;50;;dpba
+Green cardamom (refill);#7C8A3A;50;;dpba
+Black pepper (refill);#2B2420;100;;*
+Cinnamon sticks (refill);#8A4A22;50;;dpba
+Rainbow sprinkles;#E87A9A;100;;*
+Food colour (green);#4A9A4A;30;;*
+Food colour (yellow);#E8C23A;30;;*
+Cake gel;#E8B8C0;50;;*-
+Edible glitter;#E8D9A8;20;;*-
+Cream of tartar;#F5F5F0;50;;*-
+Almond essence;#D9B787;30;;*-
+Mini chocolate chips;#4A2A1C;100;;*-
+Cornflour sachets;#F7F3E8;50;;*-
+Small cocoa tin;#4A2E1C;100;;*-
+Edible rose petals;#C0507A;20;;ap-
+Poppy seeds sachet;#EFE6D2;50;;dp-
+Panch phoron sachet;#8A6A3A;50;;b-
+Dry mango (amchur) sachet;#D8B54E;50;;dp-
+Nutmeg and mace sachet;#8A5A2A;20;;dpba-
+Star anise sachet;#6A3A1A;20;;dpba-
+Kewra water sachet;#E8E0C8;30;;dp-
+Citric acid sachets;#F7F3E8;50;;*-
 @canned can 400
 Chopped tomatoes;#D9473B;;;*
 Tomato paste;#B8301E;200;;*
@@ -1877,6 +1918,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       else if (o.count) { it.count = true; it.low = Math.max(1, Math.round(o.cap * .2)); it.step = 1; it.tare = 0; it.amount = Math.max(1, Math.round(o.cap * f)); }
       else if (o.type === 'herb') { it.low = .5; it.step = .25; it.tare = 0; it.amount = Math.max(.5, Math.round(o.cap * f * 4) / 4); }
       else { it.low = Math.round(o.cap * .2); it.step = stepFor(o.cap, false); it.tare = TARE0[o.type] || 0; it.amount = Math.max(it.step, Math.round(o.cap * f / it.step) * it.step); }
+      if (o.group === 'small') it.tare = 0;
       if (o.type === 'tub') it.lid = LIDS[Math.floor(hash(o.id + 'l') * LIDS.length)];
       if (o.type === 'jar' && (o.cap <= 200 || it.place === 'fridge')) it.small = true;
       if (o.name.length > 15) { var w = o.name.replace(/\s*\(.*\)/, '').split(' '); it.tag = w.length > 2 ? w.slice(0, 2).join(' ') : w.join(' '); }
@@ -1884,7 +1926,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
     // existing hand-made demo items: tag them with the cuisines that use them
     var DC = { oats: '*', maida: '*', sooji: 'dpba', basmati: '*', sona: 'd', attasack: 'dpb', sugar: '*', salt: '*', chai: 'dpb', green: '*', coffee: '*', biscuits: '*', mayo: '*', soya: '*', sunflower: '*', olive: '*', coconutoil: '*', water: '*', chicken: '*', peas: '*', icecream: '*', frozenbeef: '*', milk: '*', juice: '*', eggs: '*', butter: '*', cheese: '*', beef: '*', tray: '*', fwater: '*', fruitbox: '*', coriander: '*', mint: '*', leftover: '*', leftrice: '*' };
-    var DG = { lentils: 'dpb', grains: 'dpb', flours: 'dpb', sacks: '*', tea: '*', sauces: 'dpb', snacks: 'dpb', oils: '*', wspices: 'dpba', gspices: 'dpba', baking: '*', canned: '*', produce: '*', drawV: '*', drawH: '*', frz1: '*', frz2: '*', shelfA: '*', shelfB: '*', shelfC: '*', door: '*' };
+    var DG = { small: '*', lentils: 'dpb', grains: 'dpb', flours: 'dpb', sacks: '*', tea: '*', sauces: 'dpb', snacks: 'dpb', oils: '*', wspices: 'dpba', gspices: 'dpba', baking: '*', canned: '*', produce: '*', drawV: '*', drawH: '*', frz1: '*', frz2: '*', shelfA: '*', shelfB: '*', shelfC: '*', door: '*' };
     var RENAME = { chicken: 'Chicken (frozen)', frozenbeef: 'Beef (frozen)', beef: 'Ground beef' };
     var seen = {};
     DEMO.forEach(function (d) {
@@ -2978,7 +3020,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var x = c.getContext('2d'), W = c.width, H = c.height;
       x.clearRect(0, 0, W, H);
       kraftBG(x, W, H);
-      var fs = fpx, lines, maxW = W * .84;
+      var fs = Math.max(18, fpx), lines = [text], maxW = W * .84;
       for (; fs > 14; fs -= 2) {
         x.font = '900 ' + fs + 'px Nunito, sans-serif';
         lines = wrapLines(x, text, maxW);
@@ -2993,16 +3035,20 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function labelMat(it, w, h, fm) {
       var key = 'L' + it.id, e = texCache[key];
       if (!e) {
-        var c = cv(Math.round(w * PPM), Math.round(h * PPM)), fpx = Math.round(fm * PPM);
-        drawLabel(c, it.tag || it.name, fpx);
-        var t = ctex(c);
-        e = texCache[key] = { id: it.id, c: c, t: t, text: it.tag || it.name, fpx: fpx, m: new THREE.MeshLambertMaterial({ map: t, emissive: 0x2a2418 }) };
-        labels.push(e);
+        e = texCache[key] = { id: it.id, c: null, t: null, w: w, h: h, fm: fm, text: it.tag || it.name, fpx: Math.round(fm * PPM), m: new THREE.MeshLambertMaterial({ emissive: 0x2a2418 }) };
+        e.m.lab = e;
+        // the canvas is made on first use: shelf items that are only drawn in the baked far view never need one
+        e.wake = function () {
+          if (e.c) return;
+          e.c = cv(Math.round(w * PPM), Math.round(h * PPM)); drawLabel(e.c, e.text, e.fpx);
+          e.t = ctex(e.c); e.m.map = e.t; e.m.needsUpdate = true; labels.push(e);
+        };
+        if (!lazyNow) e.wake();
       }
       return e.m;
     }
     // quantity tickets: ONE physical size, ONE canvas, ONE font size for every item in the room. Long units are abbreviated, never shrunk.
-    var TCW = 320, TCH = 136, TKW = .115, TKH = TKW * TCH / TCW, TKF = 0, TKREF = ['10.8 kg', '1500 g', '18 eggs', '1 1/2 bn', '1 1/2 pk', '4 btl', '0.25 L', '100 pcs'];
+    var TCW = 320, TCH = 136, TKW = .09, TKH = TKW * TCH / TCW, TKF = 0, TKREF = ['10.8 kg', '1500 g', '18 eggs', '1 1/2 bn', '1 1/2 pk', '4 btl', '0.25 L', '100 pcs'];
     function tkText(it) {
       var a = it.amount, w, f;
       if (it.type === 'eggs') return Math.round(a) + ' eggs';
@@ -3024,12 +3070,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (!obj.tk) { obj.tk = { c: cv(TCW, TCH), key: '' }; obj.tk.t = ctex(obj.tk.c); }
       return obj.tk;
     }
-    function drawTicket(obj) {
-      var it = obj.it, low = isLow(it), txt = tkText(it), k = txt + (low ? '!' : '') + TKF;
-      var tk = ticketTex(obj);
-      if (tk.key === k) return;
-      var x = tk.c.getContext('2d'), fs = tkFont(x);
-      tk.key = txt + (low ? '!' : '') + TKF;
+    function paintTicket(x, it) {   // draws one ticket into a 320 x 136 area at the current origin
+      var low = isLow(it), txt = tkText(it), fs = tkFont(x);
       x.clearRect(0, 0, TCW, TCH);
       var g = x.createLinearGradient(0, 0, 0, TCH);
       if (low) { g.addColorStop(0, '#E5503E'); g.addColorStop(1, '#B62E22'); } else { g.addColorStop(0, '#FFE8B0'); g.addColorStop(1, '#F0B84A'); }
@@ -3038,6 +3080,20 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       x.font = '900 ' + fs + 'px Nunito, sans-serif';
       x.fillStyle = low ? '#FFF6E8' : '#3A210A'; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.fillText(txt, TCW / 2, TCH / 2 + 3);
+    }
+    function drawTicket(obj) {
+      var it = obj.it, low = isLow(it), txt = tkText(it);
+      if (!obj.awake) {   // baked far view: only remember that the zone's atlas is out of date
+        var fk = txt + (low ? '!' : '') + Math.round(Math.min(2, obj.ratio()) * 60);
+        if (obj.farKey !== fk) { obj.farKey = fk; var zf = zones[it.group]; if (zf && zf.far) zf.far.dirty = true; }
+        return;
+      }
+      var k = txt + (low ? '!' : '') + TKF;
+      var tk = ticketTex(obj);
+      if (tk.key === k) return;
+      var x = tk.c.getContext('2d');
+      paintTicket(x, it);
+      tk.key = txt + (low ? '!' : '') + TKF;
       tk.t.needsUpdate = true;
     }
 
@@ -3172,7 +3228,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       hit.scale.set(w + .05, h + .06, d + .05); hit.position.y = h / 2; hit.userData.id = obj.it.id;
       g.add(hit); (hitsTo || hits).push(hit);
       var sh = new THREE.Mesh(G.plane, M.shadow); sh.rotation.x = -Math.PI / 2; sh.scale.set(w * 1.9, d * 1.9, 1); sh.position.y = .004;
-      g.add(sh);
+      g.add(sh); obj.sh = sh;
       var dot = new THREE.Mesh(G.sph, M.red); dot.scale.set(.02, .02, .02); dot.position.set(0, h + .012, d * .18); dot.visible = false;
       g.add(dot); obj.dot = dot;
       return obj;
@@ -3364,7 +3420,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (o.det) { if (!o.det.g.visible) { o.det.g.visible = true; JD.count++; o.applyDet(); } return; }
       var K = o.K, r = o.jr, h = o.jh, hb = o.jhb, geo = grainGeo(K.geo), small = r < .08, kN = small ? .55 : 1, rr = rnd(hash(o.it.id) % 9973 + 11), i;
       if (!_jd) { _jd = { d: new THREE.Object3D(), q: new THREE.Quaternion(), q2: new THREE.Quaternion(), n: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0), e: new THREE.Euler(), col: new THREE.Color() }; }
-      var d = _jd.d, nT = Math.round(K.nTop * kN), nW = Math.round(K.nWall * kN), Rf = r * .88, sc = K.sc, gm = K.geo;
+      var d = _jd.d, nT = Math.round(K.nTop * kN), nW = Math.round(K.nWall * kN), Rf = r * .88, gk = Math.min(1, r / .115 * 1.2), sc = [K.sc[0] * gk, K.sc[1] * gk, K.sc[2] * gk], gm = K.geo;
       var det = { g: new THREE.Group() }, top = new THREE.InstancedMesh(geo, GRAINM, Math.max(1, nT)), wall = new THREE.InstancedMesh(geo, GRAINM, Math.max(1, nW));
       function place(m, idx, px, py, pz, nx, ny, nz, big) {
         var spin = rr() * 6.28, sx = sc[0], sy = sc[1], sz = sc[2], j = .85 + rr() * .3;
@@ -3399,18 +3455,18 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       o.applyDet();
     }
     function buildJar(it) {
-      var small = !!it.small, f = clamp(Math.cbrt(it.cap / (small ? 150 : 1000)), .8, 1.35);
-      var r = (small ? .062 : .115) * f * FSC, h = (small ? .17 : .3) * f * FSC, hb = h * .8, g = new THREE.Group(), obj = { it: it, g: g };
-      var K = contentFor(it), TX = contentTex(it, K), fm = contentMat(it, K, TX), lumpy = !(K.kind === 'powder' || K.kind === 'cream');
-      obj.K = K; obj.jr = r; obj.jh = h; obj.jhb = hb;
+      var small = !!it.small, f = clamp(Math.cbrt(it.cap / (small ? 150 : 1000)), .9, 1.12);
+      var r = (small ? .04 : .046) * f * FSC, h = (small ? .115 : .15) * f * FSC, hb = h * .8, g = new THREE.Group(), obj = { it: it, g: g };
+      var K = contentFor(it), fm = contentMat(it, K, lazyNow ? { map: null, bump: null } : contentTex(it, K)), lumpy = !(K.kind === 'powder' || K.kind === 'cream');
+      obj.K = K; obj.jr = r; obj.jh = h; obj.jhb = hb; obj.farT = 'jar'; obj.wakeTex = function () { var TX = contentTex(it, K); fm.map = TX.map; fm.bumpMap = TX.bump; fm.needsUpdate = true; };
       var glass = mesh(jarGeo(r, h, hb, true), jarGlassMat()); g.add(glass); obj.glass = glass; obj.lidM = null;
       var fill = new THREE.Mesh(G.cyl, fm); fill.scale.set(r * .885, .001, r * .885); fill.position.y = h * .07; g.add(fill);
       var heap = new THREE.Mesh(heapGeo(lumpy), fm); heap.position.y = h * .07; heap.scale.set(r * .885, h * (lumpy ? .05 : .035), r * .885); g.add(heap);
       var lid = new THREE.Mesh(lidGeo(r, h, lidColor(it), true), PM.metalV); g.add(lid);
       var seal = new THREE.Mesh(new THREE.TorusGeometry(r * .8, h * .014, 4, 20), JSEAL || (JSEAL = new THREE.MeshLambertMaterial({ color: new THREE.Color(0xB5472A).convertSRGBToLinear(), emissive: 0x1A0804 })));
       seal.rotation.x = Math.PI / 2; seal.position.y = h * .933; g.add(seal); obj.lid = lid; obj.seal = seal;
-      var lw = small ? .09 : .15, lh = small ? .066 : .105, la = lw / (r + .004) / D2R;
-      g.add(mesh(arcGeo(r + .004, lh, -la / 2, la), labelMat(it, lw, lh, small ? .02 : .031), 0, h * .44, 0));
+      var lw = small ? .062 : .078, lh = small ? .044 : .06, la = lw / (r + .004) / D2R;
+      g.add(mesh(arcGeo(r + .004, lh, -la / 2, la), labelMat(it, lw, lh, small ? .0125 : .0155), 0, h * .44, 0)); obj.labG = { r: r + .004, w: lw, h: lh, y: h * .44 };
       g.add(mesh(arcGeo(r * 1.012, hb * .8, -62, 7), M.shine, 0, hb * .5 + h * .03, 0));
       var md = mound(obj, g, r * .86, hb, h * .3, it.color), fh = 0;
       obj.applyDet = function () {
@@ -3421,7 +3477,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       obj.apply = function (cur) {
         var c = Math.min(cur, 1), over = Math.max(0, cur - 1), s = over > 0 ? Math.min(1, over / .35) : 0;
         fh = (hb * .97 - h * .045) * c; var on = fh > .004;
-        fill.visible = on; fill.scale.y = Math.max(fh, .001); fm.map.repeat.set(2.6, Math.max(.05, fh / .24));
+        fill.visible = on; fill.scale.y = Math.max(fh, .001); if (fm.map) fm.map.repeat.set(2.6, Math.max(.05, fh / (r * 2.1)));
         heap.visible = on && s === 0; heap.position.y = h * .07 + fh;
         lid.visible = seal.visible = s === 0; md(s); obj.applyDet();
       };
@@ -3450,7 +3506,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
     function buildTin(it, isCan) {
       var f, r, h;
-      if (isCan) { f = clamp(Math.cbrt(it.cap / 400), .9, 1.6); r = .046 * f; h = .11 * f; } else { f = clamp(Math.cbrt(it.cap / 150), .8, 1.6); r = .052 * f; h = .125 * f; }
+      if (isCan) { f = clamp(Math.cbrt(it.cap / 400), .9, 1.3); r = .036 * f; h = .09 * f; } else { f = clamp(Math.cbrt(it.cap / 150), .85, 1.25); r = .041 * f; h = .105 * f; }
       var g = new THREE.Group(), obj = { it: it, g: g }, shaker = !isCan && it.group === 'gspices';
       var bodyM = isCan ? new THREE.MeshPhongMaterial({ color: it.color, specular: 0xffffff, shininess: 60 }) : M.tin;
       g.add(mesh(tinBodyGeo(r, h, isCan), bodyM));
@@ -3466,8 +3522,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       } else {
         var tab = mesh(new THREE.TorusGeometry(r * .2, h * .008, 5, 16), M.tin, 0, ly + lh * 1.02, r * .3); tab.rotation.x = Math.PI / 2 - .2; lg.add(tab);
       }
-      var lw = isCan ? .088 : .09, lh2 = .07, la = lw / (r + .004) / D2R;
-      g.add(mesh(arcGeo(r + .004, lh2, -la / 2, la), labelMat(it, lw, lh2, .021), 0, h * .5, 0));
+      var lw = isCan ? .068 : .07, lh2 = .052, la = lw / (r + .004) / D2R;
+      g.add(mesh(arcGeo(r + .004, lh2, -la / 2, la), labelMat(it, lw, lh2, .0145), 0, h * .5, 0)); obj.labG = { r: r + .004, w: lw, h: lh2, y: h * .5 }; obj.farT = isCan ? 'can' : 'tin'; obj.fr = r; obj.fh2 = h;
       g.add(mesh(arcGeo(r + .003, h * .72, 58, 16), M.dark, 0, h * .5, 0));
       var gg = new THREE.CylinderGeometry(r + .005, r + .005, 1, 6, 1, true, 59 * D2R, 14 * D2R); gg.translate(0, .5, 0);
       var gauge = new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ color: isCan ? 0xFFE9B0 : it.color, side: THREE.DoubleSide })); gauge.position.y = h * .14; g.add(gauge);
@@ -3500,7 +3556,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var sg = new THREE.Group(); sg.scale.set(rw, 1, rw * .74); sg.add(body); g.add(sg);
       var mouth = new THREE.Mesh(new THREE.TorusGeometry(rw * .86, rw * .2, 10, 28), mat); mouth.rotation.x = Math.PI / 2; g.add(mouth);
       var patch = mesh(G.plane, labelMat(it, .17, .115, .027), 0, 0, rw * .74 * 1.04 + .004); patch.scale.set(.17, .115, 1); g.add(patch);
-      var md = mound(obj, g, rw * .62, 0, .16, it.color);
+      var md = mound(obj, g, rw * .62, 0, .16, it.color); obj.farT = 'sack'; obj.fr = rw; obj.fh2 = h;
       obj.apply = function (cur) {
         var c = Math.min(cur, 1), over = Math.max(0, cur - 1), s = over > 0 ? Math.min(1, over / .35) : 0;
         var sy = h * (.42 + .58 * c); body.scale.y = sy; mouth.position.y = sy * .99; mouth.scale.set(1 + s * .12, .74 * (1 + s * .12), 1);
@@ -3510,31 +3566,33 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       return finish(obj, g, rw * 2.1, h * 1.1, rw * 1.5);
     }
     function buildBottle(it) {
-      var f = clamp(Math.cbrt(it.cap / 1000), .85, 1.25), r = .047 * f * FSC, h = .27 * f * FSC, g = new THREE.Group(), obj = { it: it, g: g };
+      var f = clamp(Math.cbrt(it.cap / 1000), .85, 1.2), r = .04 * f * FSC, h = .2 * f * FSC, g = new THREE.Group(), obj = { it: it, g: g };
       g.add(mesh(lathe(thick([[0, 0], [r * .9, 0], [r, h * .025], [r, h * .56], [r * .92, h * .63], [r * .4, h * .78], [r * .34, h * .87], [r * .36, h * .95]], r * .07, h * .05), 24), M.glass));
       var liq = new THREE.Mesh(G.cyl, fillMat(it.color)); liq.scale.set(r * .92, .001, r * .92); liq.position.y = h * .03; g.add(liq);
       g.add(cylM(r * .42, h * .07, M.brass, 0, h * .93, 0));
-      var lw = .07, lh = .075, la = lw / (r + .003) / D2R;
-      g.add(mesh(arcGeo(r + .003, lh, -la / 2, la), labelMat(it, lw, lh, .018), 0, h * .32, 0));
+      var lw = .06, lh = .06, la = lw / (r + .003) / D2R;
+      g.add(mesh(arcGeo(r + .003, lh, -la / 2, la), labelMat(it, lw, lh, .0135), 0, h * .32, 0)); obj.labG = { r: r + .003, w: lw, h: lh, y: h * .32 }; obj.farT = 'bottle'; obj.fr = r; obj.fh2 = h;
       g.add(mesh(arcGeo(r * 1.012, h * .4, -75, 8), M.shine, 0, h * .3, 0));
       obj.apply = function (cur) { var c = Math.min(cur, 1), lh = h * .52 * c; liq.visible = lh > .003; liq.scale.y = Math.max(lh, .001); };
       return finish(obj, g, r * 2, h * 1.05, r * 2);
     }
+    var CK = .55;
     function buildCrate(it) {
-      var g = new THREE.Group(), obj = { it: it, g: g }, W = .4, Dp = .27, plastic = new THREE.MeshPhongMaterial({ color: 0x2F6FA3, shininess: 30, specular: 0x446688 });
-      g.add(box(W, .02, Dp, plastic, 0, .01, 0));
-      g.add(box(W, .13, .018, plastic, 0, .065, Dp / 2 - .009)); g.add(box(W, .13, .018, plastic, 0, .065, -Dp / 2 + .009));
-      g.add(box(.018, .13, Dp, plastic, W / 2 - .009, .065, 0)); g.add(box(.018, .13, Dp, plastic, -W / 2 + .009, .065, 0));
+      var g = new THREE.Group(), gi = new THREE.Group(), obj = { it: it, g: g }, W = .4, Dp = .27, plastic = new THREE.MeshPhongMaterial({ color: 0x2F6FA3, shininess: 30, specular: 0x446688 });
+      gi.add(box(W, .02, Dp, plastic, 0, .01, 0));
+      gi.add(box(W, .13, .018, plastic, 0, .065, Dp / 2 - .009)); gi.add(box(W, .13, .018, plastic, 0, .065, -Dp / 2 + .009));
+      gi.add(box(.018, .13, Dp, plastic, W / 2 - .009, .065, 0)); gi.add(box(.018, .13, Dp, plastic, -W / 2 + .009, .065, 0));
+      g.add(gi); gi.scale.setScalar(CK);
       var bots = [], bg = lathe([[0, 0], [.045, 0], [.05, .02], [.05, .2], [.036, .26], [.02, .3], [.02, .33]], 16);
       for (var i = 0; i < 6; i++) {
         var b = new THREE.Group(), bx = (i % 3 - 1) * .125, bz = (Math.floor(i / 3) - .5) * .11;
         b.add(mesh(bg, M.glass));
         b.add(cylM(.044, .19, fillMat(0x8CC4E8), 0, .02, 0));
         b.add(cylM(.024, .03, M.tin, 0, .33, 0));
-        b.position.set(bx, .02, bz); g.add(b); bots.push(b);
+        b.position.set(bx, .02, bz); gi.add(b); bots.push(b);
       }
       obj.apply = function (cur) { var n = Math.round(cur * it.cap); bots.forEach(function (b, i) { b.visible = i < n; }); };
-      return finish(obj, g, W, .36, Dp);
+      obj.farT = 'crate'; obj.fr = W * CK; obj.fh2 = Dp * CK; return finish(obj, g, W * CK, .36 * CK, Dp * CK);
     }
     // ---------- geometry merging (static props, bunches) ----------
     function mergeGeos(parts) {
@@ -3820,16 +3878,17 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       // ---- items: every group is laid out by relayoutF, the same general algorithm for the demo items and for items added later ----
       var SA2 = SA + .003, SB2 = SB + .003, SC2 = SC + .003, RZ = -.062, TKZ = -.1135, tkf = zf + .004;
       FGC = {
-        frz1: { par: fin, rows: [[1.626, -.27], [1.626, -.45]], tky: 1.62 + .004, tkz: tkf, W: .74 },
+        frz1: { par: fin, rows: [[1.626, -.2], [1.626, -.34], [1.626, -.48]], tky: 1.62 + .004, tkz: tkf, W: .74 },
         frz2: { par: bk, rows: [[1.442, -.33], [1.442, -.47]], tky: 1.432 + .03, tkz: .0185, W: .7 },
         shelfA: { par: fin, rows: [[SA2, -.28], [SA2, -.45]], tky: SA + .004, tkz: tkf, W: .74 },
         shelfB: { par: fin, rows: [[SB2, -.27], [SB2, -.45]], tky: SB + .004, tkz: tkf, W: .74 },
         shelfC: { par: fin, rows: [[SC2, -.3], [SC2, -.46]], tky: SC + .004, tkz: tkf, W: .74 },
         door: { par: rack, rows: [[.403, RZ], [.783, RZ]], ry: Math.PI, tkOff: .0, tkz: TKZ, W: .72, xc: -.45, even: true },
-        drawV: { par: dv, rows: [[.123, -.2], [.123, -.42]], W: .7 },
+        drawV: { par: dv, rows: [[.123, -.2], [.123, -.33], [.123, -.46]], W: .7 },
         drawH: { par: dh, rows: [[.308, -.25], [.308, -.45]], W: .7 }
       };
       Object.keys(FGC).forEach(relayoutF);
+      fin.visible = false; rack.visible = false;   // closed solid door: nothing inside is drawn
       // tags float at the compartment edges; invisible hit boards sit on the back wall (behind every item) and on the door
       function zh(par, w, h, x, y, z, id) { var m = new P.Mesh(G.box, M.hit); m.scale.set(w, h, .02); m.position.set(x, y, z); m.userData.zone = id; par.add(m); zhitsF.push(m); }
       zh(fin, .76, .42, 0, 1.65, -.565, 'freezer'); zh(fin, .76, .86, 0, .93, -.565, 'fridge'); zh(fin, .76, .4, 0, .3, -.565, 'veg'); zh(rack, .78, .95, -.45, .62, -.02, 'door');
@@ -3856,8 +3915,42 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       }
       return buildJar(it);
     }
+
+    // ================= apothecary drawers: one small drawer per item, brass-knobbed, name label and weight ticket on the front =================
+    var DRW = { W: .14, H: .1, D: .03 };
+    function buildDrawer(it) {
+      var g = new THREE.Group(), obj = { it: it, g: g }, W = DRW.W, H = DRW.H, D = DRW.D;
+      g.add(box(W, H, D, M.woodLite, 0, H / 2, D / 2));
+      g.add(box(W - .016, H - .02, .26, M.dark, 0, H / 2, -.13));
+      var lab = cardPlane(it, .118, .04); lab.position.set(0, H * .73, D + .0015); g.add(lab);
+      var knob = new THREE.Mesh(G.sph, M.brass); knob.scale.set(.0085, .0085, .0085); knob.position.set(W / 2 - .013, H * .27, D + .004); g.add(knob);
+      var gauge = new THREE.Mesh(G.box, fillMat(it.color)); gauge.position.set(-W / 2 + .007, H * .1, D + .0025); g.add(gauge);
+      obj.apply = function (cur) { var c = clamp(Math.min(cur, 1), 0, 1), gh = Math.max(.001, .05 * c); gauge.visible = c > .01; gauge.scale.set(.006, gh, .004); gauge.position.y = H * .08 + gh / 2; };
+      obj.farT = 'drawer';
+      finish(obj, g, W, H, D);
+      var hit = g.children[g.children.length - 3]; hit.scale.set(W, H, D + .05); hit.position.z = D / 2;
+      obj.sh.visible = false; obj.dot.position.set(-W / 2 + .012, H - .012, D + .005); obj.dot.scale.set(.014, .014, .014);
+      return obj;
+    }
+    function drawerStep(now) {
+      var any = false;
+      objs.forEach(function (o) {
+        if (!o.pull) return;
+        var e = now - o.pull, k = e < 260 ? e / 260 : e < 1700 ? 1 : (e < 2000 ? 1 - (e - 1700) / 300 : 0), s = 1 - Math.pow(1 - clamp(k, 0, 1), 3);
+        o.g.position.z = o.base + .17 * s; o.ticket.position.z = o.tkz + .17 * s; any = true;
+        if (e >= 2000) { o.pull = 0; o.g.position.z = o.base; o.ticket.position.z = o.tkz; farSyncAll(); }
+      });
+      if (any) dirty = true;
+      return any;
+    }
+    T.pull = function (id) {
+      var o = byItem[id]; if (!o || o.base == null || o.it.group !== 'small') return;
+      var zn = zones.small; if (zn && zn.far && !zn.detail) setZoneDetail(zn, true);
+      o.pull = performance.now(); dirty = true;
+    };
     function buildItem(it) {
-      var o;
+      var o, lz = lazyOK(it); lazyNow = lz;
+      if (it.group === 'small' && it.place === 'pantry') { o = buildDrawer(it); lazyNow = false; o.cur = 0; o.tgt = 0; o.ratio = function () { return it.amount / it.cap; }; o.ticket = new THREE.Mesh(G.plane, new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -3 })); o.awake = false; o.lazy = true; objs.push(o); byItem[it.id] = o; o.g.visible = false; o.ticket.visible = false; o.apply(0); drawTicket(o); return o; }
       if (it.place === 'fridge') { var ph = hitsTo; hitsTo = hitsF; o = buildFItem(it); hitsTo = ph; }
       else if (it.type === 'bin') o = buildBasketProduce(it);
       else if (it.type === 'tin') o = buildTin(it, false);
@@ -3866,12 +3959,25 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       else if (it.type === 'bottle') o = buildBottle(it);
       else if (it.type === 'crate') o = buildCrate(it);
       else o = buildJar(it);
+      lazyNow = false;
       o.cur = 0; o.tgt = 0; o.ratio = function () { return it.amount / it.cap; };
-      o.ticket = new THREE.Mesh(G.plane, new THREE.MeshBasicMaterial({ map: ticketTex(o).t, transparent: true, polygonOffset: true, polygonOffsetFactor: -3 }));
-      drawTicket(o);
-      o.apply(0);
+      o.ticket = new THREE.Mesh(G.plane, new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -3 }));
+      o.awake = false; o.lazy = lz;
       objs.push(o); byItem[it.id] = o;
+      if (lz) { o.g.visible = false; o.ticket.visible = false; o.apply(0); drawTicket(o); }
+      else wakeObj(o);
       return o;
+    }
+    // shelf items of the pantry start asleep: no canvases, hidden, drawn by the zone's baked far batch. wakeObj makes the real thing.
+    var lazyNow = false;
+    function lazyOK(it) { var c = it.place === 'pantry' && ZC[it.group]; return !!c && !c.noFar; }
+    function wakeObj(o) {
+      if (o.awake) return; o.awake = true;
+      o.g.traverse(function (m) { if (m.userData && m.userData.om) { m.material = m.userData.om; m.userData.om = null; } var l = m.material && m.material.lab; if (l) l.wake(); });
+      if (o.ticket.userData.om) { o.ticket.material = o.ticket.userData.om; o.ticket.userData.om = null; }
+      if (o.wakeTex) o.wakeTex();
+      var tk = ticketTex(o); o.ticket.material.map = tk.t; o.ticket.material.needsUpdate = true; drawTicket(o);
+      o.apply(o.cur);
     }
 
     // ---------- shelving: rows stand shoulder to shoulder, small jars get a raised second row behind ----------
@@ -3964,29 +4070,154 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       });
       A.add('shadow', G.plane, 0, CT + .006, DEPTH * .6, -Math.PI / 2, 0, 0, W * 1.0, .9, 1);
       boards.forEach(function (b) {
-        if (b.ct) { if (b.name) A.add('plate', plateGeo(b.name), -W / 2 + .26, CT - .06, CD + .026, 0, 0, 0, .27, .068, 1); return; }
-        var y = b.y, L = W - .14, bt = b.cap ? .06 : .045;
-        A.add('aoV', G.plane, 0, y - bt - .11, .006, 0, 0, 0, W - .14, .22, 1);
-        A.box('woodLite', L, bt, DEPTH, 0, y - bt / 2, DEPTH / 2);
-        A.box('woodLite', L + .02, bt * .55, .03, 0, y - bt * .72, DEPTH + .004);
+        if (b.ct) { if (b.name) A.add('plate', plateGeo(b.name), b.px != null ? b.px : -W / 2 + .26, CT - .06, CD + .026, 0, 0, 0, .27, .068, 1); return; }
+        var y = b.y, L = b.L ? b.L + .06 : W - .14, bcx = b.cx || 0, bt = b.cap ? .06 : .045;
+        A.add('aoV', G.plane, bcx, y - bt - .11, .006, 0, 0, 0, L, .22, 1);
+        A.box('woodLite', L, bt, DEPTH, bcx, y - bt / 2, DEPTH / 2);
+        A.box('woodLite', L + .02, bt * .55, .03, bcx, y - bt * .72, DEPTH + .004);
         if (!b.cap) [-1, 1].forEach(function (s) {
-          var bx = s * (W / 2 - .17);
+          var bx = b.L ? bcx + s * (L / 2 - .1) : s * (W / 2 - .17);
           A.box('metalV', .024, .012, .36, bx, y - bt - .006, .2, 0, 0, 0, 0x2A2C2E);
           A.box('metalV', .024, .17, .012, bx, y - bt - .09, .008, 0, 0, 0, 0x2A2C2E);
           [[.1, y - bt - .02], [.3, y - bt - .02]].forEach(function (r) { A.add('metalV', G.sph, bx, r[1] - .0, r[0], 0, 0, 0, .0085, .0085, .0085, 0x8A8C8E); });
           [-.06, -.13].forEach(function (dy) { A.add('metalV', G.sph, bx, y - bt + dy, .016, 0, 0, 0, .0085, .0085, .0085, 0x8A8C8E); });
         });
         if (first && !b.cap) { A.box('led', L - .1, .008, .02, 0, y - bt - .004, DEPTH - .08); first = false; }
-        if (b.name) A.add('plate', plateGeo(b.name), -W / 2 + .26, y - .03, DEPTH + .022, 0, 0, 0, .27, .068, 1);
+        if (b.name) A.add('plate', plateGeo(b.name), b.L ? bcx - L / 2 + .26 : -W / 2 + .26, y - .03, DEPTH + .022, 0, 0, 0, .27, .068, 1);
       });
       A.flush(u);
       return u;
     }
     function place(o, unit, x, y, z) { o.g.position.set(x, y, z); o.g.scale.setScalar(1); unit.add(o.g); }
+    // ---------- far batch: every shelf zone is also drawn as a handful of merged meshes (one atlas holds all its labels and tickets) ----------
+    // Zones that are not zoomed into show only this; the real jars (with textures, grain LOD, fill animation) are made when the zone is entered.
+    var FG = null, FARM = null, FLC = {};
+    var FAC = { W: 1024, CW: 128, LH: 88, TH: 54, COLS: 8 };
+    function farInit() {
+      if (FG) return;
+      var P = THREE;
+      FG = { cyl: new P.CylinderGeometry(1, 1, 1, 10, 1, false), plane: new P.PlaneGeometry(1, 1), sph: new P.SphereGeometry(1, 6, 4), jar: {}, arcs: {}, arc: function (r, h, a, l) { var k = [r, h, a, l].join(); return FG.arcs[k] || (FG.arcs[k] = new P.CylinderGeometry(r, r, h, 3, 1, true, a * D2R, l * D2R)); } };
+      FG.cyl.translate(0, .5, 0); FG.box = new P.BoxGeometry(1, 1, 1); FG.box.translate(0, .5, 0);
+      FARM = {
+        glass: new P.MeshPhongMaterial({ color: 0xDDEFEA, transparent: true, opacity: .4, specular: 0xffffff, shininess: 90, side: P.DoubleSide, depthWrite: false }), metal: PM.metalV, matte: PM.matteV, shine: M.shine,
+        fill: new P.MeshLambertMaterial({ vertexColors: true, emissive: 0x16110a }),
+        shadow: M.shadow
+      };
+      (function () { var bt = M.burlap.map.clone(); bt.needsUpdate = true; bt.wrapS = bt.wrapT = P.RepeatWrapping; bt.repeat.set(3.2, 2.6); FARM.burlap = new P.MeshLambertMaterial({ map: bt, vertexColors: true, emissive: 0x2c2414 }); })();
+      FG.sacks = {}; FG.sack = function (seed) { return FG.sacks[seed] || (FG.sacks[seed] = sackBody(1, seed)); }; FG.mouth = new P.TorusGeometry(1, .23, 6, 18);
+    }
+    function remapUV(g, u0, u1, vb, vt) { var uv = g.attributes.uv, i; for (i = 0; i < uv.count; i++) uv.setXY(i, u0 + uv.getX(i) * (u1 - u0), vb + uv.getY(i) * (vt - vb)); return g; }
+    function farGlassGeo(r, h, hb) {
+      var k = r.toFixed(4) + h.toFixed(4); if (FG.jar[k]) return FG.jar[k];
+      return (FG.jar[k] = lathe([[0, 0], [r * .9, 0], [r, h * .1], [r, hb], [r * .82, hb + h * .07], [r * .77, h * .93]], 12));
+    }
+    function farLabelCell(it) {
+      var e = texCache['L' + it.id]; if (!e) return null;
+      var key = it.id + '|' + e.text, c = FLC[key];
+      if (!c) {
+        var W = 128, H = clamp(Math.round(128 * e.h / e.w), 48, 160), s = cv(W, H); drawLabel(s, e.text, Math.round(e.fm * (W / e.w)));
+        c = FLC[key] = s;
+      }
+      return c;
+    }
+    function farBuild(zn) {
+      if (!FG) farInit();
+      var far = zn.far || (zn.far = {}), list = zn.list || [], P = THREE, i;
+      if (far.gs) far.gs.forEach(function (gg) { if (gg.parent) gg.parent.remove(gg); });
+      if (far.meshes) far.meshes.forEach(function (m) { m.geometry.dispose(); });
+      var n = list.length, cols = FAC.COLS, rowsL = Math.ceil(n / cols), rowsT = Math.ceil(n / cols), need = Math.max(64, rowsL * FAC.LH + rowsT * FAC.TH), H = 64;
+      while (H < need) H *= 2;
+      if (!far.c || far.c.height !== H) { far.c = cv(FAC.W, H); if (far.t) far.t.dispose(); far.t = ctex(far.c); far.t.generateMipmaps = true; if (!far.mat) far.mat = new P.MeshBasicMaterial({ transparent: true, alphaTest: .35, polygonOffset: true, polygonOffsetFactor: -3 }); far.mat.map = far.t; far.mat.needsUpdate = true; }
+      var x = far.c.getContext('2d'), W = FAC.W, yT0 = rowsL * FAC.LH;
+      x.clearRect(0, 0, W, H);
+      var frames = zn.frames || [{ par: zn.g, list: list }], base = 0, Bs = [], B, Mi = new P.Matrix4();
+      frames.forEach(function () { Bs.push({ glass: [], metal: [], matte: [], fill: [], shadow: [], atlas: [], shine: [], burlap: [], wood: [] }); });
+      frames.forEach(function (fr, fi) { B = Bs[fi]; fr.list.forEach(function (o, i0) { var idx = base + i0;
+        var it = o.it, col = idx % cols, row = Math.floor(idx / cols), lx = col * FAC.CW, ly = row * FAC.LH, tx = col * FAC.CW, ty = yT0 + row * FAC.TH;
+        var lc = farLabelCell(it); if (lc) x.drawImage(lc, 0, 0, lc.width, lc.height, lx, ly, FAC.CW, FAC.LH);
+        x.save(); x.translate(tx, ty); x.scale(FAC.CW / TCW, FAC.TH / TCH); paintTicket(x, it); x.restore();
+        o.g.updateMatrix(); Mi.copy(o.g.matrix);
+        function M4(px, py, pz, rx, ry, rz, sx, sy, sz) { return Mi.clone().multiply(mat4(px, py, pz, rx, ry, rz, sx, sy, sz)); }
+        var ratio = Math.min(1, Math.max(0, o.ratio())), low = isLow(it), T = o.farT, e = texCache['L' + it.id];
+        // contact shadow
+        if (!o.tbl && T !== 'drawer') B.shadow.push({ g: G.plane, m: M4(0, .004, 0, -Math.PI / 2, 0, 0, o.w * 1.9, o.d * 1.9, 1) });
+        var lab = o.labG, lg;
+        if (T === 'jar') {
+          var r = o.jr, h = o.jh, hb = o.jhb, fh = (hb * .97 - h * .045) * ratio, lr = r * .83, lh = h * .085;
+          B.glass.push({ g: farGlassGeo(r, h, hb), m: Mi }); B.shine.push({ g: FG.arc(r * 1.012, hb * .8, -62, 7), m: M4(0, hb * .5 + h * .03, 0, 0, 0, 0, 1, 1, 1) });
+          if (fh > .004) B.fill.push({ g: FG.cyl, m: M4(0, h * .07, 0, 0, 0, 0, r * .885, fh, r * .885), c: lin(o.K.col).multiplyScalar(.82) });
+          B.matte.push({ g: FG.cyl, m: M4(0, h * .925, 0, 0, 0, 0, r * .8, h * .03, r * .8), c: lin(0xB5472A) });
+          B.metal.push({ g: FG.cyl, m: M4(0, h * .935, 0, 0, 0, 0, lr, lh, lr), c: lin(lidColor(it)) });
+        } else if (T === 'tin' || T === 'can') {
+          var tr = o.fr, th = o.fh2;
+          B.metal.push({ g: FG.cyl, m: M4(0, 0, 0, 0, 0, 0, tr, th * .98, tr), c: lin(T === 'can' ? it.color : 0xD9D0BC) });
+          B.metal.push({ g: FG.cyl, m: M4(0, th * .98, 0, 0, 0, 0, tr * 1.04, th * .17, tr * 1.04), c: lin(T === 'can' ? 0xCFCFCF : it.color) });
+        } else if (T === 'bottle') {
+          var br = o.fr, bh = o.fh2;
+          B.glass.push({ g: farGlassGeo(br, bh, bh * .6), m: Mi });
+          if (ratio > .02) B.fill.push({ g: FG.cyl, m: M4(0, bh * .03, 0, 0, 0, 0, br * .92, bh * .52 * ratio, br * .92), c: lin(it.color) });
+          B.metal.push({ g: FG.cyl, m: M4(0, bh * .9, 0, 0, 0, 0, br * .42, bh * .07, br * .42), c: lin(0xC9962E) });
+        } else if (T === 'sack') {
+          var sy = o.fh2 * (.42 + .58 * ratio), rw = o.fr;
+          var bc = lin(new THREE.Color(it.color).lerp(new THREE.Color(0xD9BE8C), .35).getHex());
+          B.burlap.push({ g: FG.sack(it.id.length * 7 + 3), m: M4(0, 0, 0, 0, 0, 0, rw, sy, rw * .74), c: bc });
+          B.burlap.push({ g: FG.mouth, m: M4(0, sy * .99, 0, Math.PI / 2, 0, 0, 1, .74, 1).multiply(mat4(0, 0, 0, 0, 0, 0, rw * .86, rw * .86, rw * .86)), c: bc });
+          if (ratio > .06) B.atlas.push({ g: remapUV(new P.PlaneGeometry(.17, .115), (lx + 1) / W, (lx + FAC.CW - 1) / W, 1 - (ly + FAC.LH - 1) / H, 1 - (ly + 1) / H), m: M4(0, sy * .42, rw * .74 * 1.04 + .004, 0, 0, 0, 1, 1, 1) });
+          if (ratio > 1) B.matte.push({ g: FG.cyl, m: M4(0, sy, 0, 0, 0, 0, rw * .62, .08, rw * .5), c: lin(it.color) });
+        } else if (T === 'drawer') {
+          var gh2 = .05 * ratio;
+          B.wood.push({ g: boxGeo(DRW.W, DRW.H, DRW.D), m: M4(0, DRW.H / 2, DRW.D / 2, 0, 0, 0, 1, 1, 1), c: lin(0xE6D6C6) });
+          B.metal.push({ g: FG.sph, m: M4(DRW.W / 2 - .013, DRW.H * .27, DRW.D + .004, 0, 0, 0, .0085, .0085, .0085), c: lin(0xC9962E) });
+          if (gh2 > .003) B.matte.push({ g: FG.box, m: M4(-DRW.W / 2 + .007, DRW.H * .08, DRW.D + .0025, 0, 0, 0, .006, gh2, .004), c: lin(it.color) });
+          B.atlas.push({ g: remapUV(new P.PlaneGeometry(.118, .04), (lx + 1) / W, (lx + FAC.CW - 1) / W, 1 - (ly + FAC.LH - 1) / H, 1 - (ly + 1) / H), m: M4(0, DRW.H * .73, DRW.D + .0015, 0, 0, 0, 1, 1, 1) });
+        } else if (T === 'crate') {
+          B.matte.push({ g: FG.box, m: M4(0, 0, 0, 0, 0, 0, o.w, .13 * CK, o.d), c: lin(0x2F6FA3) });
+          for (var bi = 0; bi < 6; bi++) B.fill.push({ g: FG.cyl, m: M4((bi % 3 - 1) * .125 * CK, .02 * CK, (Math.floor(bi / 3) - .5) * .11 * CK, 0, 0, 0, .042 * CK, .31 * CK, .042 * CK), c: lin(0x8CC4E8) });
+        } else {
+          B.matte.push({ g: FG.cyl, m: M4(0, 0, 0, 0, 0, 0, o.w * .5, o.h, o.d * .5), c: lin(it.color) });
+        }
+        if (lab) {
+          var la = lab.w / lab.r / D2R, lgeo = new P.CylinderGeometry(lab.r, lab.r, lab.h, 6, 1, true, -la / 2 * D2R, la * D2R);
+          B.atlas.push({ g: remapUV(lgeo, (lx + 1) / W, (lx + FAC.CW - 1) / W, 1 - (ly + FAC.LH - 1) / H, 1 - (ly + 1) / H), m: M4(0, lab.y, 0, 0, 0, 0, 1, 1, 1) });
+        }
+        // ticket: same transform as the real one
+        var tk = o.ticket; tk.updateMatrix();
+        B.atlas.push({ g: remapUV(new P.PlaneGeometry(1, 1), (tx + 1) / W, (tx + FAC.CW - 1) / W, 1 - (ty + FAC.TH - 1) / H, 1 - (ty + 1) / H), m: tk.matrix.clone() });
+        if (low) { if (T === 'drawer') B.matte.push({ g: FG.sph, m: M4(-DRW.W / 2 + .012, DRW.H - .012, DRW.D + .005, 0, 0, 0, .014, .014, .014), c: lin(0xFF3B2A) }); else B.matte.push({ g: FG.sph, m: M4(0, o.h + .012, o.d * .18, 0, 0, 0, .02, .02, .02), c: lin(0xFF3B2A) }); }
+      }); base += fr.list.length; });
+      far.t.needsUpdate = true;
+      far.gs = []; far.meshes = [];
+      var mats = { wood: PM.woodV, burlap: FARM.burlap, shine: FARM.shine, glass: FARM.glass, metal: FARM.metal, matte: FARM.matte, fill: FARM.fill, shadow: FARM.shadow, atlas: far.mat };
+      frames.forEach(function (fr, fi) {
+        var gf = new P.Group(); far.gs.push(gf);
+        Object.keys(Bs[fi]).forEach(function (k) {
+          if (!Bs[fi][k].length) return;
+          var m = new P.Mesh(mergeGeos(Bs[fi][k]), mats[k]); if (k === 'shadow') m.renderOrder = -1; gf.add(m); far.meshes.push(m);
+        });
+        gf.visible = !zn.detail; fr.par.add(gf);
+      });
+      far.g = far.gs[0]; far.dirty = false; dirty = true;
+    }
+    function farSync(zn) { var on = !!(Z.on && Z.gid === zn.gid); setZoneDetail(zn, on); }
+    function setZoneDetail(zn, on) {
+      if (!zn.far) return;
+      var chg = !!zn.detail !== on; zn.detail = on;
+      (zn.list || []).forEach(function (o) {
+        if (on) { wakeObj(o); o.g.visible = true; o.ticket.visible = true; }
+        else { o.g.visible = false; o.ticket.visible = false; }
+      });
+      if (on) { if (zn.far.gs) zn.far.gs.forEach(function (gg) { gg.visible = false; }); if (chg) zn.list.forEach(function (o) { o.cur = 0; o.apply(0); o.tgt = 0; setTimeout(function () { if (zn.detail) { o.tgt = o.ratio(); dirty = true; } }, 140); }); }
+      else { if (zn.far.dirty || !zn.far.gs) farBuild(zn); zn.far.gs.forEach(function (gg) { gg.visible = true; }); }
+      dirty = true;
+    }
+    function farSyncAll() { Object.keys(zones).forEach(function (g) { if (zones[g].far) farSync(zones[g]); }); }
+    function farFlush() {
+      var n = 0; Object.keys(zones).forEach(function (g) { var zn = zones[g]; if (n < 2 && zn.far && zn.far.dirty && !zn.detail) { farBuild(zn); n++; } });
+    }
     // ---------- pages: a shelf shows one page of items at a time (keeps the room light on phones); the zoom header pages through the rest ----------
     var PAGE = {}, ZONE_OF = { frz1: 'freezer', frz2: 'freezer', shelfA: 'fridge', shelfB: 'fridge', shelfC: 'fridge', door: 'door', drawV: 'veg', drawH: 'veg' };
     function zoneOf(g) { return ZONE_OF[g] || g; }
-    function pageSize(g) { if (g === 'produce') return 9999; var q = window.WCQ >= 2 ? 1 : window.WCQ === 1 ? .85 : .65, b; if (ZONE_OF[g]) b = 8; else { var c = ZC[g]; if (!c) b = 12; else if (c.floor) b = 6; else if (g === 'gspices' || g === 'wspices') b = 12; else b = c.u === 'back' ? 8 : 6; } return Math.max(3, Math.round(b * q)); }
+    function pageSize(g) { if (g === 'produce') return 9999; if (ZC[g] && !ZC[g].noFar) return window.WCQ >= 1 ? 9999 : 18; if (ZONE_OF[g] && window.WCQ >= 1) return window.WCQ >= 2 ? 14 : 10; var q = window.WCQ >= 2 ? 1 : window.WCQ === 1 ? .85 : .65, b; if (ZONE_OF[g]) b = 8; else { var c = ZC[g]; if (!c) b = 12; else if (c.floor) b = 12; else if (g === 'gspices' || g === 'wspices') b = 12; else b = c.u === 'back' ? 8 : 6; } return Math.max(3, Math.round(b * q)); }
     function pageSlice(g, all) { var ps = pageSize(g); if (all.length <= ps) return all; var pg = Math.min(PAGE[zoneOf(g)] || 0, Math.ceil(all.length / ps) - 1); return all.slice(pg * ps, (pg + 1) * ps); }
     function groupAll(g) { return ZONE_OF[g] ? ITEMS.filter(function (it) { return it.place === 'fridge' && (FPLACE[it.id] || it.group) === g; }) : ITEMS.filter(function (i) { return i.group === g; }); }
     function groupsOfZone(z) { var r = []; Object.keys(ZONE_OF).forEach(function (g) { if (ZONE_OF[g] === z) r.push(g); }); return r.length ? r : [z]; }
@@ -4016,10 +4247,14 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       left: { W: 1.5, H: 2.4, x: -2, z: .05, ry: Math.PI / 2, top: 2.30, kind: 'left' },
       right: { W: 1.5, H: 2.86, x: 2, z: .05, ry: -Math.PI / 2, top: 2.76, kind: 'right' }
     };
+    var TBL = { R0: .17, R1: .1, R2: .035 };
     var ZC = {
-      flours: { u: 'back', y: CT, ct: 1, plate: 'Flours' }, grains: { u: 'back', y: 1.38, plate: 'Grains & millets' }, lentils: { u: 'back', y: 1.84, plate: 'Lentils & dals' }, sacks: { u: 'back', floor: true },
-      snacks: { u: 'left', y: CT, ct: 1, plate: 'Biscuits & snacks' }, sauces: { u: 'left', y: 1.38, plate: 'Sauces & pickles' }, tea: { u: 'left', y: 1.84, plate: 'Tea & coffee' }, oils: { u: 'left', floor: true },
-      canned: { u: 'right', y: CT, ct: 1, plate: 'Canned' }, baking: { u: 'right', y: 1.38, plate: 'Baking & dry fruit' }, gspices: { u: 'right', y: 1.84, plate: 'Ground spices' }, wspices: { u: 'right', y: 2.30, plate: 'Whole spices' }
+      flours: { u: 'back', y: CT, rows: [CT], ct: 1, px: -.76, cx: -.49, L: 1.06, plate: 'Flours' }, grains: { u: 'back', y: 1.28, rows: [1.52, 1.28], L: 1.12, cx: -.48, plate: 'Grains & millets' }, small: { u: 'back', kind: 'drawers', y: 1.32, cols: 6, nrows: 8, x0: .16, W: .88, y0: 1.32, py: .115, fw: .9, dmax: 2.2, plate: 'Small items' }, lentils: { u: 'back', y: 1.76, rows: [2.0, 1.76], L: 1.12, cx: -.48, plate: 'Lentils & dals' }, sacks: { u: 'back', floor: true },
+      oils: { u: 'back', y: CT, rows: [CT], ct: 1, px: .36, cx: .55, L: .94, perRow: 5, tray: 1, ris: .04, plate: 'Oils & ghee' },
+      snacks: { u: 'left', y: 1.34, rows: [1.62, 1.34], plate: 'Biscuits & snacks' }, tea: { u: 'left', y: 1.94, rows: [1.94], plate: 'Tea & coffee' },
+      sauces: { u: 'left', y: CT, kind: 'table', ct: 1, px: -.34, fw: 1.0, dmax: 2.4, plate: 'Sauces & pickles', tables: [{ x: -.34, z: .3, tiers: [{ R: .17, dy: 0 }] }, { x: .34, z: .3, tiers: [{ R: .17, dy: 0 }] }] },
+      gspices: { u: 'right', y: CT, kind: 'table', ct: 1, px: -.34, fw: 1.0, dmax: 2.4, plate: 'Ground spices', tables: [{ x: -.34, z: .3, tiers: [{ R: .17, dy: 0 }, { R: .1, dy: .1 }, { R: .035, dy: .2 }] }, { x: .34, z: .3, tiers: [{ R: .17, dy: 0 }, { R: .1, dy: .1 }, { R: .035, dy: .2 }] }] },
+      baking: { u: 'right', y: 1.36, rows: [1.58, 1.36], plate: 'Baking & dry fruit' }, canned: { u: 'right', y: 1.82, rows: [1.82], perRow: 6, plate: 'Canned' }, wspices: { u: 'right', y: 2.22, rows: [2.58, 2.4, 2.22], plate: 'Whole spices' }
     };
     function tiersOf(list, L, stagger) {
       var gap = .012, avg = 0, cur = 0, tiers = [[]];
@@ -4034,24 +4269,98 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var m = new THREE.Mesh(G.box, M.hit); m.scale.set(w, h, d); m.position.set(x, y, z); m.userData.zone = zn.gid;
       zn.g.add(m); zhits.push(m); zn.zh.push(m);
     }
+    // ---------- turntables: lazy Susans and spice carousels. Every table is a pivot Group; its items, tickets and far batch all ride on it. ----------
+    function layoutTables(zn, bb) {
+      var c = zn.c, list = zn.list, tbs = c.tables, nT = tbs.length, per = Math.ceil(list.length / nT), frames = [], slot = .105;
+      zn.piv = []; zn.frames = frames;
+      tbs.forEach(function (tb, ti) {
+        var its = list.slice(ti * per, (ti + 1) * per), piv = new THREE.Group(), A = new Acc(), tiers = tb.tiers, caps = [], tot = 0, counts, rem, k, i, base0 = .03;
+        piv.position.set(tb.x, CT, tb.z); piv.rotation.y = tb.ang || 0; zn.g.add(piv); zn.piv.push(piv); tb.piv = piv; tb.zn = zn;
+        tiers.forEach(function (tr) { var n = tr.R < .05 ? 1 : Math.max(1, Math.floor(2 * Math.PI * tr.R / slot)); caps.push(n); tot += n; });
+        counts = caps.map(function (cp) { return Math.min(cp, Math.floor(its.length * cp / tot)); });
+        rem = its.length - counts.reduce(function (s, v) { return s + v; }, 0);
+        for (k = 0; rem > 0 && k < 40; k++) { if (counts[k % tiers.length] < caps[k % tiers.length]) { counts[k % tiers.length]++; rem--; } }
+        A.add('woodV', G.cyl, 0, 0, 0, 0, 0, 0, tiers[0].R + .09, base0, tiers[0].R + .09, 0x6B4A2C);
+        A.add('metalV', G.cyl, 0, base0 - .004, 0, 0, 0, 0, tiers[0].R + .097, .008, tiers[0].R + .097, 0xC9962E);
+        var idx = 0, maxTop = 0;
+        tiers.forEach(function (tr, kt) {
+          var by = base0 + tr.dy + .012, n = counts[kt];
+          if (tr.dy > 0) { A.add('metalV', G.cyl, 0, base0, 0, 0, 0, 0, .016, tr.dy, .016, 0x4A4C4F); }
+          A.add('metalV', G.cyl, 0, base0 + tr.dy, 0, 0, 0, 0, tr.R + .05, .012, tr.R + .05, 0xA9ACAF);
+          for (i = 0; i < n; i++) {
+            var o = its[idx++]; if (!o) break;
+            var a = n === 1 ? 0 : (i / n) * Math.PI * 2 + kt * .5, rr = n === 1 ? 0 : tr.R, tk = o.ticket;
+            o.g.position.set(rr * Math.sin(a), by, rr * Math.cos(a)); o.g.rotation.y = a; o.g.scale.setScalar(1); piv.add(o.g); o.tbl = tb;
+            tk.visible = true; sizeTk(tk); tk.rotation.order = 'YXZ';
+            if (kt === 0) { var Rr = rr + o.d / 2 + .03; tk.position.set(Rr * Math.sin(a), by + TKH / 2 * Math.sin(1.0) + .004, Rr * Math.cos(a)); tk.rotation.set(-1.0, a, 0); }
+            else { var Rt = rr + o.d / 2 + .006; tk.position.set(Rt * Math.sin(a), by + o.h * .84, Rt * Math.cos(a)); tk.rotation.set(-.1, a, 0); }
+            piv.add(tk); maxTop = Math.max(maxTop, by + o.h); if (o.sh) o.sh.visible = false;
+          }
+        });
+        A.flush(piv);
+        frames.push({ par: piv, list: its });
+        var hm = new THREE.Mesh(G.box, M.hit); hm.scale.set(tiers[0].R * 2 + .3, maxTop + .04, tiers[0].R * 2 + .3); hm.position.set(tb.x, CT + (maxTop + .04) / 2, tb.z); hm.userData.zone = zn.gid; hm.userData.table = tb;
+        zn.g.add(hm); zhits.push(hm); zn.zh.push(hm);
+        bb.u0 = Math.min(bb.u0, tb.x - tiers[0].R - .1); bb.u1 = Math.max(bb.u1, tb.x + tiers[0].R + .1); bb.y1 = Math.max(bb.y1, CT + maxTop + .05);
+      });
+      bb.y0 = CT - .1;
+      return .55;
+    }
+    // ---------- apothecary wall: a cabinet of 6 x 8 small drawers (empty ones stay as plain fronts) ----------
+    function layoutDrawers(zn, bb) {
+      var c = zn.c, list = zn.list, cols = c.cols, nrows = c.nrows, px = c.W / cols, py = c.py, cx = c.x0 + c.W / 2, H = nrows * py, ymid = c.y0 + H / 2, zf = DEPTH - .03, A = new Acc(), i, r, k;
+      A.box('woodV', c.W + .08, H + .08, .46, cx, ymid, .23, 0, 0, 0, 0x4A3220);
+      A.box('woodV', c.W + .11, .035, .5, cx, c.y0 + H + .05, .25, 0, 0, 0, 0x6B4A2C);
+      A.box('woodV', c.W + .11, .035, .5, cx, c.y0 - .05, .25, 0, 0, 0, 0x6B4A2C);
+      for (i = 0; i < cols * nrows; i++) {
+        if (i < list.length) continue;
+        var col = i % cols, row = Math.floor(i / cols), x = c.x0 + (col + .5) * px, y = c.y0 + (nrows - 1 - row) * py + (py - DRW.H) / 2;
+        A.add('woodV', boxGeo(DRW.W, DRW.H, DRW.D), x, y + DRW.H / 2, zf - DRW.D / 2, 0, 0, 0, 1, 1, 1, 0xCDBBA6);
+        A.add('metalV', G.sph, x + DRW.W / 2 - .013, y + DRW.H * .27, zf + .004, 0, 0, 0, .0085, .0085, .0085, 0xC9962E);
+        A.add('metalV', G.box, x, y + DRW.H * .68, zf + .001, 0, 0, 0, .1, .03, .002, 0xB89654);
+      }
+      A.flush(zn.g);
+      list.forEach(function (o, idx) {
+        var col = idx % cols, row = Math.floor(idx / cols); if (row >= nrows) return;
+        var x = c.x0 + (col + .5) * px, y = c.y0 + (nrows - 1 - row) * py + (py - DRW.H) / 2, tk = o.ticket;
+        o.base = zf - DRW.D; o.tkz = zf + .003; o.g.position.set(x, y, o.base); o.g.rotation.set(0, 0, 0); o.g.scale.setScalar(1); zn.g.add(o.g);
+        tk.visible = true; sizeTk(tk); tk.rotation.set(0, 0, 0); tk.position.set(x - .004, y + DRW.H * .27, o.tkz); zn.g.add(tk);
+      });
+      zhit(zn, c.W + .1, H + .1, .08, cx, ymid, zf - .12);
+      bb.u0 = c.x0 - .04; bb.u1 = c.x0 + c.W + .04; bb.y0 = c.y0 - .06; bb.y1 = c.y0 + H + .06;
+      return zf + .05;
+    }
     function layoutZone(gid) {
       var c = ZC[gid], un = UNITS[c.u], zn = zones[gid];
       if (!zn) { zn = zones[gid] = { gid: gid, c: c, un: un, g: new THREE.Group(), zh: [] }; un.g.add(zn.g); }
       while (zn.g.children.length) zn.g.remove(zn.g.children[0]);
       zn.zh.forEach(function (m) { var i = zhits.indexOf(m); if (i >= 0) zhits.splice(i, 1); }); zn.zh = [];
       var list = zn.list = itemsOf(gid), bb = { u0: 1e9, u1: -1e9, y0: 1e9, y1: -1e9 }, y = c.y || 0, az = DEPTH - .1;
-      if (!c.floor) {
-        var L = un.W - .16, tiers = tiersOf(list, L, true), zEdge = DEPTH - .05, avgH = 0, ris;
-        list.forEach(function (o) { avgH += o.h; }); avgH = list.length ? avgH / list.length : .2; ris = avgH < .25 ? clamp(avgH * .62, RIS, .12) : RIS;
-        tiers.forEach(function (t, k) {
-          var rp = rowPos(t, 0), ty = y + k * ris, zmin = 9, zmax = 0;
+      zn.frames = null; zn.piv = null;
+      if (c.kind === 'table') { az = layoutTables(zn, bb); }
+      else if (c.kind === 'drawers') { az = layoutDrawers(zn, bb); }
+      else if (!c.floor) {
+        var L = c.L || un.W - .16, cx = c.cx || 0, rowsY = (c.rows || [c.y]).slice().sort(function (p, q) { return q - p; }), nr = rowsY.length, greedy = tiersOf(list, L, false), rl = greedy, zEdge = DEPTH - .05, avgH = 0, ris, minY = rowsY[nr - 1], maxY = rowsY[0];
+        if (c.perRow && list.length > c.perRow) {   // fixed row length (can riser, oil tray): equal rows, stepped
+          var pc = Math.ceil(list.length / Math.ceil(list.length / c.perRow)), pb = [], q1;
+          for (q1 = 0; q1 < list.length; q1 += pc) pb.push(list.slice(q1, q1 + pc));
+          rl = pb;
+        } else if (greedy.length > 1 && greedy.length <= nr) {   // fits the boards: spread evenly instead of one full row and a stub
+          var per = Math.ceil(list.length / greedy.length), bal = [], q0;
+          for (q0 = 0; q0 < list.length; q0 += per) bal.push(list.slice(q0, q0 + per));
+          if (!bal.some(function (tt) { return rowPos(tt, 0).total > L; })) rl = bal;
+        }
+        list.forEach(function (o) { avgH += o.h; }); avgH = list.length ? avgH / list.length : .2; ris = c.ris || (avgH < .25 ? clamp(avgH * .62, RIS, .12) : RIS);
+        rl.forEach(function (t, ri) {
+          var bi = Math.min(ri, nr - 1), k = Math.max(0, ri - (nr - 1)), y = rowsY[bi], rp = rowPos(t, cx), ty = y + k * ris + (c.tray ? .03 : 0), zmin = 9, zmax = 0, ctRow = c.ct && y === CT;
+          if (k === 0) zEdge = DEPTH - .05;
           t.forEach(function (o, j) {
             var x = rp.xs[j], z = k === 0 ? zEdge - o.d / 2 : Math.max(.06 + o.d / 2, zEdge - o.d / 2), tk = o.ticket;
             place(o, zn.g, x, ty, z); zmin = Math.min(zmin, z - o.d / 2); zmax = Math.max(zmax, z + o.d / 2);
             tk.visible = true; tk.rotation.set(0, 0, 0);
             sizeTk(tk);
             if (k === 0) {
-              if (c.ct) { tk.rotation.x = -1.0; tk.position.set(x, y + TKH / 2 * Math.sin(1.0) + .004, (zEdge + CD) / 2 + .004); }   // worktop: the ticket lies on the stone in front of its item
+              if (ctRow) { tk.rotation.x = -1.0; tk.position.set(x, y + TKH / 2 * Math.sin(1.0) + .004, (zEdge + CD) / 2 + .004); }   // worktop: the ticket lies on the stone in front of its item
               else tk.position.set(x, y - TKH / 2 - .003, DEPTH + .0215);                                         // shelf: on the front edge of the board, right under the item
             } else { tk.position.set(x, ty + o.h * .84, z + o.d / 2 + .006); tk.rotation.x = -.1; }                  // raised rows: a tag on the lid / neck of the item itself
             zn.g.add(tk);
@@ -4064,12 +4373,13 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           }
           zEdge = zmin - .015;
         });
-        if (!list.length) { bb.u0 = -.4; bb.u1 = .4; bb.y1 = y + .3; }
+        if (!list.length) { bb.u0 = -.4; bb.u1 = .4; bb.y1 = maxY + .3; }
         if (bb.u1 - bb.u0 < 1.1) { var cu0 = (bb.u0 + bb.u1) / 2; bb.u0 = cu0 - .55; bb.u1 = cu0 + .55; }
-        bb.y0 = y - .1; bb.y1 = Math.max(bb.y1, y + .22);
-        var top = Math.min(y + .44, un.top - .04);
-        zhit(zn, L, .16, .14, 0, y - .05, DEPTH - .03);
-        zhit(zn, un.W - .2, top - (y - .08), .08, 0, (top + y - .08) / 2, .05);
+        bb.y0 = minY - .1; bb.y1 = Math.max(bb.y1, maxY + .22);
+        var topH = Math.min(maxY + (c.hh || .26), un.top - .06);
+        rowsY.forEach(function (ry) { zhit(zn, L, .16, .14, cx, ry - .05, DEPTH - .03); });
+        zhit(zn, c.L ? L + .1 : un.W - .2, topH - (minY - .08), .08, cx, (topH + minY - .08) / 2, .05);
+        if (c.tray) { var tw = L + .04; zn.g.add(box(tw, .03, .34, M.woodLite, cx, CT + .015, DEPTH - .05 - .17)); zn.g.add(box(tw, .055, .02, M.woodLite, cx, CT + .0275, DEPTH - .05 + .0)); zn.g.add(box(.02, .055, .34, M.woodLite, cx - tw / 2, CT + .0275, DEPTH - .22)); zn.g.add(box(.02, .055, .34, M.woodLite, cx + tw / 2, CT + .0275, DEPTH - .22)); }
       } else {
         var rows = tiersOf(list, un.W - .3, false), off = 0, zc0 = CD + .12, zEnd = zc0;
         rows.forEach(function (t) {
@@ -4086,6 +4396,11 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         bb.y0 = 0; az = zc0 + .1;
         zhit(zn, bb.u1 - bb.u0 + .12, .06, zEnd - CD, (bb.u0 + bb.u1) / 2, .03, (zEnd + CD) / 2);
       }
+      if (!c.noFar) {
+        zn.far = zn.far || {}; var det = !!zn.detail;
+        zn.list.forEach(function (o) { if (det) { wakeObj(o); o.g.visible = true; o.ticket.visible = true; } else { o.g.visible = false; o.ticket.visible = false; } });
+        farBuild(zn);
+      }
       zn.bb = bb;
       zn.anchor = new THREE.Vector3((bb.u0 + bb.u1) / 2, bb.y1 + .05, az);
       un.g.updateMatrixWorld(true);
@@ -4097,7 +4412,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function buildUnits() {
       Object.keys(UNITS).forEach(function (k) {
         var un = UNITS[k], boards = [];
-        Object.keys(ZC).forEach(function (gid) { var c = ZC[gid]; if (c.u === k && !c.floor) boards.push({ y: c.y, name: c.plate, ct: !!c.ct }); });
+        Object.keys(ZC).forEach(function (gid) { var c = ZC[gid]; if (c.u === k && !c.floor && c.kind !== 'drawers') { var rr = (c.rows || [c.y]).slice().sort(function (p, q) { return q - p; }); rr.forEach(function (yy, ii) { boards.push({ y: yy, name: ii === 0 ? c.plate : '', ct: !!c.ct && yy === CT, px: c.px, L: c.L, cx: c.cx }); }); } });
         boards.sort(function (a, b) { return a.y - b.y; }); boards.push({ y: un.top, name: '', cap: true });
         boards.forEach(function (b) { if (b.ct) { b.skip = true; } });
         un.g = buildUnit(un.W, un.H, boards); un.g.position.set(un.x, 0, un.z); un.g.rotation.y = un.ry; roomG.add(un.g);
@@ -4852,7 +5167,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var P = THREE, D = new P.Group(), t = .036, dp = .05;
       D.add(box(w, t, dp, M.frameB, -w / 2, t / 2, 0)); D.add(box(w, t, dp, M.frameB, -w / 2, h - t / 2, 0));
       D.add(box(t, h - 2 * t, dp, M.frameB, -t / 2, h / 2, 0)); D.add(box(t, h - 2 * t, dp, M.frameB, -w + t / 2, h / 2, 0));
-      var gl = new P.Mesh(G.box, frosted ? M.glassFrost : M.glassDoor); gl.scale.set(w - 2 * t + .006, h - 2 * t + .006, .008); gl.position.set(-w / 2, h / 2, .006); gl.renderOrder = 8; D.add(gl);
+      var gl = null;   // solid door: a walnut slab in the steel frame outside, a white liner inside (the inside stays visible when the door is open)
+      D.add(box(w - 2 * t + .006, h - 2 * t + .006, .02, M.wood, -w / 2, h / 2, .018)); D.add(box(w - 2 * t + .006, h - 2 * t + .006, .012, M.liner, -w / 2, h / 2, -.004));
       var gk = .018, gz = -.026;
       D.add(box(w - .02, gk, .012, M.gasket, -w / 2, t + gk / 2, gz)); D.add(box(w - .02, gk, .012, M.gasket, -w / 2, h - t - gk / 2, gz));
       D.add(box(gk, h - 2 * t, .012, M.gasket, -t - gk / 2, h / 2, gz)); D.add(box(gk, h - 2 * t, .012, M.gasket, -w + t + gk / 2, h / 2, gz));
@@ -4860,8 +5176,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       D.add(cylM(.0125, hl, M.steel, hx, hy, .082));
       [hy + .035, hy + hl - .035].forEach(function (y) { var st = cylM(.008, .05, M.steel, hx, y, .05); st.rotation.x = Math.PI / 2; st.position.z = .025; D.add(st); });
       [.1, h - .1].forEach(function (y) { D.add(cylM(.011, .07, M.steel, -.006, y - .035, .02)); });
-      var sh = new P.Mesh(G.plane, M.sheen); sh.scale.set(w * .85, h * .92, 1); sh.position.set(-w / 2, h / 2, .013); sh.renderOrder = 9; D.add(sh);
-      D.traverse(function (o) { if (o.isMesh && o !== gl && o !== sh) { o.castShadow = true; } });
+      var sh = null;
+      D.traverse(function (o) { if (o.isMesh) { o.castShadow = true; } });
       return D;
     }
     function buildFridge() {
@@ -4921,6 +5237,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       F.kz = kz; F.kf = kf;
       if (!F.fz) return;
       F.fz.rotation.y = kz * FOPEN; F.fr.rotation.y = kf * FOPEN;
+      if (FIN.g) { FIN.g.visible = kz > .005 || kf > .005; if (FIN.rack) FIN.rack.visible = kf > .005; }
       fSlide(kf); dirty = true; shadowDirty = true;
     };
     // whole fruit in the herb & fruit crisper (real models; loaded when the fridge is first opened)
@@ -4997,9 +5314,9 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       T.built = true;
       if (document.fonts && document.fonts.load) {
         Promise.all([document.fonts.load('800 40px Nunito'), document.fonts.load('900 40px Nunito'), document.fonts.load('700 40px "Reem Kufi"')]).then(function () {
-          labels.forEach(function (e) { drawLabel(e.c, e.text, e.fpx); e.t.needsUpdate = true; }); TKF = 0;
+          labels.forEach(function (e) { drawLabel(e.c, e.text, e.fpx); e.t.needsUpdate = true; }); TKF = 0; FLC = {}; Object.keys(zones).forEach(function (g) { if (zones[g].far) zones[g].far.dirty = true; });
           if (M.doorC) { drawDoor(M.doorC); M.doorT.needsUpdate = true; }
-          objs.forEach(function (o) { o.tk.key = ''; drawTicket(o); });
+          objs.forEach(function (o) { if (o.tk) o.tk.key = ''; drawTicket(o); });
           if (plateAtlas) drawPlateAtlas();
           plates.forEach(function (pt) { drawPlateTex(pt); });
           dirty = true;
@@ -5328,11 +5645,47 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (Z.fly) {
         var f = Z.fly, k = f.dur ? (performance.now() - f.t0) / f.dur : 1;
         p = mixPose(f.from, f.out ? camPose(sy, sp) : zPose(), eio(k)); p.r = hv.r;
-        if (k >= 1) { Z.fly = null; Z.moved = true; if (f.out) { Z.on = false; Z.gid = null; p = camPose(sy, sp); } }
+        if (k >= 1) { Z.fly = null; Z.moved = true; if (f.out) { Z.on = false; Z.gid = null; p = camPose(sy, sp); farSyncAll(); } }
       } else if (Z.moved) { p = zPose(); Z.moved = false; } else return;
       applyPose(p); clipTo(p.r);
     }
     T.stat = function () { var i = renderer ? renderer.info : null; return { objs: objs.length, tex: i && i.memory.textures, geo: i && i.memory.geometries, calls: i && i.render.calls, tris: i && i.render.triangles, prog: i && i.programs && i.programs.length }; };
+    T.drawn = function () {   // debug: visible meshes in the frustum, grouped by what owns them
+      camera.updateMatrixWorld(true); scene.updateMatrixWorld(true); _pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
+      var res = {}, zg = {}; Object.keys(zones).forEach(function (g) { zg[zones[g].g.uuid] = g; });
+      scene.traverseVisible(function (o) {
+        if (!o.isMesh || !o.material || o.material.visible === false || (!o.isInstancedMesh && o.frustumCulled && !_fr.intersectsObject(o))) return;
+        var p = o, k = null; while (p) { if (zg[p.uuid]) { k = 'zone:' + zg[p.uuid]; break; } p = p.parent; }
+        if (!k) { p = o.parent; k = 'root:' + (p && p.name || (p && p.type) || '?') + ':' + (o.material.type || ''); }
+        res[k] = (res[k] || 0) + 1; var gg = o.geometry, tc = gg.index ? gg.index.count / 3 : gg.attributes.position.count / 3; res['tri ' + k] = (res['tri ' + k] || 0) + Math.round(o.isInstancedMesh ? tc * o.count : tc);
+      });
+      return res;
+    };
+    // ---------- table spin: drag on a table turns it, release lets it coast ----------
+    T.tableAt = function (cx, cy) {
+      if (!renderer || !T.on || S) return null;
+      var r = canvas.getBoundingClientRect(); ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+      camera.updateMatrixWorld(true); raycaster.setFromCamera(ndc, camera);
+      var hi = raycaster.intersectObjects(hits, false), zi = raycaster.intersectObjects(zhits, false), a = hi[0], b = zi[0];
+      if (a && (!b || a.distance <= b.distance + .02)) { var o = byItem[a.object.userData.id]; return o && o.tbl || null; }
+      return b && b.object.userData.table || null;
+    };
+    T.tableSpin = function (tb, dx, now) {
+      var d = dx * .011, dt = Math.max(.008, (now - (tb.lt || now)) / 1000); tb.lt = now;
+      tb.ang = (tb.ang || 0) + d; tb.piv.rotation.y = tb.ang; tb.vel = (tb.vel || 0) * .5 + (d / dt) * .5; tb.drag = true; dirty = true;
+    };
+    T.tableRelease = function (tb, now) { tb.drag = false; if (now - (tb.lt || 0) > 120) tb.vel = 0; tb.vel = clamp(tb.vel || 0, -9, 9); };
+    function tableStep(dt) {
+      var any = false;
+      Object.keys(zones).forEach(function (g) {
+        var zn = zones[g]; if (!zn.c.tables) return;
+        zn.c.tables.forEach(function (tb) {
+          if (!tb.piv || tb.drag || !tb.vel || Math.abs(tb.vel) < .03) { if (tb.vel && !tb.drag && Math.abs(tb.vel) < .03) tb.vel = 0; return; }
+          tb.ang += tb.vel * dt; tb.vel *= Math.exp(-dt * 1.7); tb.piv.rotation.y = tb.ang; any = true;
+        });
+      });
+      if (any) dirty = true;
+    }
     T.zoomed = function () { return Z.on && Z.fly && Z.fly.out ? null : (Z.on ? Z.gid : null); };
     T.zoomTo = function (id, instant) {
       var zn = zones[id]; if (!zn || !T.on || S) return false;
@@ -5341,7 +5694,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (!Z.on) Z.key = '';
       T.fridgeOpen(!!zn.fridge, instant);
       if (id !== 'produce') closeAllDrawers(!!instant);
-      Z.on = true; Z.gid = id; Z.zoom = 1; Z.cuT = Z.cvT = null;
+      Z.on = true; Z.gid = id; Z.zoom = 1; Z.cuT = Z.cvT = null; farSyncAll();
       Z.cu = (zn.bb.u0 + zn.bb.u1) / 2; Z.cv = (zn.bb.y0 + zn.bb.y1) / 2; zClamp(zn);
       setDim(id);
       Z.fly = instant || reduced() ? null : { t0: performance.now(), dur: 820, from: from, out: false };
@@ -5358,7 +5711,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     T.zoomBack = function (instant) {
       if (!Z.on) return;
       setDim(null); T.fridgeOpen(false, instant || S); closeAllDrawers(!!(instant || S));
-      if (instant || reduced() || S) { Z.on = false; Z.gid = null; Z.fly = null; dimNow(); dirty = true; return; }
+      if (instant || reduced() || S) { Z.on = false; Z.gid = null; Z.fly = null; farSyncAll(); dimNow(); dirty = true; return; }
       Z.fly = { t0: performance.now(), dur: 760, from: lastPose, out: true }; dirty = true;
     };
     T.zoomPan = function (dx, dy) {
@@ -5374,7 +5727,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (!Z.on) return Z.zoom;
       Z.zoom = clamp(abs ? f : Z.zoom * f, 1, ZMAX); zClamp(zones[Z.gid]); Z.moved = true; dirty = true; return Z.zoom;
     };
-    function zReset() { closeAllDrawers(true); T.fridgeOpen(false, true); Z.on = false; Z.gid = null; Z.fly = null; Z.cuT = Z.cvT = null; Z.zoom = 1; setDim(null); dimNow(); }
+    function zReset() { closeAllDrawers(true); T.fridgeOpen(false, true); Z.on = false; Z.gid = null; Z.fly = null; farSyncAll(); Z.cuT = Z.cvT = null; Z.zoom = 1; setDim(null); dimNow(); }
 
     // dimming: other zones in the unit swap to translucent twins of their materials (shared materials stay untouched)
     function twinOf(m) {
@@ -5482,13 +5835,13 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (!pops.length) return;
       for (var i = pops.length - 1; i >= 0; i--) {
         var o = pops[i], k = (now - o.pop) / 460;
-        if (k >= 1) { o.g.scale.setScalar(1); o.ticket.visible = true; pops.splice(i, 1); }
-        else { var q = k - 1, sc = 1 + 2.70158 * q * q * q + 1.70158 * q * q; o.g.scale.setScalar(Math.max(.01, sc)); o.ticket.visible = k > .45; }
+        if (k >= 1) { o.g.scale.setScalar(1); o.ticket.visible = !!o.awake; pops.splice(i, 1); }
+        else { var q = k - 1, sc = 1 + 2.70158 * q * q * q + 1.70158 * q * q; o.g.scale.setScalar(Math.max(.01, sc)); o.ticket.visible = !!o.awake && k > .45; }
       }
       dirty = true;
     }
     // ---------- fridge layout: rows of items per group; a full row spills into a second row behind it ----------
-    var FGC = {}, FPLACE = { juice: 'door' };
+    var FGC = {}, FPLACE = { juice: 'door', butter: 'door' };
     function placeF(o, cfg, x, y, z, row, gap) {
       var par = cfg.par, tk = o.ticket, ry = cfg.ry || 0;
       o.g.position.set(x, y, z); o.g.rotation.y = ry; o.g.scale.setScalar(1); par.add(o.g);
@@ -5501,6 +5854,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function relayoutF(gid) {
       var cfg = FGC[gid]; if (!cfg) return;
       var list = [], nr = cfg.rows.length, rows = [], i;
+      if (cfg.rz) cfg.rz.forEach(function (m) { if (m.parent) m.parent.remove(m); }); cfg.rz = [];
       pageVisible(gid, groupAll(gid)).forEach(function (it) { list.push(byItem[it.id] || buildItem(it)); });
       cfg.list = list;
       if (cfg.even) {
@@ -5511,10 +5865,12 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         if (!t.length) return;
         var rc = cfg.rows[Math.min(k, nr - 1)], z = rc[1] - Math.max(0, k - (nr - 1)) * .16, tot = 0, n = t.length, gap, x;
         t.forEach(function (o) { tot += sw(o); });
+        var yk = rc[0] + (!cfg.even && k >= 1 ? k * .035 : 0);
         gap = n > 1 ? clamp((cfg.W * .8 - tot) / (n - 1), .012, .09) : 0;
         if (tot + gap * (n - 1) > cfg.W) gap = n > 1 ? Math.max(.004, (cfg.W - tot) / (n - 1)) : 0;
         x = (cfg.xc || 0) - (tot + gap * (n - 1)) / 2;
-        t.forEach(function (o) { var cx = x + sw(o) / 2; x += sw(o) + gap; placeF(o, cfg, cx, rc[0], z, k, gap); });
+        t.forEach(function (o) { var cx = x + sw(o) / 2; x += sw(o) + gap; placeF(o, cfg, cx, yk, z, k, gap); });
+        if (yk > rc[0]) { var rzb = box(tot + gap * (n - 1) + .04, yk - rc[0], .16, M.glassSh, (cfg.xc || 0), rc[0] + (yk - rc[0]) / 2, z); cfg.par.add(rzb); (cfg.rz = cfg.rz || []).push(rzb); }
       });
       dirty = true;
     }
@@ -5556,13 +5912,14 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     T.frame = function (ts) {
       if (!T.on || !renderer) return;
       var dt = Math.min(.05, (ts - lastTs) / 1000 || .016); lastTs = ts;
-      resize(); dimStep(dt); popStep(ts); lodStep(performance.now()); if (window.WCModels && !(frameN++ % 6)) window.WCModels.update(camera);
+      resize(); dimStep(dt); popStep(ts); tableStep(dt); drawerStep(performance.now()); farFlush(); lodStep(performance.now()); if (window.WCModels && !(frameN++ % 6)) window.WCModels.update(camera);
       var anim = fridgeStep(performance.now()), k = 1 - Math.exp(-dt * 7);
       if (drawerStep(performance.now())) anim = true;
       if (!qual.done) { qual.n++; qual.sum += dt * 1000; if (qual.n >= 90) { if (qual.sum / qual.n > 36 && window.WCQ > 0) { qual.steps = (qual.steps || 0) + 1; lowQuality(); qual.n = 0; qual.sum = 0; if (qual.steps >= 2) qual.done = true; } else qual.done = true; } }
       for (var i = 0; i < objs.length; i++) {
         var o = objs[i];
         if (o.cur !== o.tgt) {
+          if (!o.awake && o.lazy) { o.cur = o.tgt; continue; }
           var d = o.tgt - o.cur;
           if (Math.abs(d) < .002) o.cur = o.tgt; else o.cur += d * k;
           o.apply(o.cur); anim = true;
@@ -5768,7 +6125,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     var R = $('#room3d'), K = 0.17;
     R.addEventListener('pointerdown', function (e) {
       if (e.button > 0 || e.target.closest('.pad3d,.zui')) return;
-      dragSt = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), moved: false };
+      dragSt = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), moved: false, tbl: (T.on && T.tableAt) ? T.tableAt(e.clientX, e.clientY) : null };
       headTw = null; vYaw = vPitch = 0;
     });
     window.addEventListener('pointermove', function (e) {
@@ -5780,6 +6137,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         R.classList.add('grabbing'); startCam();
       }
       var now = performance.now(), dt = Math.max(1, now - d.lt) / 1000;
+      if (d.tbl) { T.tableSpin(d.tbl, e.clientX - d.lx, now); d.lx = e.clientX; d.ly = e.clientY; d.lt = now; return; }
       if (T.on && T.zoomed()) { T.zoomPan(e.clientX - d.lx, e.clientY - d.ly); d.lx = e.clientX; d.ly = e.clientY; d.lt = now; return; }
       var kz = K / (T.on ? cam.zoom : 1), dyaw = -(e.clientX - d.lx) * kz, dp = (e.clientY - d.ly) * kz;
       cam.yaw = wrapYaw(cam.yaw + dyaw);
@@ -5794,6 +6152,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (!d || e.pointerId !== d.id) return;
       dragSt = null;
       R.classList.remove('grabbing');
+      if (d.tbl) T.tableRelease(d.tbl, performance.now());
       if (d.moved) {
         swallow = true;
         setTimeout(function () { swallow = false; }, 120);
@@ -5961,7 +6320,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
   function defShelf(id, place, name, short, groups) { var s = { id: id, place: place, room: 'pantry', name: name, short: short, groups: groups }; SHELVES.push(s); SHELF[id] = s; }
   [['lentils', 'Lentils & dals', 'Lentils'], ['grains', 'Whole grains & millets', 'Grains'], ['flours', 'Flours', 'Flours'], ['sacks', 'Sacks on the floor', 'Sacks'],
     ['wspices', 'Whole spices', 'Whole spices'], ['gspices', 'Ground spices', 'Ground spices'], ['oils', 'Oils & ghee', 'Oils'], ['tea', 'Tea, coffee & drinks', 'Tea'],
-    ['sauces', 'Sauces & pickles', 'Sauces'], ['snacks', 'Biscuits & snacks', 'Snacks'], ['baking', 'Baking & dry fruit', 'Baking'], ['canned', 'Canned', 'Canned'], ['produce', 'Produce drawers', 'Produce']
+    ['sauces', 'Sauces & pickles', 'Sauces'], ['snacks', 'Biscuits & snacks', 'Snacks'], ['baking', 'Baking & dry fruit', 'Baking'], ['canned', 'Canned', 'Canned'], ['small', 'Small items (drawers)', 'Small items'], ['produce', 'Produce drawers', 'Produce']
   ].forEach(function (a) { defShelf(a[0], 'pantry', a[1], a[2], [a[0]]); });
   defShelf('freezer', 'fridge', 'Freezer', 'Freezer', ['frz1', 'frz2']); defShelf('fridge', 'fridge', 'Fridge', 'Fridge', ['shelfA', 'shelfB', 'shelfC']);
   defShelf('veg', 'fridge', 'Vegetable crisper', 'Veg', ['drawV', 'drawH']); defShelf('door', 'fridge', 'Door rack', 'Door', ['door']);
@@ -6069,7 +6428,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     if (r.id) {
       var s = shelfOfItem(byId(r.id) || {});
       if (zoomed && s && s.id !== zoomed) { shelfGo(s.id); return; }
-      openSheet(r.id); return;
+      openSheet(r.id); if (T.pull) T.pull(r.id); return;
     }
     if (r.drawer) {
       if (zoomed !== 'produce') { T.noAutoOpen = true; shelfGo('produce'); T.noAutoOpen = false; T.drawerOpen(r.drawer); } else T.drawerToggle(r.drawer);
@@ -6110,7 +6469,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
   var ADDCFG = {
     lentils: { c: 'jar', f: 'whole', cap: 1000 }, grains: { c: 'jar', f: 'whole', cap: 1000 }, flours: { c: 'jar', f: 'ground', cap: 2000 }, sacks: { c: 'sack', f: 'sack', cap: 10000 },
     wspices: { c: 'jar', f: 'whole', cap: 150 }, gspices: { c: 'tin', f: 'ground', cap: 150 }, oils: { c: 'bottle', f: 'liquid', cap: 1000 }, tea: { c: 'tin', f: 'ground', cap: 250 },
-    sauces: { c: 'jar', f: 'liquid', cap: 400 }, snacks: { c: 'tin', f: 'whole', cap: 500 }, baking: { c: 'jar', f: 'whole', cap: 500 }, canned: { c: 'can', f: 'liquid', cap: 400 }, produce: { c: 'bin', cap: 2000 },
+    sauces: { c: 'jar', f: 'liquid', cap: 400 }, snacks: { c: 'tin', f: 'whole', cap: 500 }, baking: { c: 'jar', f: 'whole', cap: 500 }, canned: { c: 'can', f: 'liquid', cap: 400 }, small: { c: 'jar', f: 'whole', cap: 100 }, produce: { c: 'bin', cap: 2000 },
     freezer: { c: 'bag', cap: 1000 }, fridge: { c: 'tub', cap: 500 }, veg: { c: 'bin', cap: 1500 }, door: { c: 'jar', cap: 300 }
   };
   var CONTS = {
@@ -6122,6 +6481,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
   var TARE_DEF = { jar: 180, tin: 90, bottle: 250, sack: 150, can: 60, bag: 0, tub: 0, block: 0, bin: 0 };
   var SWATCH = ['#E9B44C', '#B81D2E', '#E8733F', '#8E3B2E', '#6E3B1F', '#5E7A3A', '#C9D26A', '#F2EBD8', '#3A3026', '#C8A46A', '#7FB8E0', '#7A4A22'];
   var QUICK = {
+    small: [['Masala packet (assorted)', '#B5651D', 50], ['Tea bags (mint)', '#7FB05A', 50], ['Saffron strands', '#E8731F', 5], ['Instant yeast sachets', '#D9B87A', 50], ['Vanilla sugar sachets', '#F2E6C8', 50], ['Jelly crystals', '#D94A6A', 100], ['Food colour (blue)', '#3A6FB5', 30], ['Sprinkles (rainbow)', '#E87A9A', 100]],
     wspices: [['Saffron', '#E8731F', 5], ['Poppy seeds (khus khus)', '#EFE6D2', 100], ['Anardana (pomegranate seeds)', '#8E1F2E'], ['Dried curry leaves', '#5E7A3A', 30], ['Black cardamom', '#4A2E1A', 60], ['Mace flakes', '#D9873A', 30], ['Nigella (kalonji)', '#1F1B18'], ['Kababchini (cubeb)', '#4A3A2A', 50], ['Dried fenugreek leaves', '#7C8A3A', 60], ['Sesame seeds', '#EFE3C0'], ['Dagad phool', '#6B5A4A', 40], ['Stone flower', '#8A7A62', 40]],
     gspices: [['Kashmiri chili powder', '#C0261F'], ['Dry ginger powder (sonth)', '#D8B77A'], ['Rasam powder', '#B5552A'], ['Kitchen king masala', '#B8742A'], ['Black pepper powder', '#3A2F28'], ['Cumin powder', '#9C7A45'], ['Cardamom powder', '#8A9A5A', 60], ['Cinnamon powder', '#9A5A34', 100], ['Nutmeg powder', '#8A6A4A', 60], ['Fenugreek powder', '#C6A15A'], ['Peri peri masala', '#C7452B'], ['Meat masala', '#7A3320'], ['Fish fry masala', '#B8452B'], ['Chai masala', '#9A6A3A']],
     lentils: [['Lobia (black-eyed peas)', '#E7D3A5'], ['Matar (dried peas)', '#9DB46A'], ['Horse gram (kulthi)', '#7A5A3A'], ['Moong whole (sabut)', '#6E8A3A'], ['Masoor whole (sabut)', '#7A5A3A'], ['Chitra rajma', '#B5654A', 1500], ['Moth beans', '#B59A62'], ['Green peas (dry)', '#7DA04A']],
@@ -6727,7 +7087,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     closeRoom();
   });
 
-  window.WC = { stat: function () { return T.stat(); }, get items() { return ITEMS; }, byId: byId, short: short, saveStore: saveStore, refreshAll: refreshAll, toast: toast };
+  window.WC = { stat: function () { return T.stat(); }, drawn: function () { return T.drawn(); }, get items() { return ITEMS; }, byId: byId, short: short, saveStore: saveStore, refreshAll: refreshAll, toast: toast };
   updateGlance();
   routeHash();
   // the hallway is the home screen: build it right after the first paint (the DOM home shows nothing but text meanwhile)

@@ -2634,11 +2634,11 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     hdri: 'tex/hdri/apartment.jpg',                       // alternatives: tex/hdri/workshop.jpg, tex/hdri/lobby.jpg (override with ?hdri=workshop)
     hdriEnv: { diffuse: .5, metal: 1.0, glass: 1.4, stone: .9 },   // envMapIntensity per material class once the HDRI is in
     // Wood049: warm wide-grain board. Planks (14 cm) + butt joints are composed from it at load time (see plankFloor), 2.24 m = 16 planks per repeat
-    floor:        { dir: 'tex/floor',        maps: ['Color', 'NormalGL', 'Roughness'], tile: [2.24, 2.24], planks: .14, tint: 0xE8D2C0, rough: .85, nscale: .55 },
+    floor:        { dir: 'tex/floor',        maps: ['Color', 'NormalGL', 'Roughness'], tile: [2.24, 2.24], planks: .14, tint: 0xFFEDD9, rough: .85, nscale: .55 },
     // shelf boards / frames: straight-grain Wood049 tinted to walnut; posts, door and trim: darker distressed Wood035
-    shelfBoards:  { dir: 'tex/floor',        maps: ['Color', 'NormalGL', 'Roughness'], tile: [1.1, 1.1], tint: 0xB48268, rough: .85, nscale: .6 },
-    shelfWood:    { dir: 'tex/shelfWood',    maps: ['Color', 'NormalGL', 'Roughness'], tile: [1.0, 1.0], tint: 0xEAD2BE, rough: .95, nscale: .7 },
-    trimWood:     { dir: 'tex/trimWood',     maps: ['Color', 'NormalGL', 'Roughness'], tile: [1.0, 1.0], tint: 0xA88C7C, rough: .95, nscale: .6 },
+    shelfBoards:  { dir: 'tex/floor',        maps: ['Color', 'NormalGL', 'Roughness'], tile: [1.1, 1.1], tint: 0xCB9376, rough: .85, nscale: .6 },
+    shelfWood:    { dir: 'tex/shelfWood',    maps: ['Color', 'NormalGL', 'Roughness'], tile: [1.0, 1.0], tint: 0xFFEDD7, rough: .95, nscale: .7 },
+    trimWood:     { dir: 'tex/trimWood',     maps: ['Color', 'NormalGL', 'Roughness'], tile: [1.0, 1.0], tint: 0xBE9E8C, rough: .95, nscale: .6 },
     cabFront:     { dir: 'tex/trimWood',     maps: ['Color', 'NormalGL', 'Roughness'], tile: [.9, .9], tint: 0x74757C, rough: .8, nscale: .5 },
     counterStone: { dir: 'tex/counterStone', maps: ['Color', 'NormalGL', 'Roughness'], tile: [1.3, 1.3], tint: 0xFFFFFF, rough: .75, nscale: .35 },
     wallPlaster:  { dir: 'tex/wallPlaster',  maps: ['Color', 'NormalGL', 'Roughness', 'AmbientOcclusion'], tile: [2, 2], tint: 0xA9AEB6, rough: 1, nscale: .8 },
@@ -2654,7 +2654,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
   (function () {
     var scene, camera, renderer, canvas, host, lantern, lampLight, roomG, objs = [], byItem = {}, hits = [], hitsF = [], zonePts = {}, homeHits = [];
     var dirty = true, lastRender = 0, lastTs = 0, cw = 0, ch = 0, M = {}, G = {}, texCache = {}, labels = [], raycaster, ndc, inputDone = false;
-    var BASEZ = 1.5, EYE = 1.55, LOWQ = !!window.WCMOBILE;
+    var BASEZ = 1.0, EYE = 1.55, RH = 2.5, DZ = .5, LOWQ = !!window.WCMOBILE;
     var D2R = Math.PI / 180;
 
     function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -3138,7 +3138,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       // walnut: world-scaled (one canvas = 1 m), rough-sawn
       var fm = woodMaps(fl, [1, 1]), sm = woodMaps(sh, [1, 1]);
       M.floor = pbr({ map: fm.map, roughnessMap: fm.roughnessMap, bumpMap: fm.bumpMap, bumpScale: .5, roughness: .95, metalness: 0, color: 0xFFFFFF });
-      M.wood = pbr({ map: sm.map, roughnessMap: sm.roughnessMap, bumpMap: sm.bumpMap, bumpScale: .5, roughness: .95, metalness: 0, color: 0xE6D6C6 }); M.wood.userData.wd = 1;
+      M.wood = pbr({ map: sm.map, roughnessMap: sm.roughnessMap, bumpMap: sm.bumpMap, bumpScale: .5, roughness: .95, metalness: 0, color: 0xFFF2E0 }); M.wood.userData.wd = 1;
       M.woodLite = pbr({ map: sm.map, roughnessMap: sm.roughnessMap, bumpMap: sm.bumpMap, bumpScale: .5, roughness: .95, metalness: 0, color: 0xFFFFFF }); M.woodLite.userData.wd = 1;
       M.stone = new P.MeshPhysicalMaterial({ map: stoneTex(), roughness: .3, metalness: 0, clearcoat: .55, clearcoatRoughness: .18, envMapIntensity: .9 }); M.stone.userData.env = 'stone';
       M.splash = pbr({ map: subwayTex(), roughness: .3, metalness: 0 }); M.splash.map.repeat.set(1 / .6, 1 / .3);
@@ -3168,7 +3168,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function surfaceTargets() {
       return {
         floor: [{ m: M.floor, rot: 1 }],
-        shelfBoards: [{ m: M.woodLite, off: [.31, .17] }, { m: PM.woodLite, off: [.31, .17] }, { m: PM.woodV, off: [.1, .5], tint: 0xB99A86 }],
+        shelfBoards: [{ m: M.woodLite, off: [.31, .17] }, { m: PM.woodLite, off: [.31, .17] }, { m: PM.woodV, off: [.1, .5], tint: 0xD1AE97 }],
         shelfWood: [{ m: PM.wood, rot: 1, off: [.6, .2] }],
         trimWood: [{ m: M.wood, off: [.31, .17] }],
         cabFront: [{ m: M.cab, off: [.2, .4] }],
@@ -3311,17 +3311,18 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     var CTEXC = {};
     function contentTex(it, K) {
       var key = it.id + K.kind + K.col; if (CTEXC[key]) return CTEXC[key];
-      var S = 256, c = cv(S, S), x = c.getContext('2d'), cb = cv(S, S), xb = cb.getContext('2d'), r = rnd(hash(it.id) % 99991 + 7), i, n;
+      var S = LOWQ ? 256 : window.WCQ >= 2 ? 512 : 384, SK = S / 256, c = cv(S, S), x = c.getContext('2d'), cb = cv(S, S), xb = cb.getContext('2d'), r = rnd(hash(it.id) % 99991 + 7), i, n;
       var base = new THREE.Color(K.col), dark = base.clone().multiplyScalar(K.kind === 'powder' || K.kind === 'cream' ? .9 : .5);
       x.fillStyle = rgbm(dark, 1); x.fillRect(0, 0, S, S);
       xb.fillStyle = '#202020'; xb.fillRect(0, 0, S, S);
-      var kind = K.kind, px = Math.max(5, K.sc[0] * 1060 * .85);
+      var kind = K.kind, px = Math.max(5, K.sc[0] * 1060 * .85) * SK * (SK > 1 ? .8 : 1);
       function shape(cx, cy, a, b, rot, col, hi) {
         [[0, 0], [-S, 0], [S, 0], [0, -S], [0, S]].forEach(function (o) {
           var X = cx + o[0], Y = cy + o[1]; if (X < -px * 2 || X > S + px * 2 || Y < -px * 2 || Y > S + px * 2) return;
           x.save(); x.translate(X, Y); x.rotate(rot);
+          x.fillStyle = 'rgba(0,0,0,.34)'; x.beginPath(); x.ellipse(a * .12, b * .22, a * 1.1, b * 1.12, 0, 0, 6.3); x.fill();   // contact shadow: grains sit on each other
           var g = x.createRadialGradient(-a * .3, -b * .3, 0, 0, 0, a * 1.1);
-          g.addColorStop(0, rgbm(col, 1.25)); g.addColorStop(.7, rgbm(col, 1)); g.addColorStop(1, rgbm(col, .55));
+          g.addColorStop(0, rgbm(col, 1.3)); g.addColorStop(.7, rgbm(col, 1)); g.addColorStop(1, rgbm(col, .5));
           x.fillStyle = g; x.beginPath();
           if (kind === 'bean') { x.ellipse(0, 0, a, b, 0, 0, 6.3); x.fill(); x.fillStyle = 'rgba(40,10,5,.5)'; x.beginPath(); x.ellipse(0, b * .15, a * .5, b * .22, 0, 0, 6.3); }
           else if (kind === 'flake') { x.moveTo(-a, -b * .5); x.lineTo(-a * .2, -b); x.lineTo(a, -b * .6); x.lineTo(a * .8, b * .7); x.lineTo(-a * .3, b); x.lineTo(-a, b * .3); x.closePath(); }
@@ -3330,27 +3331,41 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           else if (kind === 'star') { for (var q = 0; q < 8; q++) { var an = q * .785, rr = q % 2 ? a * .45 : a; x.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } x.closePath(); }
           else x.ellipse(0, 0, a, b, 0, 0, 6.3);
           x.fill();
-          if (kind === 'lens' || kind === 'round' || kind === 'peppercorn' || kind === 'nut' || kind === 'raisin') { x.strokeStyle = 'rgba(0,0,0,.28)'; x.lineWidth = 1; x.stroke(); }
-          if (hi) { x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.ellipse(-a * .35, -b * .4, a * .22, b * .16, -.5, 0, 6.3); x.fill(); }
+          if (kind === 'lens' || kind === 'round' || kind === 'peppercorn' || kind === 'nut' || kind === 'raisin' || kind === 'seedL' || kind === 'seedS' || kind === 'pod') { x.strokeStyle = 'rgba(0,0,0,.3)'; x.lineWidth = Math.max(1, SK); x.stroke(); }
+          // kernel detail: the seam of a lentil, the groove of a cumin seed, the hilum of a chickpea, wrinkles on a peppercorn, ridges on a pod
+          x.lineWidth = Math.max(.8, SK * .9);
+          if (kind === 'lens') { x.strokeStyle = 'rgba(0,0,0,.22)'; x.beginPath(); x.moveTo(-a * .78, 0); x.lineTo(a * .78, 0); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.14)'; x.beginPath(); x.moveTo(-a * .7, -b * .3); x.lineTo(a * .7, -b * .3); x.stroke(); }
+          else if (kind === 'seedL') { x.strokeStyle = 'rgba(40,24,6,.4)'; for (var gq = -1; gq <= 1; gq++) { x.beginPath(); x.moveTo(-a * .85, gq * b * .4); x.lineTo(a * .85, gq * b * .4); x.stroke(); } }
+          else if (kind === 'round') { x.fillStyle = 'rgba(60,40,10,.4)'; x.beginPath(); x.ellipse(a * .55, -b * .25, a * .16, b * .13, 0, 0, 6.3); x.fill(); x.strokeStyle = 'rgba(70,50,20,.22)'; x.beginPath(); x.arc(0, 0, a * .6, .5, 2.4); x.stroke(); }
+          else if (kind === 'peppercorn') { x.strokeStyle = 'rgba(0,0,0,.32)'; x.beginPath(); x.arc(-a * .1, 0, a * .55, .3, 2.2); x.stroke(); x.beginPath(); x.arc(a * .2, a * .1, a * .4, 3.4, 5.2); x.stroke(); }
+          else if (kind === 'pod' || kind === 'nut') { x.strokeStyle = 'rgba(0,0,0,.25)'; for (var rq = -1; rq <= 1; rq++) { x.beginPath(); x.moveTo(-a * .8, rq * b * .35); x.quadraticCurveTo(0, rq * b * .5, a * .8, rq * b * .35); x.stroke(); } }
+          else if (kind === 'seedS') { x.fillStyle = 'rgba(255,255,255,.16)'; x.beginPath(); x.ellipse(-a * .2, -b * .25, a * .4, b * .25, 0, 0, 6.3); x.fill(); }
+          if (hi || kind === 'lens' || kind === 'round' || kind === 'peppercorn' || kind === 'bean' || kind === 'nut') { x.fillStyle = 'rgba(255,255,255,' + (hi ? .38 : .2) + ')'; x.beginPath(); x.ellipse(-a * .35, -b * .4, a * .22, b * .16, -.5, 0, 6.3); x.fill(); }
           x.restore();
           xb.save(); xb.translate(X, Y); xb.rotate(rot); var gb = xb.createRadialGradient(0, 0, 0, 0, 0, a * 1.05); gb.addColorStop(0, '#f2f2f2'); gb.addColorStop(1, '#505050'); xb.fillStyle = gb; xb.beginPath(); xb.ellipse(0, 0, a, b, 0, 0, 6.3); xb.fill(); xb.restore();
         });
       }
       if (kind === 'powder' || kind === 'grit' || kind === 'granule' || kind === 'cream') {
         var fine = kind === 'powder' || kind === 'cream';
-        n = fine ? 9000 : 5200;
+        n = Math.round((fine ? 9000 : 5200) * SK * SK);
         for (i = 0; i < n; i++) { var cc = jitC(K.col, .015, .05, fine ? .05 : .3, r); x.fillStyle = 'rgba(' + Math.round(cc.r * 255) + ',' + Math.round(cc.g * 255) + ',' + Math.round(cc.b * 255) + ',' + (fine ? .45 : .9) + ')'; var sz = fine ? 1 + r() * 1.8 : 1.6 + r() * 2.4; x.fillRect(r() * S, r() * S, sz, sz); var v = Math.round(60 + r() * 150); xb.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',.6)'; xb.fillRect(r() * S, r() * S, sz, sz); }
         if (kind === 'powder') for (i = 0; i < 26; i++) { var cx = r() * S, cy = r() * S, rr = 5 + r() * 12; var g2 = x.createRadialGradient(cx, cy, 0, cx, cy, rr); g2.addColorStop(0, 'rgba(255,250,235,.28)'); g2.addColorStop(1, 'rgba(255,250,235,0)'); x.fillStyle = g2; x.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); var g3 = xb.createRadialGradient(cx, cy, 0, cx, cy, rr); g3.addColorStop(0, 'rgba(230,230,230,.8)'); g3.addColorStop(1, 'rgba(230,230,230,0)'); xb.fillStyle = g3; xb.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); }
         if (kind === 'cream') { var gg = x.createLinearGradient(0, 0, S, 0); gg.addColorStop(0, 'rgba(255,255,255,.12)'); gg.addColorStop(.5, 'rgba(255,255,255,0)'); gg.addColorStop(1, 'rgba(255,255,255,.12)'); x.fillStyle = gg; x.fillRect(0, 0, S, S); }
       } else {
-        n = Math.round(Math.min(1400, 2.6 * S * S / (px * px * Math.max(.3, K.sc[2] / K.sc[0])) * (kind === 'stick' ? .5 : 1)));
+        n = Math.round(Math.min(1400 * SK * SK, 2.6 * S * S / (px * px * Math.max(.3, K.sc[2] / K.sc[0])) * (kind === 'stick' ? .5 : 1)));
         for (i = 0; i < n; i++) {
-          var col = jitC(K.col, K.vary[0], K.vary[1], K.vary[2], r), a = px * (.5 + r() * .1) * (kind === 'stick' ? 3.5 : kind === 'leaf' ? 1.2 : 1), b = Math.max(1.5, px * (K.sc[2] / K.sc[0]) * .5 * (.9 + r() * .2));
+          var fragK = r() < .14 ? .5 + r() * .2 : .72 + r() * .58;   // mixed sizes: a few broken pieces, the rest from small to plump
+          var col = jitC(K.col, K.vary[0] * 1.4, K.vary[1] * 1.3, K.vary[2] * 1.3, r), a = px * (.5 + r() * .1) * fragK * (kind === 'stick' ? 3.5 : kind === 'leaf' ? 1.2 : 1), b = Math.max(1.5 * SK, px * (K.sc[2] / K.sc[0]) * .5 * (.9 + r() * .2) * fragK);
           if (K.whiteFrac && r() < K.whiteFrac) col = new THREE.Color('#E9E2D2').multiplyScalar(.8 + r() * .2);
           if (kind === 'stick' || kind === 'clove') b = Math.max(2, px * .45);
           shape(r() * S, r() * S, a, b, kind === 'stick' ? 1.57 + (r() - .5) * .6 : r() * 6.3, col, K.oily || kind === 'raisin' || kind === 'pod');
         }
       }
+      // specks (husk, chaff, dust, a few pale bits), a faint colour mottle and a fine noise so no two patches of the jar look alike
+      var sp = Math.round(S * S / 420);
+      for (i = 0; i < sp; i++) { var dk = r() < .6, vv = dk ? Math.round(20 + r() * 50) : Math.round(210 + r() * 40); x.fillStyle = 'rgba(' + vv + ',' + Math.round(vv * (dk ? .85 : .95)) + ',' + Math.round(vv * (dk ? .7 : .8)) + ',' + (.35 + r() * .4) + ')'; var ss = (.8 + r() * 1.7) * SK; x.fillRect(r() * S, r() * S, ss * (1 + r()), ss); }
+      for (i = 0; i < 26; i++) { var mx = r() * S, my = r() * S, mr = S * (.08 + r() * .14), mg = x.createRadialGradient(mx, my, 0, mx, my, mr), lt = r() > .5; mg.addColorStop(0, lt ? 'rgba(255,240,210,.09)' : 'rgba(10,5,0,.12)'); mg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = mg; x.fillRect(mx - mr, my - mr, mr * 2, mr * 2); }
+      for (i = 0; i < S * S / 26; i++) { var nv = r() > .5 ? 255 : 0; x.fillStyle = 'rgba(' + nv + ',' + nv + ',' + nv + ',' + (.03 + r() * .05) + ')'; x.fillRect(r() * S, r() * S, 1, 1); }
       var t = ctex(c, [1, 1]), tb = ctex(cb, [1, 1], true); t.wrapS = t.wrapT = tb.wrapS = tb.wrapT = THREE.RepeatWrapping;
       return (CTEXC[key] = { map: t, bump: tb });
     }
@@ -3471,7 +3486,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var d = _jd.d, nT = Math.round(K.nTop * kN), nW = Math.round(K.nWall * kN), Rf = r * .88, gk = Math.min(1, r / .115 * 1.2), sc = [K.sc[0] * gk, K.sc[1] * gk, K.sc[2] * gk], gm = K.geo;
       var det = { g: new THREE.Group() }, top = new THREE.InstancedMesh(geo, GRAINM, Math.max(1, nT)), wall = new THREE.InstancedMesh(geo, GRAINM, Math.max(1, nW));
       function place(m, idx, px, py, pz, nx, ny, nz, big) {
-        var spin = rr() * 6.28, sx = sc[0], sy = sc[1], sz = sc[2], j = .85 + rr() * .3;
+        var spin = rr() * 6.28, sx = sc[0], sy = sc[1], sz = sc[2], j = rr() < .12 ? .55 + rr() * .15 : .72 + rr() * .56;   // mixed sizes: broken bits, small, plump
         _jd.n.set(nx, ny, nz).normalize();
         if (K.lean) { _jd.n.set(nx * .25 + (rr() - .5) * K.lean, 1, nz * .25 + (rr() - .5) * K.lean).normalize(); if (K.kind === 'stick' || K.kind === 'clove' || K.kind === 'chili') { if (big) _jd.n.set((rr() - .5) * K.lean, 1, (rr() - .5) * K.lean).normalize(); } }
         _jd.q.setFromUnitVectors(_jd.up, _jd.n); _jd.q2.setFromAxisAngle(_jd.up, spin); _jd.q.multiply(_jd.q2);
@@ -4176,6 +4191,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         A.box('wood', .09, .03, DEPTH + .04, s * (W / 2 - .035), H + .015, (DEPTH + .04) / 2);
       });
       A.add('shadow', G.plane, 0, CT + .006, DEPTH * .6, -Math.PI / 2, 0, 0, W * 1.0, .9, 1);
+      // back panel in the shelf wood: the cold grey plaster used to show between the boards when a shelf was zoomed (the 'grey band')
+      var bpY0 = (H > 2.8 ? CT + .01 : CT + .43); A.box('woodV', W - .14, H - bpY0 - .02, .012, 0, bpY0 + (H - bpY0 - .02) / 2, .008, 0, 0, 0, 0x8A6A52);
       boards.forEach(function (b) {
         if (b.ct) { if (b.name) A.add('plate', plateGeo(b.name), b.px != null ? b.px : -W / 2 + .26, CT - .06, CD + .026, 0, 0, 0, .27, .068, 1); return; }
         var y = b.y, L = b.L ? b.L + .06 : W - .14, bcx = b.cx || 0, bt = b.cap ? .06 : .045;
@@ -4327,7 +4344,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         // ticket: same transform as the real one
         var tk = o.ticket; tk.updateMatrix();
         if (o.tkB && fr.par !== zn.g) { (B.bb = B.bb || []).push({ o: o, g: remapUV(new P.PlaneGeometry(1, 1), (tx + 1) / W, (tx + FAC.CW - 1) / W, 1 - (ty + FAC.TH - 1) / H, 1 - (ty + 1) / H) }); }
-        else B.atlas.push({ g: remapUV(new P.PlaneGeometry(1, 1), (tx + 1) / W, (tx + FAC.CW - 1) / W, 1 - (ty + FAC.TH - 1) / H, 1 - (ty + 1) / H), m: tk.matrix.clone() });
+        else if (!o.noTk) B.atlas.push({ g: remapUV(new P.PlaneGeometry(1, 1), (tx + 1) / W, (tx + FAC.CW - 1) / W, 1 - (ty + FAC.TH - 1) / H, 1 - (ty + 1) / H), m: tk.matrix.clone() });
         if (low) { if (T === 'drawer') B.matte.push({ g: FG.sph, m: M4(-DRW.W / 2 + .012, DRW.H - .012, DRW.D + .005, 0, 0, 0, .014, .014, .014), c: lin(0xFF3B2A) }); else if (T === 'sack') B.matte.push({ g: FG.sph, m: M4(0, o.fh2 * (.42 + .58 * ratio) * .99 + o.fr * .15 + .016, o.fr * .64, 0, 0, 0, .014, .014, .014), c: lin(0xFF3B2A) }); else B.matte.push({ g: FG.sph, m: M4(0, o.h + .012, o.d * .18, 0, 0, 0, .02, .02, .02), c: lin(0xFF3B2A) }); }
       }); base += fr.list.length; });
       far.t.needsUpdate = true;
@@ -4343,7 +4360,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           if (k === 'bb' || !Bs[fi][k].length) return;
           var m = new P.Mesh(mergeGeos(Bs[fi][k]), mats[k]); if (k === 'shadow') m.renderOrder = -1; gf.add(m); far.meshes.push(m);
         });
-        gf.visible = !zn.detail; fr.par.add(gf);
+        gf.visible = !zn.detail; gf.traverse(function (o) { if (o.isMesh && !o.isInstancedMesh) o.frustumCulled = true; }); fr.par.add(gf);
       });
       far.g = far.gs[0]; far.dirty = false; dirty = true;
     }
@@ -4408,17 +4425,18 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     // Rows fill the board edge to edge; when a row is full the rest climb a stepped riser behind it (tier 1, tier 2 ...). ----------
     var zones = {}, zhits = [], zhitsF = [], RIS = .085;
     var UNITS = {
-      back: { W: 2.2, H: 2.4, x: 0, z: -2, ry: 0, top: 2.30, kind: 'back' },
-      left: { W: 1.5, H: 2.4, x: -2, z: .05, ry: Math.PI / 2, top: 2.30, kind: 'left' },
-      right: { W: 1.5, H: 2.86, x: 2, z: .05, ry: -Math.PI / 2, top: 2.76, kind: 'right' }
+      back: { W: 2.2, H: 2.4, x: 0, z: -RH, ry: 0, top: 2.30, kind: 'back' },
+      left: { W: 1.5, H: 2.4, x: -RH, z: .05, ry: Math.PI / 2, top: 2.30, kind: 'left' },
+      right: { W: 1.5, H: 2.86, x: RH, z: .05, ry: -Math.PI / 2, top: 2.76, kind: 'right' },
+      bay: { W: 1.7, H: .1, x: -1.05, z: -RH, ry: 0, top: 0, kind: 'bay', noBuild: true }   // the sack bay: a stepped pallet in the back-left corner (no shelf unit)
     };
     var TBL = { R0: .17, R1: .1, R2: .035 };
     var ZC = {
-      flours: { u: 'back', y: CT, rows: [CT], ct: 1, px: -.76, cx: -.49, L: 1.06, plate: 'Flours' }, grains: { u: 'back', y: 1.28, rows: [1.52, 1.28], L: 1.12, cx: -.48, plate: 'Grains & millets' }, small: { u: 'back', kind: 'drawers', y: 1.32, cols: 6, nrows: 8, x0: .1, W: .88, y0: 1.32, py: .115, fw: .9, dmax: 2.2, plate: 'Small items' }, lentils: { u: 'back', y: 1.76, rows: [2.0, 1.76], L: 1.12, cx: -.48, plate: 'Lentils & dals' }, sacks: { u: 'back', floor: true },
+      flours: { u: 'back', y: CT, rows: [CT], ct: 1, px: -.76, cx: -.49, L: 1.06, plate: 'Flours' }, grains: { u: 'back', y: 1.28, rows: [1.52, 1.28], L: 1.12, cx: -.48, plate: 'Grains & millets' }, small: { u: 'back', kind: 'drawers', y: 1.32, cols: 6, nrows: 8, x0: .1, W: .88, y0: 1.32, py: .115, fw: .9, dmax: 2.2, plate: 'Small items' }, lentils: { u: 'back', y: 1.76, rows: [2.0, 1.76], L: 1.12, cx: -.48, plate: 'Lentils & dals' }, sacks: { u: 'bay', floor: true, bay: true, fz: .95, fw: 1.9, dmax: 3.0, dmin: 1.9 },
       oils: { u: 'back', y: CT, rows: [CT], ct: 1, px: .36, cx: .55, L: .94, perRow: 5, tray: 1, ris: .04, plate: 'Oils & ghee' },
       snacks: { u: 'left', y: 1.34, rows: [1.62, 1.34], bin: 1, plate: 'Biscuits & snacks' }, tea: { u: 'left', y: 1.94, rows: [1.94], plate: 'Tea & coffee' },
       sauces: { u: 'left', y: CT, kind: 'table', ct: 1, px: -.34, fw: 1.0, dmax: 2.4, plate: 'Sauces & pickles', tables: [{ x: -.34, z: .3, tiers: [{ R: .17, dy: 0 }] }, { x: .34, z: .3, tiers: [{ R: .17, dy: 0 }] }] },
-      gspices: { u: 'right', y: CT, kind: 'table', ct: 1, px: -.34, fw: 1.0, dmax: 2.4, plate: 'Ground spices', tables: [{ x: -.34, z: .3, tiers: [{ R: .2, dy: 0 }, { R: .12, dy: .1 }, { R: .035, dy: .2 }] }, { x: .34, z: .3, tiers: [{ R: .2, dy: 0 }, { R: .12, dy: .1 }, { R: .035, dy: .2 }] }] },
+      gspices: { u: 'right', y: CT, kind: 'table', ct: 1, px: -.34, fw: 1.0, dmax: 2.4, plate: 'Ground spices', tables: [{ x: -.34, z: .3, tiers: [{ R: .21, dy: 0 }, { R: .108, dy: .1 }, { R: .035, dy: .2 }] }, { x: .34, z: .3, tiers: [{ R: .21, dy: 0 }, { R: .108, dy: .1 }, { R: .035, dy: .2 }] }] },
       baking: { u: 'right', y: 1.36, rows: [1.58, 1.36], bin: 1, plate: 'Baking & dry fruit' }, canned: { u: 'right', y: 1.82, rows: [1.82], perRow: 6, plate: 'Canned' }, wspices: { u: 'right', y: 2.12, rows: [2.66, 2.48, 2.3, 2.12], rail: 1, plate: 'Whole spices' }
     };
     function tiersOf(list, L, stagger) {
@@ -4457,7 +4475,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           for (i = 0; i < n; i++) {
             var o = its[idx++]; if (!o) break;
             var a = n === 1 ? 0 : (i / n) * Math.PI * 2 + kt * .5, rr = n === 1 ? 0 : tr.R, tk = o.ticket;
-            o.g.position.set(rr * Math.sin(a), by, rr * Math.cos(a)); o.g.rotation.y = a; o.g.scale.setScalar(1); piv.add(o.g); o.tbl = tb;
+            o.g.position.set(rr * Math.sin(a), by, rr * Math.cos(a)); o.g.rotation.y = a; o.g.scale.setScalar(1); piv.add(o.g); o.tbl = tb; o.tkB = true;   // every ticket on a turntable is a sign that keeps facing the viewer (tier 0 used to spin round with the table)
             tk.visible = true; sizeTk(tk); tk.rotation.order = 'YXZ';
             if (kt === 0) { var Rr = rr + o.d / 2 + .03; tk.position.set(Rr * Math.sin(a), by + TKH / 2 * Math.sin(1.0) + .004, Rr * Math.cos(a)); tk.rotation.set(-1.0, a, 0); }
             else { var Rt = rr + o.d / 2 + .006; tk.position.set(Rt * Math.sin(a), by + o.h * .84, Rt * Math.cos(a)); tk.rotation.set(-.1, a, 0); o.tkB = true; }
@@ -4497,6 +4515,29 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       bb.u0 = c.x0 - .04; bb.u1 = c.x0 + c.W + .04; bb.y0 = c.y0 - .06; bb.y1 = c.y0 + H + .06;
       return zf + .05;
     }
+    // ---------- sack bay: a low slatted pallet with a raised step behind it. Two staggered rows, every label faces the room and none hides behind a neighbour ----------
+    function layoutBay(zn, bb) {
+      var c = zn.c, list = zn.list, W = zn.un.W, A = new Acc(), n = list.length, nB = Math.floor(n / 2), nF = n - nB, pit = .39, PY = .07, RS = .2, zB = 1.0, zF = 1.44, i;
+      // pallet: stringers, deck slats, step with a plank face
+      [-1, 0, 1].forEach(function (k) { A.box('woodV', .07, .04, .98, k * (W / 2 - .06), .02, 1.2, 0, 0, 0, 0x8A6A44); });
+      for (i = 0; i < 9; i++) A.box('woodV', W, .026, .09, 0, .04 + .013, .74 + i * .108, 0, 0, 0, i % 2 ? 0xA07A4A : 0x93703F);
+      A.box('woodV', W - .04, RS, .46, 0, PY + RS / 2, .98, 0, 0, 0, 0x7A5A38);
+      for (i = 0; i < 3; i++) A.box('woodV', W - .02, RS / 3 - .008, .016, 0, PY + RS / 3 * (i + .5), .98 + .23 + .006, 0, 0, 0, i % 2 ? 0xA98152 : 0x9A7446);
+      A.box('woodV', W - .04, .012, .46, 0, PY + RS + .006, .98, 0, 0, 0, 0x9A7446);
+      A.flush(zn.g);
+      var xs = [], k;
+      var back = list.slice(0, nB), front = list.slice(nB);
+      function put(o, x, z, y, ry, tz, ty) {
+        var tk = o.ticket; place(o, zn.g, x, y, z); o.g.rotation.set(0, ry, 0);
+        tk.visible = true; sizeTk(tk); tk.rotation.set(-1.05, 0, 0); tk.position.set(x, ty + TKH / 2 * Math.sin(1.05) + .003, tz); zn.g.add(tk);
+      }
+      front.forEach(function (o, j) { var x = (j - (nF - 1) / 2) * pit - pit / 4; put(o, x, zF, PY + .026, (hashI(o.it.id) - .5) * .22, zF + o.d / 2 + .05, PY + .026); bb.u0 = Math.min(bb.u0, x - o.w / 2); bb.u1 = Math.max(bb.u1, x + o.w / 2); });
+      back.forEach(function (o, j) { var x = (j - (nB - 1) / 2) * pit + pit / 4; put(o, x, zB, PY + RS + .012, (hashI(o.it.id) - .5) * .22, zB + o.d / 2 + .04, PY + RS + .012); bb.u0 = Math.min(bb.u0, x - o.w / 2); bb.u1 = Math.max(bb.u1, x + o.w / 2); });
+      bb.u0 = Math.min(bb.u0, -W / 2) ; bb.u1 = Math.max(bb.u1, W / 2); bb.u0 = -W / 2; bb.u1 = W / 2; bb.y0 = 0; bb.y1 = .86;
+      zhit(zn, W, .8, 1.0, 0, .4, 1.2);
+      return 1.75;
+    }
+    function hashI(id) { return (hash(id + 'sk') % 1000) / 1000; }
     function layoutZone(gid) {
       var c = ZC[gid], un = UNITS[c.u], zn = zones[gid];
       if (!zn) { zn = zones[gid] = { gid: gid, c: c, un: un, g: new THREE.Group(), zh: [] }; un.g.add(zn.g); }
@@ -4506,6 +4547,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       zn.frames = null; zn.piv = null;
       if (c.kind === 'table') { az = layoutTables(zn, bb); }
       else if (c.kind === 'drawers') { az = layoutDrawers(zn, bb); }
+      else if (c.bay) { az = layoutBay(zn, bb); }
       else if (!c.floor) {
         var L = c.L || un.W - .16, cx = c.cx || 0, rowsY = (c.rows || [c.y]).slice().sort(function (p, q) { return q - p; }), nr = rowsY.length, greedy = tiersOf(list, L, false), rl = greedy, zEdge = DEPTH - .05, avgH = 0, ris, minY = rowsY[nr - 1], maxY = rowsY[0];
         if (c.perRow && list.length > c.perRow) {   // fixed row length (can riser, oil tray): equal rows, stepped
@@ -4594,13 +4636,14 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       un.g.updateMatrixWorld(true);
       zn.aw = un.g.localToWorld(zn.anchor.clone());
       zn.an = new THREE.Vector3(Math.sin(un.ry), 0, Math.cos(un.ry));
-      zonePts[gid] = un.g.localToWorld(new THREE.Vector3((bb.u0 + bb.u1) / 2, (bb.y0 + bb.y1) / 2 + .12, DEPTH * .5));
+      zonePts[gid] = un.g.localToWorld(new THREE.Vector3((bb.u0 + bb.u1) / 2, (bb.y0 + bb.y1) / 2 + .12, c.bay ? 1.2 : DEPTH * .5));
       return zn;
     }
     function buildUnits() {
       Object.keys(UNITS).forEach(function (k) {
         var un = UNITS[k], boards = [];
         Object.keys(ZC).forEach(function (gid) { var c = ZC[gid]; if (c.u === k && !c.floor && c.kind !== 'drawers' && !c.rail) { var rr = (c.rows || [c.y]).slice().sort(function (p, q) { return q - p; }); rr.forEach(function (yy, ii) { boards.push({ y: yy, name: ii === 0 ? c.plate : '', ct: !!c.ct && yy === CT, px: c.px, L: c.L, cx: c.cx }); }); } });
+        if (un.noBuild) { un.g = new THREE.Group(); un.g.position.set(un.x, 0, un.z); un.g.rotation.y = un.ry; roomG.add(un.g); return; }
         boards.sort(function (a, b) { return a.y - b.y; }); boards.push({ y: un.top, name: '', cap: true });
         boards.forEach(function (b) { if (b.ct) { b.skip = true; } });
         un.g = buildUnit(un.W, un.H, boards); un.g.position.set(un.x, 0, un.z); un.g.rotation.y = un.ry; roomG.add(un.g);
@@ -4626,32 +4669,23 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       function repl(id, fn) { var PA0 = PA, g = new P.Group(); roomG.add(g); PA = new Acc(); fn(); PA.flush(g); PA = PA0; DEC.repl[id] = g; if (DEC.hid[id]) g.visible = false; }
       // cutting board with fruit, back left
       repl('props:board', function () {
-        PA.box('woodV', .42, .022, .27, -1.5, CY, -1.62, 0, .12, 0, 0xFFFFFF);
-        fruit(-1.58, CY + .006, -1.62, .045, 0xE8841C); fruit(-1.48, CY + .006, -1.58, .04, 0xE8841C); fruit(-1.4, CY + .006, -1.66, .042, 0xB8232F); fruit(-1.52, CY + .006, -1.7, .036, 0x8FB43A);
+        PA.box('woodV', .42, .022, .27, -1.5, CY, -1.62 - DZ, 0, .12, 0, 0xFFFFFF);
+        fruit(-1.58, CY + .006, -1.62 - DZ, .045, 0xE8841C); fruit(-1.48, CY + .006, -1.58 - DZ, .04, 0xE8841C); fruit(-1.4, CY + .006, -1.66 - DZ, .042, 0xB8232F); fruit(-1.52, CY + .006, -1.7 - DZ, .036, 0x8FB43A);
       });
-      repl('props:bottlesL', function () { bottle(-1.83, CY, -1.8, 0x8A9A3A, .26, .035); bottle(-1.75, CY, -1.85, 0xB87A22, .22, .03); });
-      // stand mixer and a toaster oven, back right
-      (function () {
-        var mx = 1.52, mz = -1.62, bk = 0x1E2022, cr = 0xD0D2D4;
-        PA.box('metalV', .2, .035, .3, mx, CY + .0, mz, 0, 0, 0, bk); PA.box('metalV', .09, .3, .1, mx, CY + .17, mz - .1, 0, 0, 0, bk);
-        PA.add('metalV', G.cyl, mx, CY + .3, mz - .03, 0, 0, Math.PI / 2, .052, .2, .052, bk); sph('metalV', mx - .1, CY + .3, mz - .03, .05, .05, .05, bk);
-        PA.add('metalV', lathe([[0, 0], [.05, 0], [.1, .07], [.115, .17], [.12, .19]], 20), mx, CY + .045, mz + .04, 0, 0, 0, 1, 1, 1, cr);
-        PA.box('metalV', .38, .22, .3, 1.7, CY + .11, -1.14 + .0, 0, -Math.PI / 2, 0, 0xB7BABD); PA.box('metalV', .05, .14, .26, 1.68 - .0, CY + .11, -1.14, 0, 0, 0, 0x202224);
-        PA.box('metalV', .02, .15, .28, 1.5, CY + .12, -1.14, 0, 0, 0, 0x1A1B1C); PA.box('metalV', .012, .012, .27, 1.485, CY + .2, -1.14, 0, 0, 0, 0xE6E8EA);
-        PA.box('metalV', .02, .012, .27, 1.5, CY + .04, -1.14, 0, 0, 0, 0x2A2C2E);
-      })();
+      repl('props:bottlesL', function () { bottle(-1.83, CY, -1.8 - DZ, 0x8A9A3A, .26, .035); bottle(-1.75, CY, -1.85 - DZ, 0xB87A22, .22, .03); });
+      // (no appliances in a pantry: the stand mixer and the toaster oven are gone)
       // bread bin left, oil cruets, kettle
-      PA.box('woodV', .36, .2, .26, -1.68, CY + .1, -1.08, 0, Math.PI / 2, 0, 0xE0C8A8); PA.box('metalV', .02, .1, .2, -1.52, CY + .09, -1.08, 0, 0, 0, 0xB7BABD);
-      PA.add('metalV', lathe([[0, 0], [.09, 0], [.11, .08], [.095, .2], [.05, .26], [0, .27]], 18), -1.9, CY, -1.1 + .12, 0, 0, 0, 1, 1, 1, 0xC9962E);
+      PA.box('woodV', .36, .2, .26, -1.68 - DZ, CY + .1, -1.08, 0, Math.PI / 2, 0, 0xE0C8A8); PA.box('metalV', .02, .1, .2, -1.52 - DZ, CY + .09, -1.08, 0, 0, 0, 0xB7BABD);
+      PA.add('metalV', lathe([[0, 0], [.09, 0], [.11, .08], [.095, .2], [.05, .26], [0, .27]], 18), -1.9 - DZ, CY, -1.1 + .12, 0, 0, 0, 1, 1, 1, 0xC9962E);
       // right counter near the door: copper bowl of fruit, bottles, a wicker tray
       repl('props:bowlR', function () {
-        PA.add('metalV', lathe([[0, 0], [.07, 0], [.14, .06], [.17, .1], [.16, .11]], 20), 1.7, CY, 1.4, 0, 0, 0, 1, 1, 1, COPPER);
-        fruit(1.7, CY + .06, 1.4, .05, 0xE8841C); fruit(1.66, CY + .06, 1.46, .045, 0xB8232F); fruit(1.74, CY + .06, 1.34, .045, 0x8FB43A); fruit(1.72, CY + .09, 1.42, .04, 0xE8B41C);
+        PA.add('metalV', lathe([[0, 0], [.07, 0], [.14, .06], [.17, .1], [.16, .11]], 20), 1.7 + DZ, CY, 1.4, 0, 0, 0, 1, 1, 1, COPPER);
+        fruit(1.7 + DZ, CY + .06, 1.4, .05, 0xE8841C); fruit(1.66 + DZ, CY + .06, 1.46, .045, 0xB8232F); fruit(1.74 + DZ, CY + .06, 1.34, .045, 0x8FB43A); fruit(1.72 + DZ, CY + .09, 1.42, .04, 0xE8B41C);
       });
-      repl('props:bottlesR', function () { bottle(1.85, CY, 1.75, 0x4F6A2A, .3, .04); bottle(1.8, CY, 1.65, 0x6B3B1F, .26, .033); bottle(1.88, CY, 1.62, 0xB8862A, .22, .03); });
+      repl('props:bottlesR', function () { bottle(1.85 + DZ, CY, 1.75, 0x4F6A2A, .3, .04); bottle(1.8 + DZ, CY, 1.65, 0x6B3B1F, .26, .033); bottle(1.88 + DZ, CY, 1.62, 0xB8862A, .22, .03); });
       // hanging string of dried red chilies and a garlic braid, back right
       (function () {
-        var cx = 1.42, wz = -1.96, top = 2.62;
+        var cx = 1.42, wz = -RH + .04, top = 2.62;
         cyl('matteV', cx, top - 1.0, wz, .004, 1.0, 0x6B4A2A);
         PA.box('metalV', .05, .02, .02, cx, top + .01, wz + .005, 0, 0, 0, BRASS);
         for (i = 0; i < 22; i++) {
@@ -4666,12 +4700,13 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       // wall clock above the back unit
       (function () {
         var cc = cv(128, 128), x = cc.getContext('2d');
-        x.fillStyle = '#F3EBDD'; x.beginPath(); x.arc(64, 64, 60, 0, 6.3); x.fill();
+        x.fillStyle = '#F3EBDD'; x.beginPath(); x.arc(64, 64, 64, 0, 6.3); x.fill();
         for (var q = 0; q < 12; q++) { var a = q * Math.PI / 6; x.strokeStyle = '#2A2623'; x.lineWidth = q % 3 ? 2 : 4; x.beginPath(); x.moveTo(64 + Math.sin(a) * 50, 64 - Math.cos(a) * 50); x.lineTo(64 + Math.sin(a) * 58, 64 - Math.cos(a) * 58); x.stroke(); }
         x.strokeStyle = '#2A2623'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(64, 64); x.lineTo(64 - 26, 64 - 20); x.stroke(); x.lineWidth = 3; x.beginPath(); x.moveTo(64, 64); x.lineTo(64 + 24, 64 - 34); x.stroke();
         x.fillStyle = '#B8862A'; x.beginPath(); x.arc(64, 64, 4, 0, 6.3); x.fill();
-        var face = new P.Mesh(G.plane, new P.MeshBasicMaterial({ map: ctex(cc) })); face.scale.set(.32, .32, 1); face.position.set(0, 2.66, -1.99); roomG.add(face);
-        var ring = new P.Mesh(new P.TorusGeometry(.162, .016, 8, 32), M.brass); ring.position.set(0, 2.66, -1.985); roomG.add(ring);
+        var face = new P.Mesh(new P.CircleGeometry(.5, 48), new P.MeshBasicMaterial({ map: ctex(cc) }));
+        face.scale.set(.32, .32, 1); face.position.set(0, 2.66, -RH + .01); roomG.add(face);   // a true disc: no square plane (and no transparent corners) behind the round face
+        var ring = new P.Mesh(new P.TorusGeometry(.162, .016, 8, 32), M.brass); ring.position.set(0, 2.66, -RH + .015); roomG.add(ring);
       })();
       // (the window is built in buildWindow)
       // framed geometric plate on the right wall, near the door
@@ -4682,10 +4717,89 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         [0, 1].forEach(function (q) { x.beginPath(); for (var a = 0; a < 4; a++) { var th = a * Math.PI / 2 + q * Math.PI / 4; var px = 64 + Math.cos(th) * 50, py = 64 + Math.sin(th) * 50; if (!a) x.moveTo(px, py); else x.lineTo(px, py); } x.closePath(); x.stroke(); });
         x.beginPath(); for (var a = 0; a < 8; a++) { var th = a * 3 * Math.PI / 4; var px = 64 + Math.cos(th) * 40, py = 64 + Math.sin(th) * 40; if (!a) x.moveTo(px, py); else x.lineTo(px, py); } x.closePath(); x.stroke();
         x.beginPath(); x.arc(64, 64, 14, 0, 6.3); x.fillStyle = '#EDB041'; x.fill(); x.beginPath(); x.arc(64, 64, 58, 0, 6.3); x.stroke(); x.beginPath(); x.arc(64, 64, 26, 0, 6.3); x.stroke();
-        var pm = new P.Mesh(G.plane, new P.MeshBasicMaterial({ map: ctex(cc) })); pm.scale.set(.46, .46, 1); pm.position.set(1.975, 1.95, 1.4); pm.rotation.y = -Math.PI / 2; roomG.add(pm);
-        PA.box('woodV', .04, .54, .54, 1.99, 1.95, 1.4, 0, 0, 0, 0xB89878); PA.box('metalV', .02, .02, .02, 1.97, 2.24, 1.4, 0, 0, 0, BRASS);
+        var pm = new P.Mesh(G.plane, new P.MeshBasicMaterial({ map: ctex(cc) })); pm.scale.set(.46, .46, 1); pm.position.set(RH - .025, 1.95, 1.4); pm.rotation.y = -Math.PI / 2; roomG.add(pm);
+        PA.box('woodV', .04, .54, .54, RH - .01, 1.95, 1.4, 0, 0, 0, 0xB89878); PA.box('metalV', .02, .02, .02, RH - .03, 2.24, 1.4, 0, 0, 0, BRASS);
       })();
       PA.flush(roomG);
+    }
+    // ---------- dried herbs: bunches tied with string, hung from a wooden rail that hangs on two chains from the ceiling (one merged mesh, swings a hair) ----------
+    var HERB = { g: null };
+    function buildHerbs() {
+      var P = THREE, A = new Acc(), B = new Acc(), r = rnd(9001), g = new P.Group(), RY = 2.84, RZ = -1.72, i, j;
+      var SPH = new P.SphereGeometry(1, 7, 5), TYPES = [
+        { n: 30, sc: [.046, .01, .038], cols: [0x7C8A48, 0x6E7E40, 0x8A9650], len: .26, spread: .07 },     // coriander: broad lacy leaves
+        { n: 34, sc: [.032, .011, .032], cols: [0x5E7A3C, 0x526B34, 0x6A8444], len: .24, spread: .06 },     // mint: small round leaves
+        { n: 36, sc: [.016, .008, .04], cols: [0x42603A, 0x385232, 0x4A6C3C], len: .3, spread: .055 },    // curry leaf: narrow sprigs
+        { n: 20, sc: [.02, .008, .06], cols: [0x8A8E4A, 0x7A8040, 0x9A9A54], len: .28, spread: .05 }      // bay: long olive leaves
+      ], XS = [-.94, -.66, -.38, .38, .66, .94], KI = [0, 1, 2, 3, 1, 0];
+      // rail and the two chains to the ceiling (static)
+      B.add('woodV', G.cyl, -1.04, RY, RZ, 0, 0, -Math.PI / 2, .014, 2.08, .014, 0x8A6A44);
+      [-1.0, 1.0].forEach(function (x) { B.add('metalV', G.cyl, x, RY, RZ, 0, 0, 0, .0035, 3 - RY, .0035, 0x4A4C4F); B.add('metalV', G.ring, x, RY + .012, RZ, 0, 0, 0, .014, .014, .014, 0xC9962E); });
+      B.flush(roomG);
+      XS.forEach(function (x, bi) {
+        var T = TYPES[KI[bi]], top = -.04, len = T.len;
+        A.add('matteV', G.cyl, x, -.03, RZ - RZ, 0, 0, 0, .0016, .03, .0016, 0xD8C49A);               // string from the rail to the tie
+        A.add('matteV', G.cyl, x, top - .04, 0, 0, 0, 0, .0075, .045, .0075, 0xC8AE80);                // the tie (string wound round the stems)
+        for (j = 0; j < 7; j++) { var a = j / 7 * 6.28 + r(), d = .006 + r() * .006; A.add('matteV', G.cyl, x + Math.cos(a) * d * 2.5, top - len, Math.sin(a) * d * 2.5, Math.sin(a) * .1, 0, -Math.cos(a) * .1, .0025, len - .04, .0025, 0x9A8458); }   // stems fan out downward
+        for (j = 0; j < T.n; j++) {
+          var t = (j + r()) / T.n, ang = r() * 6.28, rad = .012 + t * T.spread, yy = top - .06 - len * (.08 + .92 * t);
+          A.add('matteV', SPH, x + Math.cos(ang) * rad, yy, Math.sin(ang) * rad, (r() - .5) * 1.1, ang, (r() - .5) * .9, T.sc[0], T.sc[1], T.sc[2], T.cols[j % 3]);
+        }
+      });
+      A.flush(g); g.position.set(0, RY, RZ); roomG.add(g); HERB.g = g; g.traverse(function (o) { if (o.isMesh) o.frustumCulled = true; });
+      g.children.forEach(function (m) { m.castShadow = false; });
+    }
+    // ---------- centre island: walnut cupboard + drawers, butcher-block top, an open basket shelf at one end. No sink, no appliances. ----------
+    var ISL = { x: 0, z: -.38, L: 1.6, D: .62 };
+    function buildIsland() {
+      var P = THREE, g = new P.Group(), A = new Acc(), L = ISL.L, D = ISL.D, h2 = D / 2, IT = CT, r = rnd(77), i, k;
+      g.position.set(ISL.x, 0, ISL.z); roomG.add(g);
+      var SPH = new P.SphereGeometry(1, 12, 9), COPPER = 0xB8662E, STEEL = 0xD6D8DA, y0 = .09, yt = IT - .05, ch = yt - y0, W = 0xFFFFFF;
+      // carcass (dark walnut tint of the same wood), toe-kick, end panels
+      A.box('cab', L - .1, y0, D - .1, 0, y0 / 2, 0, 0, 0, 0, 0xFFFFFF);
+      A.box('woodV', L, ch, D - .04, 0, y0 + ch / 2, 0, 0, 0, 0, 0xB89A82);
+      // butcher-block top: thick, overhanging, with a rounded front edge
+      A.box('woodLite', L + .1, .05, D + .08, 0, IT - .025, 0, 0, 0, 0, W);
+      A.add('woodLite', G.cyl, 0, IT - .025, D / 2 + .04, 0, 0, Math.PI / 2, .025, L + .1, .025, W);
+      A.add('shadow', G.plane, 0, .006, 0, -Math.PI / 2, 0, 0, L * 1.35, D * 1.9, 1);
+      A.add('aoV', G.plane, 0, IT - .05 - .07, D / 2 + .035, 0, 0, 0, L, .14, 1); A.add('aoV', G.plane, 0, IT - .05 - .07, -D / 2 - .035, 0, Math.PI, 0, L, .14, 1);
+      // fronts on both long faces: door | three drawers | open bay (shelves run through, baskets on the room side, pots behind)
+      [1, -1].forEach(function (sd) {
+        var zf = sd * (D / 2 - .02 + .011), ry = sd > 0 ? 0 : Math.PI;
+        function fr(w, hh, x, y) { A.box('woodLite', w, hh, .022, x, y, zf, 0, 0, 0, W); A.box('woodLite', w - .09, hh - .09, .006, x, y, zf + sd * .013, 0, 0, 0, W); }
+        // cupboard door (x -.8 .. -.2)
+        fr(.58, ch - .02, -.5, y0 + ch / 2);
+        A.box('steel', .014, .26, .014, -.27, y0 + ch / 2 + .05, zf + sd * .04); [.1, -.1].forEach(function (dy) { A.box('steel', .014, .014, .04, -.27, y0 + ch / 2 + .05 + dy * 1.3, zf + sd * .022); });
+        // three drawers (x -.2 .. .3)
+        for (k = 0; k < 3; k++) {
+          var dy = y0 + (k + .5) * ch / 3; fr(.48, ch / 3 - .014, .05, dy);
+          A.box('steel', .2, .014, .014, .05, dy + ch / 6 - .05, zf + sd * .042); [-.08, .08].forEach(function (dx) { A.box('steel', .014, .014, .036, .05 + dx, dy + ch / 6 - .05, zf + sd * .024); });
+        }
+      });
+      // open bay x .3 .. .8: hollow it out (a dark back panel, two shelves, an end post)
+      A.box('cab', .5, ch - .02, .02, .55, y0 + ch / 2, 0, 0, 0, 0, 0xFFFFFF);
+      [y0 + .01, y0 + ch * .5].forEach(function (yy) { A.box('woodLite', .5, .02, D - .06, .55, yy, 0, 0, 0, 0, W); });
+      A.box('woodLite', .02, ch, D - .02, .8 - .01, y0 + ch / 2, 0, 0, 0, 0, W); A.box('woodLite', .02, ch, D - .02, -.8 + .01, y0 + ch / 2, 0, 0, 0, 0, W);
+      // baskets on the room-side shelves, pots and a pan on the back-side shelves
+      A.add('wickerV', basketGeo(.22, .27, .17), .44, y0 + .02, h2 * .5, 0, .1, 0, 1, 1, 1, W); A.add('wickerV', basketGeo(.2, .25, .15), .66, y0 + .02, h2 * .5, 0, -.2, 0, 1, 1, 1, W);
+      A.add('wickerV', basketGeo(.26, .28, .16), .55, y0 + ch * .5 + .01, h2 * .5, 0, .05, 0, 1, 1, 1, W);
+      function pot(x, y, z, rr, hh, col, lid) {
+        A.add('metalV', lathe([[0, 0], [rr * .8, 0], [rr, hh * .08], [rr * 1.02, hh * .9], [rr * 1.08, hh]], 20), x, y, z, 0, 0, 0, 1, 1, 1, col);
+        A.add('metalV', new P.TorusGeometry(rr * 1.07, hh * .035, 5, 20), x, y + hh, z, Math.PI / 2, 0, 0, 1, 1, 1, col);
+        A.add('metalV', new P.TorusGeometry(hh * .3, hh * .045, 5, 10, Math.PI), x + rr * 1.1 + hh * .26, y + hh * .7, z, 0, 0, -Math.PI / 2, 1, 1, 1, 0x3a2a1c);
+        if (lid) { A.add('metalV', lathe([[0, .02], [rr * 1.04, 0], [rr * 1.08, .008], [rr * .5, .03], [0, .034]], 20), x, y + hh, z, 0, 0, 0, 1, 1, 1, col); A.add('metalV', G.sph, x, y + hh + .038, z, 0, 0, 0, .012, .012, .012, 0x3a2a1c); }
+      }
+      pot(.5, y0 + .03, -h2 * .5, .09, .1, COPPER, true); pot(.68, y0 + .03, -h2 * .45, .07, .08, STEEL, true);
+      pot(.52, y0 + ch * .5 + .02, -h2 * .5, .1, .12, STEEL, false); pot(.7, y0 + ch * .5 + .02, -h2 * .45, .075, .07, COPPER, false);
+      // top: cutting board with a knife-side loaf, a wooden bowl of onions and garlic, a lidded copper pot, a rolling pin
+      A.box('woodV', .44, .03, .3, -.38, IT + .015, .06, 0, .12, 0, 0xE8C79A); A.box('woodV', .36, .012, .22, -.38, IT + .036, .06, 0, .12, 0, 0xF2D9B4);
+      A.add('woodV', G.cyl, -.52, IT + .075, .02, 0, 0, Math.PI / 2, .018, .3, .018, 0xC89A60);
+      A.add('matteV', lathe([[0, 0], [.07, 0], [.075, .03], [.07, .05], [.06, .04], [0, .02]], 14), -.3, IT + .05, .06, 0, 0, 0, 1, 1, 1, 0xE0C080);
+      A.add('woodV', lathe([[0, 0], [.07, 0], [.13, .04], [.155, .1], [.145, .104], [.12, .06], [0, .03]], 22), .2, IT, .1, 0, 0, 0, 1, 1, 1, 0x7A5030);
+      for (i = 0; i < 7; i++) { var a = r() * 6.28, d = r() * .06; A.add('matteV', SPH, .2 + Math.cos(a) * d, IT + .085 + r() * .035, .1 + Math.sin(a) * d, 0, r() * 6, 0, .04, .036, .04, i % 3 ? 0xC48638 : (i % 2 ? 0xA8404A : 0xEEE6D2)); }
+      pot(.5, IT, -.12, .1, .12, COPPER, true); pot(.05, IT, -.15, .075, .09, STEEL, false);
+      A.flush(g);
+      ISL.g = g; g.traverse(function (o) { if (o.isMesh && !o.isInstancedMesh) o.frustumCulled = true; });
     }
     function topShelfProps(u, y, kind) {
       var A = new Acc(), r = rnd(55), P = THREE, i, SPH = new P.SphereGeometry(1, 12, 9), COPPER = 0xB8662E, STEEL = 0xD6D8DA, BRASS = 0xD9A24C;
@@ -4728,25 +4842,25 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       g.position.set(px, 0, pz); g.rotation.y = ry; roomG.add(g);
       A.box('stone', L, .04, CD, uc, CT - .02, CD / 2); A.add('stone', G.cyl, uc + L / 2, CT - .02, CD, 0, 0, Math.PI / 2, .02, L, .02);   // rounded (bullnose) front edge
       A.box('cab', L - .06, y0, CD - .08, uc, y0 / 2, (CD - .08) / 2);
-      A.box('cab', L, .03, CD - .02, uc, CT - .055, (CD - .02) / 2);
+      A.box('woodLite', L, .03, CD - .02, uc, CT - .055, (CD - .02) / 2);
       A.box('cab', L, fh, .012, uc, y0 + fh / 2, .006);
       A.add('shadow', G.plane, uc, .006, CD + .12, -Math.PI / 2, 0, 0, L * 1.02, .5, 1);
       A.add('aoV', G.plane, uc, CT - .04 - .07, CD - .002, 0, 0, 0, L, .14, 1);   // shade under the worktop overhang
-      for (i = 0; i <= n; i++) A.box('cab', .022, fh, CD - .03, u0 + i * bw, y0 + fh / 2, (CD - .03) / 2);
+      for (i = 0; i <= n; i++) A.box('woodLite', .022, fh, CD - .03, u0 + i * bw, y0 + fh / 2, (CD - .03) / 2);
       for (i = 0; i < n; i++) {
         if (skip && skip.indexOf(i) >= 0) continue;
         var bx = u0 + (i + .5) * bw, type = (i + seed) % 3, zf = CD - .012, q;
         if (type === 0) {
-          A.box('cab', bw - .012, fh - .012, .022, bx, y0 + fh / 2, zf);
+          A.box('woodLite', bw - .012, fh - .012, .022, bx, y0 + fh / 2, zf);
           A.box('steel', .016, .34, .016, bx + (bw / 2 - .06), y0 + fh * .72, zf + .05); A.box('steel', .016, .016, .04, bx + (bw / 2 - .06), y0 + fh * .72 + .14, zf + .03); A.box('steel', .016, .016, .04, bx + (bw / 2 - .06), y0 + fh * .72 - .14, zf + .03);
         } else if (type === 1) {
           for (q = 0; q < 3; q++) {
             var dy = y0 + (q + .5) * fh / 3;
-            A.box('cab', bw - .012, fh / 3 - .01, .022, bx, dy, zf);
+            A.box('woodLite', bw - .012, fh / 3 - .01, .022, bx, dy, zf);
             A.box('steel', bw * .55, .014, .014, bx, dy + fh / 6 - .05, zf + .045); A.box('steel', .014, .014, .035, bx - bw * .25, dy + fh / 6 - .05, zf + .028); A.box('steel', .014, .014, .035, bx + bw * .25, dy + fh / 6 - .05, zf + .028);
           }
         } else {
-          A.box('cab', bw - .03, .016, CD - .08, bx, y0 + fh / 2 - .01, (CD - .08) / 2 + .02);
+          A.box('woodLite', bw - .03, .016, CD - .08, bx, y0 + fh / 2 - .01, (CD - .08) / 2 + .02);
           [[0, .1], [1, .2]].forEach(function (t) {
             var by = t[0] ? y0 + fh / 2 + .1 : y0 + .1;
             if (t[0] === 0 && i % 2) A.box('wickerV', bw - .14, .17, .36, bx, y0 + .105, CD - .27, 0, 0, 0, 0xFFFFFF);
@@ -4977,7 +5091,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         aw: new P.Vector3(1.38, .55, u0 + bw * 2 + .05), an: new P.Vector3(-1, 0, 0) };
       cg.updateMatrixWorld(true);
       zonePts.produce = cg.localToWorld(new P.Vector3(u0 + bw * 2.5, y0 + fh * .5, .35));
-      zn.aw = cg.localToWorld(new P.Vector3(u0 + bw * 2.5, y0 + fh + .02, CD + .05));
+      zn.aw = cg.localToWorld(new P.Vector3(u0 + bw * 2.5, y0 + fh * .72, CD + .05));   // low on the cabinet fronts: at worktop height the tag sat on top of the right-hand carousel
       PB.ready = true;
     }
     function hostItems() {
@@ -5080,10 +5194,10 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       return any;
     }
     // ================= window: a real opening through the back wall (deep reveal, sill, casing, glazing bars), daylight panorama behind it, light on the room =================
-    var WIN = { x: -1.55, w: .68, y0: 1.42, y1: 2.42, d: .27, z: -2 };
+    var WIN = { x: -1.55, w: .68, y0: 1.42, y1: 2.42, d: .27, z: -RH };
     function buildBackWall() {
       var P = THREE, sh = new P.Shape(), hole = new P.Path(), x0 = WIN.x - WIN.w / 2, x1 = WIN.x + WIN.w / 2;
-      sh.moveTo(-2, 0); sh.lineTo(2, 0); sh.lineTo(2, 3); sh.lineTo(-2, 3); sh.closePath();
+      sh.moveTo(-RH, 0); sh.lineTo(RH, 0); sh.lineTo(RH, 3); sh.lineTo(-RH, 3); sh.closePath();
       hole.moveTo(x0, WIN.y0); hole.lineTo(x0, WIN.y1); hole.lineTo(x1, WIN.y1); hole.lineTo(x1, WIN.y0); hole.closePath(); sh.holes.push(hole);
       var g = new P.ShapeGeometry(sh), uv = g.attributes.uv;
       g.setAttribute('uv2', new P.BufferAttribute(uv.array.slice(), 2));
@@ -5163,14 +5277,16 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     var DEC = { repl: {}, hid: {} };
     function decHide(id) { DEC.hid[id] = 1; if (DEC.repl[id]) DEC.repl[id].visible = false; }
     function decParent(e) { return e.on && UNITS[e.on] && UNITS[e.on].g ? UNITS[e.on].g : roomG; }
-    function decPos(e) { var a = e.at || [0, 0, 0]; return e.on && UNITS[e.on] ? [a[0], UNITS[e.on].top + a[1], a[2]] : a; }
+    // manifest positions were authored for the 4 m room: back-wall pieces move out with the back wall, side-counter pieces with their wall, hallway pieces with the door wall
+    function decZ(z) { return z < -1.5 ? z - DZ : z > 2.2 ? z + DZ : z; }
+    function decPos(e) { var a = e.at || [0, 0, 0]; if (e.on && UNITS[e.on]) return [a[0], UNITS[e.on].top + a[1], a[2]]; var x = a[0], z = a[2]; if (z >= -1.5 && z <= 2.2 && Math.abs(x) > 1.4) x += x < 0 ? -DZ : DZ; return [x, a[1], decZ(z)]; }
     function decFinish(e, o) {
       var P = THREE, W = window.WCModels, g = new P.Group(), p = decPos(e), s = e.scale || 1;
       if (e.height && o.userData.size) s *= e.height / o.userData.size.y;
       o.scale.multiplyScalar(s);
       if (e.rx || e.rz || e.ry) { o.rotation.order = 'YXZ'; o.rotation.set(e.rx || 0, e.ry || 0, e.rz || 0); }
       g.add(o); o.updateMatrixWorld(true);
-      if (e.rest || e.wallz != null) { var bb = new P.Box3().setFromObject(o); o.position.y -= bb.min.y; if (e.wallz != null) o.position.z += e.wallz - bb.min.z - p[2]; }
+      if (e.rest || e.wallz != null) { var bb = new P.Box3().setFromObject(o); o.position.y -= bb.min.y; if (e.wallz != null) o.position.z += decZ(e.wallz) - bb.min.z - p[2]; }
       g.position.set(p[0], p[1], p[2]); decParent(e).add(g);
       if (e.far) W.addLod(g, e.far);
       if (e.repl) [].concat(e.repl).forEach(decHide);
@@ -5200,6 +5316,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           if (!e || (!e.key && !e.special)) return; e.kind = kind;
           if (e.key === 'planter_pot_clay' && e.herb) e.after = function (g) { var h = plantProc(e.herb, 7); h.position.set(0, e.herb * .0 + .13, 0); g.add(h); };
           MODELS.ents.push(e); placeEnt(e);
+          // the teapot (node 5) was placed without its lid, so it read as an open bowl: the lid (node 9) goes on top
+          if (e.key === 'tea_set_01' && e.node === 5) { var lid = Object.assign({}, e, { node: 9, at: [e.at[0], e.at[1] + .115, e.at[2]], repl: null }); MODELS.ents.push(lid); placeEnt(lid); }
         });
       });
     }
@@ -5211,37 +5329,39 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     T.models = MODELS;
     var TXDIR_H = 'tex/hdri/';
     function buildRoom() {
-      var P = THREE;
-      wplane(4, 4, M.floor, 0, 0, 0, 0, -Math.PI / 2, 1);
-      wplane(4, 4, M.ceil, 0, 3, 0, 0, Math.PI / 2, 2);
-      buildBackWall(); wplane(4, 3, M.wall, -2, 1.5, 0, Math.PI / 2, 0, 1); wplane(4, 3, M.wall, 2, 1.5, 0, -Math.PI / 2, 0, 1);
-      // counters round the U, light tile splash behind them
-      buildCounter(0, -2, 0, -2, 2, 0);
-      buildCounter(-2, 0, Math.PI / 2, -.94, 1.38, 1);
-      var cgR = buildCounter(2, 0, -Math.PI / 2, -1.38, 1.9, 2, [1, 2, 3, 4]);
+      var P = THREE, RW2 = RH * 2;
+      wplane(RW2, RW2, M.floor, 0, 0, 0, 0, -Math.PI / 2, 1);
+      wplane(RW2, RW2, M.ceil, 0, 3, 0, 0, Math.PI / 2, 2);
+      buildBackWall(); wplane(RW2, 3, M.wall, -RH, 1.5, 0, Math.PI / 2, 0, 1); wplane(RW2, 3, M.wall, RH, 1.5, 0, -Math.PI / 2, 0, 1);
+      // counters round the U (the runs are the old ones plus plain cabinet runs out to the corners and the door wall), light tile splash behind them
+      buildCounter(0, -RH, 0, -RH, RH, 0);
+      buildCounter(-RH, 0, Math.PI / 2, -.94, 1.38, 1);
+      buildCounter(-RH, 0, Math.PI / 2, 1.38, 1.88, 3); buildCounter(-RH, 0, Math.PI / 2, -1.44, -.94, 4);
+      var cgR = buildCounter(RH, 0, -Math.PI / 2, -1.38, 1.9, 2, [1, 2, 3, 4]);
+      buildCounter(RH, 0, -Math.PI / 2, -1.88, -1.38, 3); buildCounter(RH, 0, -Math.PI / 2, 1.9, 2.4, 4);
       buildProduceBank(cgR, -1.38, 1.9, .1, CT - .04 - .1);
-      wplane(4, .42, M.splash, 0, CT + .21, -1.996, 0, 0, 1, 1);
-      wplane(2.32, .42, M.splash, -1.996, CT + .21, .22, Math.PI / 2, 0, 1, 1);
-      // exposed brick feature wall behind the right-hand counter (stand mixer side), from the worktop to the ceiling
-      wplane(3.98, 3 - CT, M.wall, 1.996, CT + (3 - CT) / 2, 0, -Math.PI / 2, 0, 1, 1);
-      roomG.add(box(1.34, .11, .03, M.wood, -1.33, .055, 1.985)); roomG.add(box(1.34, .11, .03, M.wood, 1.33, .055, 1.985));
+      wplane(RW2, .42, M.splash, 0, CT + .21, -RH + .004, 0, 0, 1, 1);
+      wplane(3.3, .42, M.splash, -RH + .004, CT + .21, -.23, Math.PI / 2, 0, 1, 1);
+      // exposed brick feature wall behind the right-hand counter, from the worktop to the ceiling
+      wplane(RW2 - .02, 3 - CT, M.wall, RH - .004, CT + (3 - CT) / 2, 0, -Math.PI / 2, 0, 1, 1);
+      roomG.add(box(1.84, .11, .03, M.wood, -1.58, .055, RH - .015)); roomG.add(box(1.84, .11, .03, M.wood, 1.58, .055, RH - .015));
       buildDoorway(M.wall);
       buildWindow(); loadModels();
       layoutProduce();
       // recessed spots in the ceiling
-      var A = new Acc(), sp = [[-.85, -1.1], [.85, -1.1], [-.85, .1], [.85, .1], [-.85, 1.2], [.85, 1.2]];
+      var A = new Acc(), sp = [[-.85, -1.5], [.85, -1.5], [-.85, -.2], [.85, -.2], [-.85, 1.1], [.85, 1.1], [0, -1.7], [0, 1.9]];
       sp.forEach(function (c) { A.add('disc', G.cyl, c[0], 2.992, c[1], 0, 0, 0, .075, .008, .075); A.add('glow', G.plane, c[0], 2.985, c[1], Math.PI / 2, 0, 0, .7, .7, 1); });
       // baked contact shading: dark band where the walls meet the ceiling, in the room corners, and under the counter overhang
-      A.add('aoV', G.plane, 0, 2.86, -1.99, 0, 0, 0, 4, .3, 1); A.add('aoV', G.plane, -1.99, 2.86, 0, 0, Math.PI / 2, 0, 4, .3, 1); A.add('aoV', G.plane, 1.99, 2.86, 0, 0, -Math.PI / 2, 0, 4, .3, 1);
-      [[-1.99, -1.99, 0], [1.99, -1.99, 0]].forEach(function (c) { A.add('aoV', G.plane, c[0] * .985, 1.5, c[1] * .995, 0, c[0] < 0 ? Math.PI / 4 : -Math.PI / 4, 0, .0001, 3, 1); });
+      A.add('aoV', G.plane, 0, 2.86, -RH + .01, 0, 0, 0, RW2, .3, 1); A.add('aoV', G.plane, -RH + .01, 2.86, 0, 0, Math.PI / 2, 0, RW2, .3, 1); A.add('aoV', G.plane, RH - .01, 2.86, 0, 0, -Math.PI / 2, 0, RW2, .3, 1);
+      [[-RH + .01, -RH + .01, 0], [RH - .01, -RH + .01, 0]].forEach(function (c) { A.add('aoV', G.plane, c[0] * .985, 1.5, c[1] * .995, 0, c[0] < 0 ? Math.PI / 4 : -Math.PI / 4, 0, .0001, 3, 1); });
       A.flush(roomG);
       // crown trim
-      roomG.add(box(4, .05, .05, M.woodLite, 0, 2.975, -1.975)); roomG.add(box(.05, .05, 4, M.woodLite, -1.975, 2.975, 0)); roomG.add(box(.05, .05, 4, M.woodLite, 1.975, 2.975, 0)); roomG.add(box(4, .05, .05, M.woodLite, 0, 2.975, 1.975));
+      roomG.add(box(RW2, .05, .05, M.woodLite, 0, 2.975, -RH + .025)); roomG.add(box(.05, .05, RW2, M.woodLite, -RH + .025, 2.975, 0)); roomG.add(box(.05, .05, RW2, M.woodLite, RH - .025, 2.975, 0)); roomG.add(box(RW2, .05, .05, M.woodLite, 0, 2.975, RH - .025));
     }
 
 
     // ---------- doorway, door leaf and the hallway outside (seen from outside at the start of the shot) ----------
-    var doorHinge, spillM, haloM, hallGlow, hallLantern, fillLight, hemi, hallLights = [], shadowDirty = true, spots = [], qual = { n: 0, sum: 0, last: 0, done: false };
+    var hallG, doorHinge, spillM, haloM, hallGlow, hallLantern, fillLight, hemi, hallLights = [], shadowDirty = true, spots = [], qual = { n: 0, sum: 0, last: 0, done: false };
     var LZ = 2.33, LEND = 11.8, HHT = 3.2, HALLW = 6.4;
     function archShape(hw, topY, pts) {
       var P = THREE, sh = new P.Shape();
@@ -5250,18 +5370,19 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
     function buildDoorway(wm) {
       var P = THREE;
-      // interior face of the door wall (z = 2), hole 0.58 half-width
-      var sh = new P.Shape(); sh.moveTo(-2, 0); sh.lineTo(2, 0); sh.lineTo(2, 3); sh.lineTo(-2, 3); sh.lineTo(-2, 0);
+      hallG = new P.Group(); hallG.position.z = DZ; scene.add(hallG);   // doorway + hallway ride 0.5 m out with the bigger room
+      // interior face of the door wall (z = 2 + DZ), hole 0.58 half-width
+      var sh = new P.Shape(); sh.moveTo(-RH, 0); sh.lineTo(RH, 0); sh.lineTo(RH, 3); sh.lineTo(-RH, 3); sh.lineTo(-RH, 0);
       var hole = new P.Path(); hole.moveTo(-.58, 0); hole.lineTo(.58, 0); hole.lineTo(.58, 2.0); hole.absarc(0, 2.0, .58, 0, Math.PI, false); hole.lineTo(-.58, 0);
       sh.holes.push(hole);
-      var dw = new P.Mesh(new P.ShapeGeometry(sh, 24), wm); dw.position.z = 2; dw.rotation.y = Math.PI; scene.add(dw);
+      var dw = new P.Mesh(new P.ShapeGeometry(sh, 24), wm); dw.position.z = 2; dw.rotation.y = Math.PI; hallG.add(dw);
       // walnut frame, a deep reveal from inside the room to the hallway face
       var fr = archShape(.66, 2.0), fh = new P.Path(); fh.moveTo(-.5, 0); fh.lineTo(.5, 0); fh.lineTo(.5, 2.0); fh.absarc(0, 2.0, .5, 0, Math.PI, false); fh.lineTo(-.5, 0); fr.holes.push(fh);
-      var frame = new P.Mesh(new P.ExtrudeGeometry(fr, { depth: .4, bevelEnabled: false, curveSegments: 22 }), M.cab); frame.position.z = 1.93; scene.add(frame);
+      var frame = new P.Mesh(new P.ExtrudeGeometry(fr, { depth: .4, bevelEnabled: false, curveSegments: 22 }), M.cab); frame.position.z = 1.93; hallG.add(frame);
       // outside face of the wall (z = 2.22): hallway plaster with the arched hole; the frame stands proud of it
       var os = new P.Shape(); os.moveTo(-HALLW, 0); os.lineTo(HALLW, 0); os.lineTo(HALLW, HHT); os.lineTo(-HALLW, HHT); os.lineTo(-HALLW, 0);
       var oh = new P.Path(); oh.moveTo(-.66, 0); oh.lineTo(.66, 0); oh.lineTo(.66, 2.0); oh.absarc(0, 2.0, .66, 0, Math.PI, false); oh.lineTo(-.66, 0); os.holes.push(oh);
-      var ow = new P.Mesh(new P.ShapeGeometry(os, 24), M.wall); ow.position.z = 2.22; ow.receiveShadow = true; scene.add(ow);
+      var ow = new P.Mesh(new P.ShapeGeometry(os, 24), M.wall); ow.position.z = 2.22; ow.receiveShadow = true; hallG.add(ow);
       // the leaf: arched slab hinged on its left edge, opens outward into the hallway, front painted like the home door
       var ls = new P.Shape(); ls.moveTo(0, 0); ls.lineTo(DOOR_W, 0); ls.lineTo(DOOR_W, 2.0); ls.absarc(DOOR_W / 2, 2.0, DOOR_W / 2, 0, Math.PI, false); ls.lineTo(0, 0);
       var lg = new P.ExtrudeGeometry(ls, { depth: .05, bevelEnabled: false, curveSegments: 22 }); lg.translate(0, 0, -.025);
@@ -5275,14 +5396,14 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var knobB = mesh(G.sph, M.brass, .86, 1.06, -.07); knobB.scale.setScalar(.045); doorHinge.add(knobB);
       var stem = cylM(.012, .08, M.brass, .86, 1.06, -.04); stem.rotation.x = Math.PI / 2; doorHinge.add(stem);
       doorHinge.add(box(.03, .1, .02, M.brass, .01, 1.7, .03)); doorHinge.add(box(.03, .1, .02, M.brass, .01, .4, .03));
-      scene.add(doorHinge);
-      scene.add(box(1.42, .11, .06, M.wood, -1.29, .055, 1.97)); scene.add(box(1.42, .11, .06, M.wood, 1.29, .055, 1.97));
+      hallG.add(doorHinge);
+      hallG.add(box(1.92, .11, .06, M.wood, -1.54, .055, 1.97)); hallG.add(box(1.92, .11, .06, M.wood, 1.54, .055, 1.97));
       buildHall();
       // light spilling from the pantry across the hallway floor, and a soft halo on the wall around the opening
       spillM = new P.MeshBasicMaterial({ map: spillTex(), blending: P.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 });
-      var sp = new P.Mesh(G.plane, spillM); sp.rotation.x = -Math.PI / 2; sp.scale.set(3.6, 5.2, 1); sp.position.set(0, .02, 2.4 + 2.6); scene.add(sp);
+      var sp = new P.Mesh(G.plane, spillM); sp.rotation.x = -Math.PI / 2; sp.scale.set(3.6, 5.2, 1); sp.position.set(0, .02, 2.4 + 2.6); hallG.add(sp);
       haloM = new P.MeshBasicMaterial({ map: radialTex([[0, 'rgba(255,214,130,.9)'], [.4, 'rgba(255,196,100,.35)'], [1, 'rgba(255,180,80,0)']], 128), blending: P.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 });
-      var ha = new P.Mesh(G.plane, haloM); ha.scale.set(3.2, 4.0, 1); ha.position.set(0, 1.45, 2.235); scene.add(ha);
+      var ha = new P.Mesh(G.plane, haloM); ha.scale.set(3.2, 4.0, 1); ha.position.set(0, 1.45, 2.235); hallG.add(ha);
     }
     function buildHall() {
       var P = THREE, len = LEND - 2, cz = 2 + len / 2;
@@ -5290,17 +5411,17 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       pl(HALLW * 2, len, M.floor, 0, 0, cz, 0, -Math.PI / 2, 1);
       pl(HALLW * 2, len, M.ceil, 0, HHT, cz, 0, Math.PI / 2, 2);
       pl(len, HHT, M.wall, -HALLW, HHT / 2, cz, Math.PI / 2, 0, 1); pl(len, HHT, M.wall, HALLW, HHT / 2, cz, -Math.PI / 2, 0, 1); pl(HALLW * 2, HHT, M.wall, 0, HHT / 2, LEND, Math.PI, 0, 1);
-      scene.add(box(HALLW * 2 - .02, .11, .06, M.wood, 0, .055, LEND - .03)); scene.add(box(.06, .11, len, M.wood, -HALLW + .03, .055, cz)); scene.add(box(.06, .11, len, M.wood, HALLW - .03, .055, cz));
-      scene.add(box(1.28, .11, .06, M.wood, -1.35, .055, 2.23)); scene.add(box(1.28, .11, .06, M.wood, 1.35, .055, 2.23));
+      hallG.add(box(HALLW * 2 - .02, .11, .06, M.wood, 0, .055, LEND - .03)); hallG.add(box(.06, .11, len, M.wood, -HALLW + .03, .055, cz)); hallG.add(box(.06, .11, len, M.wood, HALLW - .03, .055, cz));
+      hallG.add(box(5.7, .11, .06, M.wood, -3.55, .055, 2.23)); hallG.add(box(5.7, .11, .06, M.wood, 3.55, .055, 2.23));
       // recessed spots down the hall
       var A = new Acc();
       [[-1.6, 3.4], [1.6, 3.4], [-1.6, 5.6], [1.6, 5.6], [-1.6, 7.8], [1.6, 7.8], [0, 4.5], [0, 6.7]].forEach(function (c) { A.add('disc', G.cyl, c[0], HHT - .008, c[1], 0, 0, 0, .075, .008, .075); A.add('glow', G.plane, c[0], HHT - .015, c[1], Math.PI / 2, 0, 0, .8, .8, 1); });
-      A.flush(scene);
+      A.flush(hallG);
       hallLights = [new P.PointLight(0xFFD9A8, 1.1, 9, 1.2), new P.PointLight(0xFFD9A8, .7, 9, 1.2)];
-      hallLights[0].position.set(0, 2.9, 3.6); hallLights[1].position.set(0, 2.9, 7); hallLights.forEach(function (l) { scene.add(l); });
-      var L = makeLantern(.46, false); L.g.position.set(0, HHT, 2.95); scene.add(L.g); hallLantern = L.g; hallGlow = L.glow; L.glow.scale.set(.8, .8, 1);
+      hallLights[0].position.set(0, 2.9, 3.6); hallLights[1].position.set(0, 2.9, 7); hallLights.forEach(function (l) { hallG.add(l); });
+      var L = makeLantern(.46, false); L.g.position.set(0, HHT, 2.95); hallG.add(L.g); hallLantern = L.g; hallGlow = L.glow; L.glow.scale.set(.8, .8, 1);
       [[-1, 5.2], [1, 5.2], [-1, 7.6], [1, 7.6]].forEach(function (a) {
-        var sc = makeLantern(.38, false, true); sc.g.position.set(a[0] * (HALLW - .3), 2.6, a[1]); scene.add(sc.g);
+        var sc = makeLantern(.38, false, true); sc.g.position.set(a[0] * (HALLW - .3), 2.6, a[1]); hallG.add(sc.g);
       });
     }
 
@@ -5334,9 +5455,9 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
 
     // ---------- the fridge: a tall glass-door cabinet standing at the end of the left wall, inside the pantry ----------
-    var FX = -1.36, FZ = 1.46, FW = .9, FH = 1.9, FD = .62, FOPEN = 112 * D2R;
+    var FX = -RH + .64, FZ = 1.46 + DZ, FW = .9, FH = 1.9, FD = .62, FOPEN = 112 * D2R;
     var F = { g: null, fz: null, fr: null, kz: 0, kf: 0, want: 0, anim: null, body: [] };
-    var FU = { x: -2, z: FZ, ry: Math.PI / 2, g: null };
+    var FU = { x: -RH, z: FZ, ry: Math.PI / 2, g: null };
     function rrShape(x0, y0, w, h, r) {
       var P = THREE, s = new P.Shape(), H = Math.PI / 2;
       s.moveTo(x0 + r, y0); s.lineTo(x0 + w - r, y0); s.absarc(x0 + w - r, y0 + r, r, -H, 0, false);
@@ -5407,7 +5528,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       [['freezer', 1.66, .5], ['fridge', .72, 1.4]].forEach(function (a) {
         var m = new P.Mesh(G.box, M.hit); m.scale.set(W, a[2], .1); m.position.set(0, a[1], -.03); m.userData.zone = a[0]; g.add(m); F.body.push(m);
       });
-      var fs = new P.Mesh(G.plane, M.shadow); fs.rotation.x = -Math.PI / 2; fs.scale.set(1.5, 1.6, 1); fs.position.set(-1.2, .012, FZ); roomG.add(fs);
+      var fs = new P.Mesh(G.plane, M.shadow); fs.rotation.x = -Math.PI / 2; fs.scale.set(1.5, 1.6, 1); fs.position.set(-RH + .8, .012, FZ); roomG.add(fs);
       // zones: the four compartments take part in the same zoom / dim / rail system as the shelves
       var ff = FD + .04, ZS = {
         freezer: { y0: 1.42, y1: 1.9, tag: 2.02, c: { u: 'fr', fr: 1, fz: ff } },
@@ -5444,6 +5565,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
     T.fridgeOpen = function (open, instant) {
       var want = open ? 1 : 0; if (open) fridgeFruitLoad();
+      if (ISL.g) ISL.g.visible = !open; if (HERB.g) HERB.g.visible = !open; /* perf: island and herbs are off-frame in the open-fridge close-ups */
       if (F.want === want && !F.anim) return;
       F.want = want;
       if (instant || reduced()) { F.anim = null; F.setOpen(want, want); return; }
@@ -5479,7 +5601,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       hemi = new P.HemisphereLight(0xFFF0DC, 0x6A4A30, .3); scene.add(hemi);
       fillLight = new P.PointLight(0xFFE2B8, .3, 7, 1.2); fillLight.position.set(0, 2.2, 1.7); scene.add(fillLight);
       // recessed spots: four cast soft shadows onto shelves and counters, one lights the fridge end
-      [[-.85, .1, -.35, -2, 1.5, 1], [.85, .1, .35, -2, 1.5, 1], [-.85, -1.1, -2, .3, 1.4, 1], [.85, -1.1, 2, .3, 1.4, 1], [-.85, 1.2, -1.75, 1.46, 1.0, 0]].forEach(function (c) {
+      [[-.85, -.2, -.35, -RH, 1.5, 1], [.85, -.2, .35, -RH, 1.5, 1], [-.85, -1.5, -RH, .3, 1.4, 1], [.85, -1.5, RH, .3, 1.4, 1], [-.85, 1.1, -RH + .25, 1.46 + DZ, 1.0, 0]].forEach(function (c) {
         var sp = new P.SpotLight(0xFFE0B4, c[5] ? 1.7 : 1.1, 9, .82, .85, 1);
         sp.position.set(c[0], 2.97, c[1]); sp.target.position.set(c[2], c[4], c[3]); scene.add(sp); scene.add(sp.target);
         if (c[5] && !LOWQ) { sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -.0004; sp.shadow.normalBias = .02; sp.shadow.camera.near = .5; sp.shadow.camera.far = 7; }
@@ -5488,7 +5610,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       roomG = new P.Group(); scene.add(roomG);
       buildRoom(); buildLantern(); buildFridge();
       buildUnits();
-      buildProps();
+      buildProps(); buildIsland(); buildHerbs();
       scene.updateMatrixWorld(true);
       startTexLoad(); loadHdri();
       camera = new P.PerspectiveCamera(60, 1, .05, 40); camera.rotation.order = 'YXZ';
@@ -5635,7 +5757,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       fov = 2 * Math.atan(Math.tan(fov * D2R / 2) / cam.zoom) / D2R;
       var hv = hostView();
       return {
-        x: -.7 * Math.sin(cam.yaw * D2R) * (1 - sm), y: EYE, z: BASEZ * (1 - Math.abs(Math.sin(cam.yaw * D2R))) * (1 - sm) - .6 * sm + (cam.ez - EZ) * .0027,
+        x: -.2 * Math.sin(cam.yaw * D2R) * (1 - sm), y: EYE, z: BASEZ * (1 - Math.abs(Math.sin(cam.yaw * D2R))) * (1 - sm) - .1 * sm + (cam.ez - EZ) * .0027,
         yaw: cam.yaw + (sy || 0), pitch: cam.pitch + (sp || 0), fov: fov, Hv: hv.Hv, px: hv.px, py: hv.py, r: hv.r
       };
     }
@@ -5742,7 +5864,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     }
     function homePose(dx, dy, dyaw) {
       var m = homeMetrics();
-      return { x: HOME.hx + (dx || 0), y: HOME.eye + (dy || 0), z: 2.22 + m.d, yaw: dyaw || 0, pitch: 0, fov: HOME.fov, Hv: ch, px: cw / 2, py: m.py, r: null };
+      return { x: HOME.hx + (dx || 0), y: HOME.eye + (dy || 0), z: 2.22 + DZ + m.d, yaw: dyaw || 0, pitch: 0, fov: HOME.fov, Hv: ch, px: cw / 2, py: m.py, r: null };
     }
     // screen rectangles of the two doors and the floor line, from the undrifted home camera
     T.homeRects = function () {
@@ -5754,7 +5876,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       projCam.fov = p.fov; projCam.aspect = cw / p.Hv; projCam.setViewOffset(cw, p.Hv, cw / 2 - p.px, p.Hv / 2 - p.py, cw, ch);
       projCam.updateMatrixWorld(true);
       function P(x, y, z) { var v = new THREE.Vector3(x, y, z).project(projCam); return [(v.x + 1) / 2 * cw, (1 - v.y) / 2 * ch]; }
-      var a = P(-.52, 2.52, 2.33), b = P(.52, 0, 2.33);
+      var a = P(-.52, 2.52, 2.33 + DZ), b = P(.52, 0, 2.33 + DZ);
       return { pantry: { l: a[0], t: a[1], w: b[0] - a[0], h: b[1] - a[1] }, floorY: homeMetrics().floorY };
     };
     T.homePick = function (cx, cy) {
@@ -5807,7 +5929,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     var ZF = 50, ZTAN = Math.tan(ZF * D2R / 2), DIM = .35, ZMAX = 1.7;
     function zGeom(zn) {
       var hv = hostView(), asp = cw / (hv.Hv || ch), bb = zn.bb, bbW = bb.u1 - bb.u0 + .1, bbH = bb.y1 - bb.y0;
-      var d = Math.max(bbH * .64 / ZTAN, Math.min(bbW, zn.c.floor ? .8 : (zn.c.fw || .56)) / (2 * ZTAN * asp));
+      var d = Math.max(bbH * .64 / ZTAN, Math.min(bbW, zn.c.fw || (zn.c.floor ? .8 : .56)) / (2 * ZTAN * asp));
       return { d: clamp(d, zn.c.dmin || .72, zn.c.dmax || 1.7), asp: asp, hv: hv, bbW: bbW, bbH: bbH };
     }
     function zLim(zn, g) {
@@ -6081,16 +6203,34 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var bins = cfg.bins || [{ n: '' }], parts = bins.map(function () { return []; });
       list.forEach(function (o) { var bi = 0; for (j = 1; j < bins.length; j++) if (bins[j].t && bins[j].t(o.it)) bi = j; parts[bi].push(o); });
       if (cfg.spill && bins.length > 1) { while (parts[0].length > 1 && rowW(parts[0]) > cfg.W) parts[1].push(parts[0].pop()); }
-      parts.forEach(function (pl, bi) { if (!pl.length) return; tiersOf(pl, cfg.W, false).forEach(function (t) { if (t.length) rows.push({ bi: bi, items: t }); }); });
       var nr = cfg.rows.length, R = cfg.riser || 0, step = cfg.step || 0, tray = [], I4 = new P.Matrix4();
       function tp(w, h, d, x, y, z, c) { tray.push({ g: G.box, m: mat4(x, y, z, 0, 0, 0, w, h, d), c: lin(c) }); }
-      // rows must not interpenetrate: each row starts behind the previous one's back edge; if the compartment is too shallow the deeper items of a row are scaled to fit
-      var zlim = cfg.zlim != null ? cfg.zlim : (cfg.par === FIN.rack ? null : -.55), zPrev = null, dPrev = 0, zs = [];
+      // rows must not interpenetrate: each row starts behind the previous one's back edge. If the compartment is too shallow the whole group is scaled down a step at a time
+      // (and re-packed, so a smaller item can move up into a row) until every row fits; only when that bottoms out are single rows squeezed
+      var zlim = cfg.zlim != null ? cfg.zlim : (cfg.par === FIN.rack ? null : -.55), zPrev = null, dPrev = 0, zs = [], sc = 1, tryN;
+      function plan() {
+        rows = []; zs = []; zPrev = null; dPrev = 0; var over = false;
+        parts.forEach(function (pl, bi) { if (!pl.length) return; tiersOf(pl, cfg.W, false).forEach(function (t, ti) { if (t.length) rows.push({ bi: bi, items: t, first: ti === 0 }); }); });
+        rows.forEach(function (rw, gi) {
+          var t = rw.items, rc0 = cfg.rows[Math.min(gi, nr - 1)], zz = rc0[1] - Math.max(0, gi - (nr - 1)) * .14, dm0 = 0;
+          t.forEach(function (o) { dm0 = Math.max(dm0, o.d); });
+          if (zPrev !== null && cfg.par !== FIN.rack) { var need = zPrev - dPrev / 2 - dm0 / 2 - .008; if (need < zz) zz = need; }
+          if (zlim !== null && zz - dm0 / 2 < zlim) over = true;
+          zs.push(zz); zPrev = zz; dPrev = dm0;
+        });
+        return over;
+      }
+      for (tryN = 0; tryN < 9; tryN++) {
+        list.forEach(function (o) { if (o.w0 == null) { o.w0 = o.w; o.h0 = o.h; o.d0 = o.d; o.fs0 = o.fs || 1; } o.w = o.w0 * sc; o.h = o.h0 * sc; o.d = o.d0 * sc; o.fs = o.fs0 * sc; });
+        if (!plan() || sc < .5) break;
+        sc *= .9;
+      }
+      zPrev = null; dPrev = 0; zs = [];
       rows.forEach(function (rw, gi) {
         var t = rw.items, rc0 = cfg.rows[Math.min(gi, nr - 1)], zz = rc0[1] - Math.max(0, gi - (nr - 1)) * .14, dm0 = 0, k0 = 1;
-        t.forEach(function (o) { if (o.w0 == null) { o.w0 = o.w; o.h0 = o.h; o.d0 = o.d; o.fs0 = o.fs || 1; } o.w = o.w0; o.h = o.h0; o.d = o.d0; o.fs = o.fs0; dm0 = Math.max(dm0, o.d); });
+        t.forEach(function (o) { dm0 = Math.max(dm0, o.d); });
         if (zPrev !== null && cfg.par !== FIN.rack) { var need = zPrev - dPrev / 2 - dm0 / 2 - .008; if (need < zz) zz = need; }
-        if (zlim !== null && zz - dm0 / 2 < zlim) { k0 = clamp((zz - zlim) * 2 / dm0, .6, 1); if (zz - dm0 * k0 / 2 < zlim) zz = zlim + dm0 * k0 / 2; if (k0 < 1) { dm0 = 0; t.forEach(function (o) { o.w = o.w0 * k0; o.h = o.h0 * k0; o.d = o.d0 * k0; o.fs = o.fs0 * k0; dm0 = Math.max(dm0, o.d); }); } }
+        if (zlim !== null && zz - dm0 / 2 < zlim) { k0 = clamp((zz - zlim) * 2 / dm0, .6, 1); if (zz - dm0 * k0 / 2 < zlim) zz = zlim + dm0 * k0 / 2; if (k0 < 1) { dm0 = 0; t.forEach(function (o) { o.w = o.w0 * sc * k0; o.h = o.h0 * sc * k0; o.d = o.d0 * sc * k0; o.fs = o.fs0 * sc * k0; dm0 = Math.max(dm0, o.d); }); } }
         zs.push(zz); zPrev = zz; dPrev = dm0;
       });
       rows.forEach(function (rw, gi) {
@@ -6112,10 +6252,12 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           var cx = x + sw(o) / 2, tk = o.ticket; x += sw(o) + gap;
           o.g.position.set(cx, y0, z); o.g.rotation.y = ry; o.g.scale.setScalar(o.fs || 1); cfg.par.add(o.g);
           tk.material.polygonOffset = false; tk.rotation.set(0, ry, 0); sizeTk(tk); cfg.par.add(tk);
+          // tickets only where they can sit on a lip or the tray edge: the front row of the first bin (and every row of the door rack). Items behind carry no ticket
+          // (a ticket for them could only float on top of the items in front); their red dot still shows low stock and a tap still opens the weigh sheet
+          o.noTk = !(gi === 0 || cfg.lipAll); tk.material.visible = !o.noTk; if (o.noTk) { tk.position.set(cx, y0, z); return; }
           if (o.tkLocal) { tk.position.set(cx, y0 + o.tkLocal.y, z + o.tkLocal.z); tk.rotation.set(-.3, 0, 0); }
           else if (cfg.noTray && (gi === 0 || cfg.lipAll)) tk.position.set(cx, cfg.lipAll ? rc[0] : cfg.tky, cfg.tkz);
-          else if (!cfg.noTray && (gi === 0 || cfg.lipAll)) tk.position.set(cx, y0 + .018, zf);
-          else { tk.position.set(cx, y0 + (o.h < .09 ? o.h + .05 : o.h * .8), z + dir * (o.d / 2 + .012)); tk.rotation.x = -.1; }
+          else tk.position.set(cx, y0 + .018, zf);
         });
       });
       if (tray.length) { var tm = new P.Mesh(mergeGeos(tray), M.binM); cfg.par.add(tm); cfg.rz.push(tm); }
@@ -6167,7 +6309,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     T.zoneHead = function (id) {
       var p = zonePts[id.replace(/^z-/, '')];
       if (!p) return null;
-      var dx = p.x + (p.x > 1 ? .7 : p.x < -1 ? -.7 : 0), dy = p.y - EYE, dz = p.z - (Math.abs(p.x) > 1 ? 0 : BASEZ);
+      var dx = p.x + (p.x > 1 ? .2 : p.x < -1 ? -.2 : 0), dy = p.y - EYE, dz = p.z - (Math.abs(p.x) > 1 ? 0 : BASEZ);
       return { yaw: deg(Math.atan2(dx, -dz)), pitch: deg(Math.atan2(dy, Math.hypot(dx, dz))) };
     };
     T.pick = function (cx, cy) {
@@ -6197,6 +6339,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         }
       }
       var sway = !reduced();
+      if (sway && HERB.g) { HERB.g.rotation.z = Math.sin(ts / 2100) * .018; HERB.g.rotation.x = Math.sin(ts / 2900 + 1) * .012; }
       if (sway && lantern) { lantern.rotation.z = Math.sin(ts / 1700) * .018; lantern.rotation.x = Math.sin(ts / 2300) * .012; }
       if (dirty || anim || (sway && ts - lastRender > 66)) {
         if (shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }

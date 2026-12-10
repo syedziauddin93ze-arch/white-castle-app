@@ -784,6 +784,90 @@ body.cs-on .toast.show{visibility:visible}
 .srow:focus-visible{outline:2px solid #6B4A0E;outline-offset:1px}
 </style>
 <style>.zpg{flex:none;width:44px;min-height:44px;display:grid;place-items:center;border-radius:22px;border:1.5px solid #6B4A0E;background:linear-gradient(180deg,#F0CD6A,#C9992E 55%,#A67A1C);color:#2B1A0A;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3)}.zpg svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.zpg[hidden]{display:none}</style>
+<style id="r14b">
+/* ===== round 14b: full-screen room, floating controls, bottom-sheet item editor, Home hub ===== */
+#roomPantry.is3d{padding-top:0;border-radius:0}
+#roomPantry.is3d .room-bar,#roomPantry .room-nav{display:none}
+#roomPantry.is3d .room3d{height:calc(100svh - 72px);min-height:420px}
+#roomFridge.is3d{padding-top:0;border-radius:0}
+#roomFridge.is3d .f3d{height:calc(100svh - 72px);min-height:420px}
+#roomFridge.is3d .room-bar{position:absolute;left:8px;top:8px;z-index:9;margin:0;padding:0;background:none;border:0;box-shadow:none}
+#roomFridge.is3d .room-bar>div{display:none}
+#roomFridge.is3d .room-bar .back{font-size:0;gap:0;width:48px;height:48px;min-width:48px;padding:0;justify-content:center;border-radius:24px;border:2px solid var(--brass);background:radial-gradient(circle at 35% 28%,#7A4E2D,#4A2F1B 72%);color:#F6EBD3;box-shadow:inset 0 1px 0 rgba(255,225,170,.3),0 3px 6px rgba(0,0,0,.5)}
+.pad3d,.room.is3d .pad3d{display:none!important}
+.rtop{position:absolute;left:8px;right:8px;top:8px;z-index:7;display:flex;gap:8px;align-items:center;pointer-events:none}
+.rtop>*{pointer-events:auto}
+.rback,.rcen{width:48px;height:48px;border-radius:24px;flex:none;display:grid;place-items:center;padding:0;cursor:pointer;border:2px solid var(--brass);background:radial-gradient(circle at 35% 28%,#7A4E2D,#4A2F1B 72%);color:#F6EBD3;box-shadow:inset 0 1px 0 rgba(255,225,170,.3),0 3px 6px rgba(0,0,0,.5);touch-action:manipulation}
+.rback svg,.rcen svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rback:active,.rcen:active,.rlow:active{transform:scale(.95)}
+.rcen{position:absolute;left:10px;bottom:68px;z-index:7;opacity:.92}
+.rfind{flex:1 1 auto;min-width:0;height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:24px;background:rgba(36,22,12,.84);border:2px solid var(--brass);box-shadow:0 3px 6px rgba(0,0,0,.45);cursor:text}
+.rfind svg{width:20px;height:20px;flex:none;fill:none;stroke:#E2B84A;stroke-width:2.4;stroke-linecap:round}
+.rfind input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;color:#F6EBD3;font:700 16px 'Nunito Sans','Nunito',sans-serif;-webkit-appearance:none;appearance:none}
+.rfind input::placeholder{color:rgba(246,235,211,.6)}
+.rfind input::-webkit-search-cancel-button{-webkit-appearance:none}
+.rlow{flex:none;height:48px;min-width:48px;padding:0 14px;border-radius:24px;border:2px solid #6B4A0E;background:linear-gradient(180deg,#F0CD6A,#C9992E 58%,#A67A1C);color:#2B1A0A;font:800 15px 'Nunito Sans','Nunito',sans-serif;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.45);touch-action:manipulation;white-space:nowrap}
+.rlow b{font-weight:900;font-size:17px}
+.rlow.none{background:rgba(36,22,12,.84);color:#F6EBD3;border-color:var(--brass)}
+.rres{color:#3B2616;position:absolute;left:0;right:0;top:56px;max-height:min(56svh,420px);overflow-y:auto;border-radius:14px;background:#F6EBD3;border:3px solid #5A3A22;box-shadow:0 10px 24px rgba(0,0,0,.55);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rres[hidden]{display:none}
+.rrow{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 14px;border:0;border-top:1px solid rgba(90,58,34,.2);background:none;text-align:left;color:#3B2616;font:800 16px 'Nunito Sans','Nunito',sans-serif;cursor:pointer}
+.rrow:first-child{border-top:0}
+.rrow:active,.rrow.on{background:rgba(201,153,46,.3)}
+.rrow span{flex:1;min-width:0}.rrow small{display:block;font:600 12.5px 'Nunito Sans',sans-serif;opacity:.7}
+.rrow i{font-style:normal;font-weight:900;font-size:13px;padding:3px 9px;border-radius:12px;background:#3B2616;color:#F6EBD3;white-space:nowrap}
+.rrow i.lowq{background:#A6392B}
+.rres .rnone{padding:14px;font-weight:700;opacity:.75}
+.rres .rhead{padding:10px 14px 6px;font:900 12px 'Nunito Sans',sans-serif;letter-spacing:.6px;text-transform:uppercase;opacity:.7}
+body.zoomed .rtop,body.zoomed .rcen{display:none}
+body.rl-on .tags3d{display:none}
+.room.shotting .rtop,.room.shotting .rcen{opacity:0;pointer-events:none}
+.hint3d{top:68px}
+/* shelf strip: native momentum on touch, snaps to a shelf */
+.srail{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.srail.drag{cursor:grabbing;scroll-snap-type:none}
+.spill{scroll-snap-align:center;min-height:48px}
+.stag{transition:opacity .25s ease}
+/* item sheet: drag it down to close, big steppers, quick buttons */
+.sheet{will-change:transform}
+.sheet.dragging{animation:none!important;transition:none!important}
+.sheet.settle{transition:transform .26s var(--ease-out)}
+.sheet .grab{position:relative;touch-action:none;cursor:grab}
+.sheet .grab::before{content:'';position:absolute;left:-60px;right:-60px;top:-18px;bottom:-14px}
+.sheet .btn,.sheet .icon-btn{min-height:48px}.sheet .icon-btn{min-width:48px}
+#sheetWrap .arch-frame{width:150px;margin:6px auto 0}#sheetWrap .arch-in{padding:12px 10px 8px}#sheetWrap .sheet-svg{max-height:118px}
+#sheetWrap .amount{font-size:30px;margin-top:4px}
+#sheetWrap .step-btn{width:64px;height:64px;font-size:34px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#sheetWrap .stepper{gap:12px}
+.s-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.s-tags:empty{display:none}
+.s-tag{padding:3px 10px;border-radius:12px;font:800 12.5px 'Nunito Sans',sans-serif;background:rgba(90,58,34,.16);color:#3B2616}
+.s-tag.low{background:#A6392B;color:#fff}
+.quick-row{display:flex;gap:10px;margin:12px 0 6px}
+.qbtn{flex:1;min-height:52px;font-size:16px;border-radius:14px;border:2px solid #6B4A0E;box-shadow:0 3px 0 rgba(60,38,10,.5);touch-action:manipulation}
+.qbtn.used{background:linear-gradient(180deg,#F6E6BE,#E3C98A);color:#3B2616}
+.qbtn.rest{background:linear-gradient(180deg,#A5C86E,#6E9A3A);color:#1F2E0C;border-color:#3F5E1E}
+.qbtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(60,38,10,.5)}
+/* Home hub (inside the Home tab) */
+.ph:not(.homemode) .hub{display:none}
+.ph.homemode .ph-card{display:none}
+.hub{position:relative;margin:22px 4px 0;display:flex;flex-direction:column;gap:14px}
+.hub-card{position:relative;padding:14px 16px 16px;border-radius:10px;background:linear-gradient(180deg,#F6EBD3,#EBD9B1);border:3px solid #5A3A22;color:#3B2616;box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.hub-card h3{margin:0 0 6px;font:700 22px 'Alegreya',Georgia,serif}
+.hub-card p{margin:4px 0 10px;font-size:15px;line-height:1.45}
+.hc-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hc-loc{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #8A6A3A;background:#EADBB9;color:#3B2616;font:800 13px 'Nunito Sans',sans-serif;cursor:pointer}
+.pt-next{font:700 17px 'Alegreya',Georgia,serif;margin:2px 0 10px}
+.pt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pt-c{padding:8px 6px;text-align:center;border-radius:8px;background:rgba(90,58,34,.1);font-weight:800}
+.pt-c small{display:block;font:700 12px 'Nunito Sans',sans-serif;opacity:.75}
+.pt-c b{font-size:16.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt-c.nx{background:linear-gradient(180deg,#F0CD6A,#C9992E);box-shadow:inset 0 0 0 2px #6B4A0E}
+.hc-note{font-size:12.5px!important;opacity:.7;margin:10px 0 0!important}
+.hc-soon{display:inline-block;padding:3px 12px;border:2.5px solid #A6392B;border-radius:5px;color:#A6392B;font:800 13px 'Alegreya',Georgia,serif;transform:rotate(-3deg)}
+.hub-card .btn{width:100%;min-height:52px}
+@media (prefers-reduced-motion:reduce){.sheet.settle{transition:none}}
+</style>
+
 </head>
 <body>
 
@@ -859,7 +943,15 @@ body.cs-on .toast.show{visibility:visible}
     <div class="room3d" id="room3d">
       <div class="cam" id="walls"></div>
       <div class="vig" aria-hidden="true"></div><div class="vig2" id="vig2" aria-hidden="true"></div>
-      <div class="hint3d" id="hint3d">Drag to look around</div>
+      <div class="hint3d" id="hint3d">Drag to look. Pinch to zoom. Double-tap a shelf</div>
+      <div class="rtop zui" id="rtop">
+        <button class="rback zui" type="button" data-back aria-label="Back to the kitchen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <label class="rfind zui"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="rSearch" type="search" placeholder="Search an item" aria-label="Search an item" autocomplete="off" enterkeyhint="search"></label>
+        <button class="rlow zui" id="rLow" type="button" aria-expanded="false" aria-controls="rLowList"><b id="rLowN">0</b> low</button>
+        <div class="rres zui" id="rRes" hidden role="listbox" aria-label="Matches"></div>
+        <div class="rres rlowlist zui" id="rLowList" hidden aria-label="Running low"></div>
+      </div>
+      <button class="rcen zui" id="rCen" type="button" aria-label="Recentre the view"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></button>
       <div class="pad3d" role="group" aria-label="Turn the view">
         <button class="up" type="button" data-turn="0,14" aria-label="Look up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
         <button class="lf" type="button" data-turn="-22,0" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -896,11 +988,10 @@ body.cs-on .toast.show{visibility:visible}
 <nav class="srail" id="srail" hidden aria-label="Shelves"></nav>
 
 <nav class="tabs" aria-label="Sections">
-  <button class="tab" type="button" data-tab="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-3-1.6-2 1.6-2-1.6-2 1.6-3 1.6V6a2 2 0 0 1 2-2z" transform="translate(-1 0)"/><path d="M8 9h7M8 13h7"/></svg>List</button>
-  <button class="tab" type="button" data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1.6 9H5.6z"/><path d="M8 10l3-5M16 10l-3-5"/><path d="M9 14v2M12 14v2M15 14v2"/></svg>Shop</button>
+  <button class="tab" type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg>Home</button>
   <button class="tab on" aria-current="page" type="button" data-tab="kitchen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V10a6 6 0 0 1 12 0v11"/><path d="M3.5 21h17"/><path d="M9 21V11a3 3 0 0 1 6 0v10"/><circle cx="13.6" cy="15.5" r=".7"/></svg>Kitchen</button>
   <button class="tab" type="button" data-tab="cook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M3 11h2M19 11h2"/><path d="M8 8c0-1.5 1-1.5 1-3M12 8c0-1.5 1-1.5 1-3M16 8c0-1.5 1-1.5 1-3"/></svg>Cook</button>
-  <button class="tab" type="button" data-tab="prayer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5a8 8 0 1 0 5 12.5 7 7 0 0 1-5-12.5z"/><path d="M17.5 5.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>Prayer</button>
+  <button class="tab" type="button" data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1.6 9H5.6z"/><path d="M8 10l3-5M16 10l-3-5"/><path d="M9 14v2M12 14v2M15 14v2"/></svg>Shop</button>
   <button class="tab" type="button" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/></svg>Plan</button>
 </nav>
 
@@ -915,6 +1006,17 @@ body.cs-on .toast.show{visibility:visible}
       <div class="rope" aria-hidden="true"></div>
       <span class="ph-stamp">Coming soon</span>
     </div></div>
+    <div class="hub" id="hub">
+      <div class="hub-card hc-pray" id="hcPray">
+        <div class="hc-h"><h3>Prayer times</h3><button class="hc-loc" id="hcLoc" type="button">Use my location</button></div>
+        <div class="pt-next" id="ptNext"></div>
+        <div class="pt-grid" id="ptGrid"></div>
+        <p class="hc-note" id="ptNote"></p>
+      </div>
+      <div class="hub-card hc-q"><h3>Quran</h3><p>Your daily reading and bookmarks will live here.</p><span class="hc-soon">Coming soon</span></div>
+      <div class="hub-card hc-h2"><h3>Hadith</h3><p>A hadith for the day, saved favourites and search.</p><span class="hc-soon">Coming soon</span></div>
+      <div class="hub-card hc-k"><h3>Kitchen</h3><p id="hcKit"></p><button class="btn btn-gold" id="hcOpen" type="button">Open the pantry</button></div>
+    </div>
   </div>
 </section>
 
@@ -972,7 +1074,7 @@ body.cs-on .toast.show{visibility:visible}
     <div class="irons" aria-hidden="true"><i></i><i></i></div>
     <div class="grab"></div>
     <div class="s-head">
-      <div><h2 class="s-title" id="sTitle"></h2><div class="s-group" id="sGroup"></div></div>
+      <div><h2 class="s-title" id="sTitle"></h2><div class="s-group" id="sGroup"></div><div class="s-tags" id="sTags"></div></div>
       <button class="icon-btn" id="sClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="arch-frame"><div class="arch-in" id="sArch"></div></div>
@@ -983,6 +1085,7 @@ body.cs-on .toast.show{visibility:visible}
       <div class="step-val" id="sStep"></div>
       <button class="step-btn" id="sPlus" type="button" aria-label="Increase">+</button>
     </div>
+    <div class="quick-row"><button class="btn qbtn used" id="sUsed" type="button">Used some</button><button class="btn qbtn rest" id="sRestock" type="button">Restocked</button></div>
     <div class="card" id="weighCard">
       <h3>Weigh it</h3>
       <div class="field"><label for="sScale">Scale reading (g)</label><input id="sScale" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 830"></div>
@@ -2532,6 +2635,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
   }
 
   function updateGlance() {
+    if (window.__updLow) window.__updLow();
     var lowP = ITEMS.filter(function (i) { return inPlace(i, 'pantry') && isLow(i); });
     var lowF = ITEMS.filter(function (i) { return inPlace(i, 'fridge') && isLow(i); });
     var nm = function (l) { return l.map(function (i) { return i.name; }).join(', '); };
@@ -5676,7 +5780,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       }, { passive: false });
       host.addEventListener('click', function (e) {
         if (!T.on || e.target.closest('.pad3d,.zui') || e.target.closest('.hint3d')) return;
-        onScenePick(T.pickAny(e.clientX, e.clientY));
+        sceneTap(e.clientX, e.clientY);
       });
       document.querySelectorAll('[data-zoom]').forEach(function (b) {
         b.addEventListener('click', function () { if (Z.on) { T.zoomZoom(b.getAttribute('data-zoom') === '1' ? 1.25 : 1 / 1.25); return; } cam.zoomT = clamp(cam.zoomT * (b.getAttribute('data-zoom') === '1' ? 1.35 : 1 / 1.35), 1, 2.8); hideHint(); });
@@ -5925,7 +6029,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     window.addEventListener('orientationchange', function () { setTimeout(function () { if (T.homeOn) { dirty = true; if (T.onResize) T.onResize(); } }, 250); });
 
     // ---------- zoom to a shelf: one camera move (position, heading, fov), then limited panning. Other zones in the unit dim ----------
-    var Z = { on: false, gid: null, fly: null, cu: 0, cv: 0, cuT: null, cvT: null, zoom: 1, moved: true, key: '', dimF: 1, dimT: 1, unit: null, twins: [] };
+    var Z = { on: false, gid: null, fly: null, cu: 0, cv: 0, rx: 0, ry: 0, vu: 0, vv: 0, drag: false, lt: 0, cuT: null, cvT: null, zoom: 1, moved: true, key: '', dimF: 1, dimT: 1, unit: null, twins: [] };
     var ZF = 50, ZTAN = Math.tan(ZF * D2R / 2), DIM = .35, ZMAX = 1.7;
     function zGeom(zn) {
       var hv = hostView(), asp = cw / (hv.Hv || ch), bb = zn.bb, bbW = bb.u1 - bb.u0 + .1, bbH = bb.y1 - bb.y0;
@@ -5943,13 +6047,31 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       return g;
     }
     function zPose() {
-      var zn = zones[Z.gid], g = zClamp(zn), d = g.d / Z.zoom, un = zn.un, c = zn.c, pit = c.pit != null ? c.pit : c.floor ? -28 : -7, fz = c.fz != null ? c.fz : c.floor ? CD + .3 : DEPTH - .1;
-      var ly = Z.cv + d * Math.tan(-pit * D2R), lz = c.lz != null ? c.lz - (g.d - d) * .8 : fz + d, s = Math.sin(un.ry), co = Math.cos(un.ry);
-      return { x: un.x + Z.cu * co + lz * s, y: ly, z: un.z - Z.cu * s + lz * co, yaw: -un.ry / D2R + (c.yaw || 0), pitch: pit, fov: ZF, Hv: g.hv.Hv, px: g.hv.px, py: g.hv.py, r: g.hv.r };
+      var zn = zones[Z.gid], g = zClamp(zn), d = g.d / Z.zoom, un = zn.un, c = zn.c, cuu = Z.cu + zRes(Z.rx), cvv = Z.cv + zRes(Z.ry), pit = c.pit != null ? c.pit : c.floor ? -28 : -7, fz = c.fz != null ? c.fz : c.floor ? CD + .3 : DEPTH - .1;
+      var ly = cvv + d * Math.tan(-pit * D2R), lz = c.lz != null ? c.lz - (g.d - d) * .8 : fz + d, s = Math.sin(un.ry), co = Math.cos(un.ry);
+      return { x: un.x + cuu * co + lz * s, y: ly, z: un.z - cuu * s + lz * co, yaw: -un.ry / D2R + (c.yaw || 0), pitch: pit, fov: ZF, Hv: g.hv.Hv, px: g.hv.px, py: g.hv.py, r: g.hv.r };
+    }
+    // rubber band: the view follows the finger past the edge with growing resistance, then springs back
+    function zRes(raw) { var L = .09; return raw < 0 ? -L * (1 - Math.exp(raw / L)) : L * (1 - Math.exp(-raw / L)); }
+    function zInertia() {
+      var now = performance.now(), dt = Math.min(.05, (now - (Z.lt || now)) / 1000); Z.lt = now;
+      if (!dt || Z.drag || !Z.on) return;
+      var zn = zones[Z.gid];
+      if (Math.abs(Z.vu) > .003 || Math.abs(Z.vv) > .003) {
+        var nu = Z.cu + Z.vu * dt, nv = Z.cv + Z.vv * dt; Z.cu = nu; Z.cv = nv; zClamp(zn);
+        var lu = nu - Z.cu, lv = nv - Z.cv;
+        if (Math.abs(lu) > 1e-5) { Z.rx += lu * .5; Z.vu *= Math.exp(-dt * 9); }
+        if (Math.abs(lv) > 1e-5) { Z.ry += lv * .5; Z.vv *= Math.exp(-dt * 9); }
+        var f = Math.exp(-dt * 3.4); Z.vu *= f; Z.vv *= f; Z.moved = true;
+      } else { Z.vu = Z.vv = 0; }
+      if (Z.rx || Z.ry) {
+        var sp = Math.exp(-dt * 10); Z.rx *= sp; Z.ry *= sp; if (Math.abs(Z.rx) < .0004) Z.rx = 0; if (Math.abs(Z.ry) < .0004) Z.ry = 0; Z.moved = true;
+      }
     }
     function zStep(sy, sp) {
       var hv = hostView(), key = (hv.r ? hv.r.top.toFixed(0) + ',' + hv.r.height.toFixed(0) : '') + cw + ch, p;
       if (key !== Z.key) { Z.key = key; Z.moved = true; }
+      if (!Z.fly) zInertia(); else Z.lt = performance.now();
       if (Z.cuT != null) {
         Z.cu += (Z.cuT - Z.cu) * .22; Z.cv += (Z.cvT - Z.cv) * .22; Z.moved = true;
         if (Math.abs(Z.cuT - Z.cu) < .002 && Math.abs(Z.cvT - Z.cv) < .002) { Z.cu = Z.cuT; Z.cv = Z.cvT; Z.cuT = Z.cvT = null; }
@@ -6045,7 +6167,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (!Z.on) Z.key = '';
       T.fridgeOpen(!!zn.fridge, instant);
       if (id !== 'produce') closeAllDrawers(!!instant);
-      Z.on = true; Z.gid = id; Z.zoom = 1; Z.cuT = Z.cvT = null; farSyncAll();
+      Z.on = true; Z.gid = id; Z.zoom = 1; Z.cuT = Z.cvT = null; Z.rx = Z.ry = Z.vu = Z.vv = 0; Z.drag = false; farSyncAll();
       Z.cu = (zn.bb.u0 + zn.bb.u1) / 2; Z.cv = (zn.bb.y0 + zn.bb.y1) / 2; zClamp(zn);
       setDim(id);
       Z.fly = instant || reduced() ? null : { t0: performance.now(), dur: 820, from: from, out: false };
@@ -6055,7 +6177,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     };
     T.zoomRefit = function () {
       var zn = Z.on && zones[Z.gid]; if (!zn) return;
-      Z.zoom = 1; Z.cuT = Z.cvT = null; Z.cu = (zn.bb.u0 + zn.bb.u1) / 2; Z.cv = (zn.bb.y0 + zn.bb.y1) / 2; zClamp(zn);
+      Z.zoom = 1; Z.cuT = Z.cvT = null; Z.rx = Z.ry = Z.vu = Z.vv = 0; Z.cu = (zn.bb.u0 + zn.bb.u1) / 2; Z.cv = (zn.bb.y0 + zn.bb.y1) / 2; zClamp(zn);
       Z.fly = reduced() ? null : { t0: performance.now(), dur: 520, from: lastPose || zPose(), out: false };
       Z.moved = true; dirty = true;
     };
@@ -6065,11 +6187,76 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (instant || reduced() || S) { Z.on = false; Z.gid = null; Z.fly = null; farSyncAll(); dimNow(); dirty = true; return; }
       Z.fly = { t0: performance.now(), dur: 760, from: lastPose, out: true }; dirty = true;
     };
+    function zAxis(c, o, d, lo, hi) {   // move c by d inside [lo, hi]; whatever does not fit piles up in o (the raw overshoot)
+      if (o !== 0) { if (d * o < 0) { var t = d + o; if (t * o > 0) { o = t; d = 0; } else { d = t; o = 0; } } else { o += d; d = 0; } }
+      if (d !== 0) { var n = c + d; if (n < lo) { o += n - lo; n = lo; } else if (n > hi) { o += n - hi; n = hi; } c = n; }
+      return [c, o];
+    }
+    function zMpp(zn) { var g = zGeom(zn); return 2 * (g.d / Z.zoom) * ZTAN / (g.hv.Hv || ch); }
     T.zoomPan = function (dx, dy) {
       if (!Z.on || Z.fly) return;
-      var zn = zones[Z.gid], g = zGeom(zn), mpp = 2 * (g.d / Z.zoom) * ZTAN / (g.hv.Hv || ch);
-      Z.cuT = Z.cvT = null; Z.cu -= dx * mpp; Z.cv += dy * mpp; zClamp(zn); Z.moved = true; dirty = true;
+      var zn = zones[Z.gid], g = zGeom(zn), q = zLim(zn, g), mpp = 2 * (g.d / Z.zoom) * ZTAN / (g.hv.Hv || ch);
+      Z.cuT = Z.cvT = null; Z.drag = true; Z.vu = Z.vv = 0;
+      var a = zAxis(Z.cu, Z.rx, -dx * mpp, q.cu0 - q.ru, q.cu0 + q.ru), b = zAxis(Z.cv, Z.ry, dy * mpp, q.cv0 - q.rv, q.cv0 + q.rv);
+      Z.cu = a[0]; Z.rx = a[1]; Z.cv = b[0]; Z.ry = b[1]; Z.moved = true; dirty = true;
     };
+    // finger lifted: vx, vy in px/s. Returns what the swipe means: a page turn, a move to the shelf above or below, or nothing (the view just coasts)
+    T.zoomRelease = function (vx, vy) {
+      if (!Z.on) return null;
+      Z.drag = false; Z.lt = performance.now();
+      var zn = zones[Z.gid], mpp = zMpp(zn), px = Z.rx / mpp, py = Z.ry / mpp, out = null;
+      var ax = Math.abs(px), ay = Math.abs(py);
+      var okX = ax > 70 || (ax > 14 && Math.abs(vx) > 700 && vx * px < 0), okY = ay > 70 || (ay > 14 && Math.abs(vy) > 700 && vy * py > 0);
+      if (okX && (!okY || ax >= ay)) out = { page: px > 0 ? 1 : -1 };
+      else if (okY) out = { shelf: py > 0 ? 'up' : 'down' };
+      if (out) { Z.vu = Z.vv = 0; return out; }
+      Z.vu = -vx * mpp; Z.vv = vy * mpp;
+      var cap = 1.6; Z.vu = clamp(Z.vu, -cap, cap); Z.vv = clamp(Z.vv, -cap, cap);
+      Z.moved = true; dirty = true; return null;
+    };
+    T.zoomSettle = function () { Z.rx = Z.ry = 0; Z.vu = Z.vv = 0; Z.drag = false; };
+    T.zoneNeighbor = function (id, dir, ok) {
+      var a = zones[id]; if (!a || !a.bb) return null; var cy = (a.bb.y0 + a.bb.y1) / 2, cu = (a.bb.u0 + a.bb.u1) / 2, best = null, bs = 1e9;
+      Object.keys(zones).forEach(function (g) {
+        var z = zones[g]; if (g === id || !z.bb || z.un !== a.un || (ok && !ok(g))) return;
+        var y = (z.bb.y0 + z.bb.y1) / 2, dy = (y - cy) * (dir === 'up' ? 1 : -1); if (dy <= .05) return;
+        var ov = Math.min(a.bb.u1, z.bb.u1) - Math.max(a.bb.u0, z.bb.u0), sc = dy + (ov > 0 ? 0 : 3) + Math.abs((z.bb.u0 + z.bb.u1) / 2 - cu) * .5;
+        if (sc < bs) { bs = sc; best = g; }
+      });
+      return best;
+    };
+    T.degPerPx = function () { if (!camera) return .17; var hv = hostView(); return (2 * Math.tan(camera.fov * D2R / 2) / (hv.Hv || ch)) / D2R; };
+    T.zoomToggle = function () { if (!Z.on) return; T.zoomZoom(Z.zoom > 1.25 ? 1 : ZMAX, true); };
+    // reveal an item: make sure its page is showing (call before zooming to its shelf)
+    T.revealItem = function (it) {
+      var ag = it.place === 'fridge' ? fgOf(it) : it.group, aa = groupAll(ag), ai = aa.indexOf(it);
+      if (ai >= 0 && ag !== 'produce') { var np = Math.floor(ai / pageSize(ag)); if (PAGE[zoneOf(ag)] !== np) { PAGE[zoneOf(ag)] = np; groupsOfZone(zoneOf(ag)).forEach(function (g) { relayout(g); }); } }
+    };
+    // glowing ring around an item for a few seconds; pans the zoomed view onto it
+    var HL = { m: null, t0: 0, on: false, id: null }, _hb = new THREE.Box3(), _hc = new THREE.Vector3(), _hs = new THREE.Vector3();
+    T.focusItem = function (id) {
+      var o = byItem[id]; if (!o || !o.g.parent || !scene) return false;
+      scene.updateMatrixWorld(true); _hb.makeEmpty(); o.g.children.forEach(function (c) { if (c.isMesh && c.visible) _hb.expandByObject(c); }); if (_hb.isEmpty()) _hb.setFromObject(o.g);
+      _hb.getCenter(_hc); _hb.getSize(_hs);
+      if (!HL.m) {
+        HL.m = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 40), new THREE.MeshBasicMaterial({ color: 0xFFD35A, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, fog: false }));
+        HL.m.renderOrder = 997; HL.m.frustumCulled = false; scene.add(HL.m);
+      }
+      var r = Math.max(.05, Math.max(_hs.x, _hs.y) * .56); HL.m.position.copy(_hc); HL.m.scale.setScalar(r); HL.m.visible = true; HL.on = true; HL.t0 = performance.now(); HL.id = id;
+      if (Z.on && zones[Z.gid]) {
+        var zn = zones[Z.gid], un = zn.un, sn = Math.sin(un.ry), co = Math.cos(un.ry);
+        Z.cuT = (_hc.x - un.x) * co - (_hc.z - un.z) * sn; Z.cvT = _hc.y; zClamp(zn); Z.moved = true;
+      }
+      dirty = true; return true;
+    };
+    T.clearFocus = function () { if (HL.m) { HL.m.visible = false; HL.on = false; dirty = true; } };
+    function hlStep(ts) {
+      if (!HL.on || !HL.m) return false;
+      var k = (ts - HL.t0) / 1000;
+      if (k > 5.5) { HL.m.visible = false; HL.on = false; return true; }
+      HL.m.material.opacity = Math.min(1, k * 4) * (1 - clamp((k - 4.2) / 1.3, 0, 1)) * (.65 + .35 * Math.sin(k * 7));
+      HL.m.lookAt(camera.position); HL.m.scale.setScalar(HL.m.scale.x); return true;
+    }
     T.zoomNudge = function (du, dv) {
       if (!Z.on || Z.fly) return;
       var zn = zones[Z.gid]; Z.cuT = (Z.cuT == null ? Z.cu : Z.cuT) + du; Z.cvT = (Z.cvT == null ? Z.cv : Z.cvT) + dv; zClamp(zn); Z.moved = true;
@@ -6131,7 +6318,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
             tv.copy(a.p).project(camera);
             sx = (tv.x + 1) / 2 * cw; sy = (1 - tv.y) / 2 * ch;
             face = a.n ? a.n.dot(tn.copy(camera.position).sub(a.p)) : 1;
-            if (tv.z < 1 && tv.z > -1 && face > .15 && (!r || (sx > r.left + 36 && sx < r.right - 36 && sy > r.top + 40 && sy < r.bottom - 64))) {
+            if (tv.z < 1 && tv.z > -1 && face > .15 && (!r || (sx > r.left + 36 && sx < r.right - 36 && sy > r.top + 70 && sy < r.bottom - 64)) && Math.abs(sx - cw / 2) < cw * .34) {
               vis = true; s = clamp(2.2 / Math.max(.5, camera.position.distanceTo(a.p)), .8, 1.1);
               el.classList.toggle('dn', !!a.dn); el.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,' + (a.dn ? '2px' : '-100%') + ') scale(' + s.toFixed(2) + ')';
             }
@@ -6338,6 +6525,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
           o.apply(o.cur); anim = true;
         }
       }
+      if (hlStep(ts)) anim = true;
       var sway = !reduced();
       if (sway && HERB.g) { HERB.g.rotation.z = Math.sin(ts / 2100) * .018; HERB.g.rotation.x = Math.sin(ts / 2900 + 1) * .012; }
       if (sway && lantern) { lantern.rotation.z = Math.sin(ts / 1700) * .018; lantern.rotation.x = Math.sin(ts / 2300) * .012; }
@@ -6438,10 +6626,13 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     } else if (!dragSt || !dragSt.moved) {
       if (Math.abs(vYaw) > 0.05 || Math.abs(vPitch) > 0.05) {
         cam.yaw = wrapYaw(cam.yaw + vYaw * dt);
-        cam.pitch = clampP(cam.pitch + vPitch * dt);
-        var f = Math.exp(-dt * 3.6);
+        var np = cam.pitch + vPitch * dt;
+        if (Math.abs(np) > PITCH_MAX) { vPitch *= Math.exp(-dt * 14); np = Math.max(-PITCH_MAX - 7, Math.min(PITCH_MAX + 7, np)); }
+        cam.pitch = np;
+        var f = Math.exp(-dt * 2.9);
         vYaw *= f; vPitch *= f;
       }
+      if (Math.abs(cam.pitch) > PITCH_MAX) { cam.pitch += (clampP(cam.pitch) - cam.pitch) * (1 - Math.exp(-dt * 11)); if (Math.abs(Math.abs(cam.pitch) - PITCH_MAX) < .02) cam.pitch = clampP(cam.pitch); }
     }
     var sy = 0, sp = 0;
     if (Math.abs(cam.zoomT - cam.zoom) > .002) cam.zoom += (cam.zoomT - cam.zoom) * (1 - Math.exp(-dt * 6)); else cam.zoom = cam.zoomT;
@@ -6537,10 +6728,20 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
   // drag to look: 6px threshold separates a tap (container opens its sheet) from a drag
   (function () {
     var R = $('#room3d'), K = 0.17;
+    function softP(rp) { var L = 12, ex = Math.abs(rp) - PITCH_MAX; return ex <= 0 ? rp : (rp < 0 ? -1 : 1) * (PITCH_MAX + L * (1 - Math.exp(-ex / L))); }
+    function velOf(smp, now) {   // px/s over the last ~100ms of finger travel; zero if the finger rested before lifting
+      var n = smp.length; if (!n) return { x: 0, y: 0 };
+      var last = smp[n - 1]; if (now - last.t > 90) return { x: 0, y: 0 };
+      var i = n - 1; while (i > 0 && last.t - smp[i - 1].t < 110) i--;
+      var f = smp[i], dt = (last.t - f.t) / 1000; if (dt < .008) return { x: 0, y: 0 };
+      var vx = (last.x - f.x) / dt, vy = (last.y - f.y) / dt; if (Math.hypot(vx, vy) < 130) return { x: 0, y: 0 };   // a slow, steady drag stops where you let go
+      return { x: vx, y: vy };
+    }
     R.addEventListener('pointerdown', function (e) {
       if (e.button > 0 || e.target.closest('.pad3d,.zui')) return;
-      dragSt = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), moved: false, tbl: (T.on && T.tableAt) ? T.tableAt(e.clientX, e.clientY) : null };
+      dragSt = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), moved: false, rp: cam.pitch, smp: [{ t: performance.now(), x: e.clientX, y: e.clientY }], tbl: (T.on && T.tableAt) ? T.tableAt(e.clientX, e.clientY) : null };
       headTw = null; vYaw = vPitch = 0;
+      if (T.on && T.zoomed()) { T.zoomSettle && T.zoomSettle(); }
     });
     window.addEventListener('pointermove', function (e) {
       var d = dragSt;
@@ -6550,14 +6751,13 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         d.moved = true; d.lx = e.clientX; d.ly = e.clientY; interacted = true; hideHint();
         R.classList.add('grabbing'); startCam();
       }
-      var now = performance.now(), dt = Math.max(1, now - d.lt) / 1000;
+      var now = performance.now();
+      d.smp.push({ t: now, x: e.clientX, y: e.clientY }); if (d.smp.length > 10) d.smp.shift();
       if (d.tbl) { T.tableSpin(d.tbl, e.clientX - d.lx, now); d.lx = e.clientX; d.ly = e.clientY; d.lt = now; return; }
       if (T.on && T.zoomed()) { T.zoomPan(e.clientX - d.lx, e.clientY - d.ly); d.lx = e.clientX; d.ly = e.clientY; d.lt = now; return; }
-      var kz = K / (T.on ? cam.zoom : 1), dyaw = -(e.clientX - d.lx) * kz, dp = (e.clientY - d.ly) * kz;
+      var kz = T.on ? T.degPerPx() : K, dyaw = -(e.clientX - d.lx) * kz, dp = (e.clientY - d.ly) * kz;
       cam.yaw = wrapYaw(cam.yaw + dyaw);
-      cam.pitch = clampP(cam.pitch + dp);
-      vYaw = vYaw * 0.4 + (dyaw / dt) * 0.6;
-      vPitch = vPitch * 0.4 + (dp / dt) * 0.6;
+      d.rp += dp; cam.pitch = softP(d.rp);
       d.lx = e.clientX; d.ly = e.clientY; d.lt = now;
       if (!camLoop) { applyCam(0, 0); syncWalls(); }
     });
@@ -6570,8 +6770,18 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       if (d.moved) {
         swallow = true;
         setTimeout(function () { swallow = false; }, 120);
-        if (performance.now() - d.lt > 90 || reduced()) vYaw = vPitch = 0;
-        vYaw = Math.max(-260, Math.min(260, vYaw)); vPitch = Math.max(-160, Math.min(160, vPitch));
+        var now = performance.now(), v = velOf(d.smp, now);
+        if (!d.tbl && T.on && T.zoomed()) {
+          var res = T.zoomRelease(v.x, v.y);
+          if (res && res.page) { if (zoomed && T.pageGo(zoomed, res.page)) syncShelfUI(); }
+          else if (res && res.shelf) { var nb = T.zoneNeighbor(zoomed, res.shelf, function (g) { return !!SHELF[g]; }); if (nb) shelfGo(nb); }
+          return;
+        }
+        if (d.tbl) return;
+        var kz = T.on ? T.degPerPx() : K;
+        if (reduced()) { vYaw = vPitch = 0; }
+        else { vYaw = Math.max(-520, Math.min(520, -v.x * kz)); vPitch = Math.max(-320, Math.min(320, v.y * kz)); }
+        d.rp = cam.pitch;
       }
     }
     window.addEventListener('pointerup', up);
@@ -6616,6 +6826,11 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
 
   // ----- item sheet -----
   function showAmt() {
+    var tg = '';
+    if (draft.brand) tg += '<span class="s-tag">' + esc(draft.brand) + '</span>';
+    if (isLow(draft)) tg += '<span class="s-tag low">Running low</span>';
+    if (draft.userAdded) tg += '<span class="s-tag">Added by you</span>';
+    $('#sTags').innerHTML = tg;
     $('#sAmt').textContent = short(draft, draft.amount);
     $('#sSub').textContent = capNote(editing, draft.amount);
   }
@@ -6637,7 +6852,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     if (!editing) return;
     draft = Object.assign({}, editing);
     $('#sTitle').textContent = editing.name;
-    $('#sGroup').textContent = groupName(editing.group) + (editing.brand ? ' · ' + editing.brand : '');
+    $('#sGroup').textContent = groupName(editing.group);
     var arch = $('#sArch');
     arch.classList.add('still');
     arch.innerHTML = buildSVG(draft, 'sh', 'sheet-svg');
@@ -7063,8 +7278,6 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
 
   $('#sClose').addEventListener('click', closeSheet);
   $('#sheetWrap').addEventListener('click', function (e) { if (e.target === this) closeSheet(); });
-  $('#sMinus').addEventListener('click', function () { bump(-1); });
-  $('#sPlus').addEventListener('click', function () { bump(1); });
   $('#sScale').addEventListener('input', updateNet);
   $('#sTare').addEventListener('input', updateNet);
   $('#sUseNet').addEventListener('click', useNet);
@@ -7411,8 +7624,13 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var ph = $('#ph');
       if (window.CookUI) CookUI.show(k === 'cook');
       if (window.ShopUI) ShopUI.show(k === 'shop');
+      ph.classList.toggle('homemode', k === 'home');
       if (k === 'cook') { ph.classList.remove('open'); ph.hidden = true; document.body.classList.remove('ph-on'); if (view !== 'home') closeRoom(); return; }
       if (k === 'kitchen') { ph.classList.remove('open'); ph.hidden = true; document.body.classList.remove('ph-on'); if (view !== 'home') closeRoom(); return; }
+      if (k === 'home') {
+        $('#phTitle').textContent = 'Home'; HUB.render();
+        ph.hidden = false; ph.classList.add('open'); ph.scrollTop = 0; document.body.classList.add('ph-on'); return;
+      }
       var P = PHS[k]; if (!P) return;
       $('#phTitle').textContent = P[0]; $('#phHead').textContent = P[1]; $('#phNote').textContent = P[2];
       $('#phIco').innerHTML = t.querySelector('svg').outerHTML;
@@ -7501,6 +7719,167 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     closeRoom();
   });
 
+  // ================= round 14b: gestures, search, low list, item sheet, Home hub =================
+  // taps in the 3D room: a double-tap flies to a shelf (or toggles zoom on a shelf); a single tap on a jar waits a beat for a possible second tap
+  var lastTap = null, tapTimer = 0;
+  function sceneTap(x, y) {
+    var r = T.pickAny(x, y), now = performance.now();
+    if (lastTap && now - lastTap.t < 340 && Math.hypot(x - lastTap.x, y - lastTap.y) < 44) {
+      clearTimeout(tapTimer); var r1 = lastTap.r; lastTap = null;
+      if (!zoomed) { var rr = r || r1, sh = rr && (rr.id ? shelfOfItem(byId(rr.id) || {}) : rr.shelf ? SHELF[rr.shelf] : null); if (sh) shelfGo(sh.id); }
+      else T.zoomToggle();
+      return;
+    }
+    if (r && r.id && !zoomed) { lastTap = { t: now, x: x, y: y, r: r }; tapTimer = setTimeout(function () { lastTap = null; onScenePick(r); }, 300); return; }
+    lastTap = (zoomed && !(r && r.id)) ? { t: now, x: x, y: y, r: r } : null;
+    onScenePick(r);
+  }
+  function inRoom() { return ST === 'open' && view === 'pantry' && T.on; }
+  // ----- find an item and fly to it -----
+  function flyToItem(id) {
+    var it = byId(id); if (!it || !inRoom()) return;
+    closeSheet(); var s = shelfOfItem(it); if (!s) return;
+    T.revealItem(it);
+    var same = zoomed === s.id;
+    if (!same) shelfGo(s.id);
+    if (same) T.focusItem(id); else setTimeout(function () { if (zoomed === s.id) T.focusItem(id); }, 900);
+    if (same) { T.zoomZoom(1.35, true); }
+  }
+  var rS = $('#rSearch'), rRes = $('#rRes'), rLowB = $('#rLow'), rLowL = $('#rLowList');
+  function closeLists() { document.body.classList.remove('rl-on'); rRes.hidden = true; rLowL.hidden = true; rLowB.setAttribute('aria-expanded', 'false'); }
+  function rowHTML(it, extra) {
+    var s = shelfOfItem(it);
+    return '<button type="button" class="rrow" role="option" data-fly="' + esc(it.id) + '"><span>' + esc(it.name) + '<small>' + esc((s ? s.name : '') + (it.brand ? ' · ' + it.brand : '')) + '</small></span><i' + (isLow(it) ? ' class="lowq"' : '') + '>' + esc(qty(it)) + '</i></button>';
+  }
+  function runSearch() {
+    var q = rS.value.trim().toLowerCase();
+    rLowL.hidden = true; rLowB.setAttribute('aria-expanded', 'false');
+    if (!q) { rRes.hidden = true; document.body.classList.remove('rl-on'); return; }
+    var parts = q.split(/\s+/), hits = ITEMS.filter(function (it) {
+      var hay = (it.name + ' ' + (it.brand || '') + ' ' + groupName(it.group)).toLowerCase();
+      return parts.every(function (p) { return hay.indexOf(p) >= 0; });
+    }).sort(function (a, b) { var as = a.name.toLowerCase().indexOf(q) === 0 ? 0 : 1, bs = b.name.toLowerCase().indexOf(q) === 0 ? 0 : 1; return as - bs || a.name.localeCompare(b.name); }).slice(0, 8);
+    rRes.innerHTML = hits.length ? hits.map(rowHTML).join('') : '<div class="rnone">Nothing called "' + esc(rS.value.trim()) + '"</div>';
+    rRes.hidden = false; document.body.classList.add('rl-on');
+  }
+  rS.addEventListener('input', runSearch);
+  rS.addEventListener('focus', runSearch);
+  rS.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { var f = rRes.querySelector('[data-fly]'); if (f) { e.preventDefault(); f.click(); } }
+    else if (e.key === 'Escape') { rS.value = ''; closeLists(); rS.blur(); e.stopPropagation(); }
+  });
+  rRes.addEventListener('click', function (e) { var b = e.target.closest('[data-fly]'); if (!b) return; var id = b.getAttribute('data-fly'); rS.value = ''; rS.blur(); closeLists(); flyToItem(id); });
+  rLowL.addEventListener('click', function (e) { var b = e.target.closest('[data-fly]'); if (!b) return; var id = b.getAttribute('data-fly'); closeLists(); flyToItem(id); });
+  rLowB.addEventListener('click', function () {
+    if (!rLowL.hidden) { closeLists(); return; }
+    var low = ITEMS.filter(isLow); rRes.hidden = true; rS.blur();
+    rLowL.innerHTML = low.length ? '<div class="rhead">Running low · tap to fly there</div>' + low.map(rowHTML).join('') : '<div class="rnone">Nothing is running low.</div>';
+    rLowL.hidden = false; document.body.classList.add('rl-on'); rLowB.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#rtop')) closeLists(); }, true);
+  window.__updLow = updLow; updLow();
+  function updLow() { var n = ITEMS.filter(isLow).length; $('#rLowN').textContent = n; rLowB.classList.toggle('none', !n); rLowB.setAttribute('aria-label', n + ' items running low'); }
+  $('#rCen').addEventListener('click', function () { if (zoomed) { backToRoom(); return; } cam.zoomT = 1; goWall('back', true); });
+  // ----- item sheet: hold-to-repeat stepper, Used some / Restocked, tags only when they matter, drag the grab bar down to close -----
+  (function () {
+    function hold(btn, dir) {
+      var t1 = 0, t2 = 0, n = 0, fired = false;
+      function stop() { clearTimeout(t1); clearInterval(t2); t1 = t2 = 0; }
+      function tick() {
+        if (!draft) { stop(); return; }
+        n++; var mult = n < 6 ? 1 : n < 14 ? 2 : n < 26 ? 5 : 10;
+        if (dir > 0 && draft.amount >= editing.cap) { stop(); return; }
+        if (dir < 0 && draft.amount <= 0) { stop(); return; }
+        bump(dir * mult);
+      }
+      btn.addEventListener('pointerdown', function (e) {
+        if (e.button > 0) return; stop(); n = 0; fired = true; bump(dir);
+        t1 = setTimeout(function () { t2 = setInterval(tick, 110); }, 380);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { btn.addEventListener(ev, stop); });
+      btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      btn.addEventListener('click', function (e) { if (fired) { fired = false; return; } bump(dir); });   // keyboard / assistive click
+    }
+    var mn = $('#sMinus'), pl = $('#sPlus'), mnC = mn.cloneNode(true), plC = pl.cloneNode(true);
+    mn.replaceWith(mnC); pl.replaceWith(plC); hold(mnC, -1); hold(plC, 1);
+    $('#sUsed').addEventListener('click', function () {
+      if (!draft) return; var st = editing.step || 1, usual = Math.max(st, Math.round(editing.cap * .1 / st) * st);
+      draft.amount = Math.max(0, round2(draft.amount - usual)); paint(sheetSvg, draft); showAmt();
+    });
+    $('#sRestock').addEventListener('click', function () { if (!draft) return; draft.amount = editing.cap; paint(sheetSvg, draft); showAmt(); });
+    // drag down to close (any bottom sheet)
+    document.querySelectorAll('.sheet-wrap,.cook-wrap').forEach(function (wrap) {
+      var sh = wrap.querySelector('.sheet'), g = sh && sh.querySelector('.grab'); if (!sh || !g) return;
+      var dr = null;
+      g.addEventListener('pointerdown', function (e) {
+        if (e.button > 0) return; dr = { id: e.pointerId, y0: e.clientY, dy: 0, t0: performance.now(), v: 0, ly: e.clientY, lt: performance.now() };
+        sh.classList.remove('settle'); sh.classList.add('dragging'); try { g.setPointerCapture(e.pointerId); } catch (x) { }
+      });
+      g.addEventListener('pointermove', function (e) {
+        if (!dr || e.pointerId !== dr.id) return; var now = performance.now();
+        dr.dy = Math.max(0, e.clientY - dr.y0); dr.v = (e.clientY - dr.ly) / Math.max(.008, (now - dr.lt) / 1000) * .6 + dr.v * .4; dr.ly = e.clientY; dr.lt = now;
+        sh.style.transform = 'translateY(' + dr.dy + 'px)'; wrap.style.background = 'rgba(15,9,4,' + (.66 * Math.max(.1, 1 - dr.dy / 500)).toFixed(2) + ')';
+      });
+      function end(e) {
+        if (!dr || e.pointerId !== dr.id) return; var d = dr; dr = null; sh.classList.remove('dragging'); sh.classList.add('settle');
+        var close = d.dy > Math.min(140, sh.offsetHeight * .3) || d.v > 700;
+        if (close) {
+          sh.style.transform = 'translateY(105%)';
+          setTimeout(function () { wrap.click(); sh.classList.remove('settle'); sh.style.transform = ''; wrap.style.background = ''; if (wrap.classList.contains('open')) { sh.style.transform = ''; } }, 230);
+        } else { sh.style.transform = ''; wrap.style.background = ''; setTimeout(function () { sh.classList.remove('settle'); }, 280); }
+      }
+      g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+    });
+  })();
+  // ----- shelf strip: drag with the mouse too, with momentum (touch uses the browser's own) -----
+  (function () {
+    var d = null, raf = 0;
+    function glide(v) {
+      cancelAnimationFrame(raf); var last = performance.now();
+      (function st(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; rail.scrollLeft -= v * dt; v *= Math.exp(-dt * 4); if (Math.abs(v) > 15 && rail.scrollLeft > 0 && rail.scrollLeft < rail.scrollWidth - rail.clientWidth) raf = requestAnimationFrame(st); else rail.classList.remove('drag'); })(last);
+    }
+    rail.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button > 0) return; cancelAnimationFrame(raf);
+      d = { x: e.clientX, sl: rail.scrollLeft, moved: false, lx: e.clientX, lt: performance.now(), v: 0 };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!d) return; var dx = e.clientX - d.x;
+      if (!d.moved && Math.abs(dx) < 5) return; d.moved = true; rail.classList.add('drag'); rail.scrollLeft = d.sl - dx;
+      var now = performance.now(); d.v = (e.clientX - d.lx) / Math.max(.008, (now - d.lt) / 1000) * .5 + d.v * .5; d.lx = e.clientX; d.lt = now;
+    });
+    window.addEventListener('pointerup', function () { if (!d) return; var m = d.moved, v = d.v; if (m && performance.now() - d.lt > 90) v = 0; d = null; if (m) { rail.dataset.sw = '1'; setTimeout(function () { delete rail.dataset.sw; }, 60); glide(v); } });
+    rail.addEventListener('click', function (e) { if (rail.dataset.sw) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+  // ----- Home hub: prayer times (computed on the phone), Quran and hadith cards -----
+  var HUB = (function () {
+    var LK = 'wc-loc', rad = Math.PI / 180;
+    function loc() { try { var l = JSON.parse(localStorage.getItem(LK) || 'null'); if (l && isFinite(l.lat) && isFinite(l.lon)) return l; } catch (e) { } return null; }
+    function times(d, lat, lon) {
+      var tz = -d.getTimezoneOffset() / 60, N = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5), B = 2 * Math.PI * (N - 1) / 365;
+      var dec = .006918 - .399912 * Math.cos(B) + .070257 * Math.sin(B) - .006758 * Math.cos(2 * B) + .000907 * Math.sin(2 * B) - .002697 * Math.cos(3 * B) + .00148 * Math.sin(3 * B);
+      var eq = 229.18 * (.000075 + .001868 * Math.cos(B) - .032077 * Math.sin(B) - .014615 * Math.cos(2 * B) - .040849 * Math.sin(2 * B)), noon = 12 + tz - lon / 15 - eq / 60;
+      function ha(alt) { var c = (Math.sin(alt * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec)); return Math.abs(c) > 1 ? NaN : Math.acos(c) / rad / 15; }
+      var asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(lat * rad - dec)))) / rad;
+      return [['Fajr', noon - ha(-18)], ['Sunrise', noon - ha(-.833)], ['Dhuhr', noon + .02], ['Asr', noon + ha(asrAlt)], ['Maghrib', noon + ha(-.833)], ['Isha', noon + ha(-17)]];
+    }
+    function fmt(h) { if (!isFinite(h)) return '--'; h = (h % 24 + 24) % 24; var d = new Date(2000, 0, 1, Math.floor(h), Math.round((h % 1) * 60)); return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+    function render() {
+      var l = loc(), now = new Date(), lat = l ? l.lat : 40, lon = l ? l.lon : -now.getTimezoneOffset() / 60 * 15;
+      var t = times(now, lat, lon), cur = now.getHours() + now.getMinutes() / 60, nx = -1, i;
+      for (i = 0; i < t.length; i++) { if (i !== 1 && isFinite(t[i][1]) && t[i][1] > cur) { nx = i; break; } }
+      $('#ptGrid').innerHTML = t.map(function (r, k) { return '<div class="pt-c' + (k === nx ? ' nx' : '') + '"><small>' + r[0] + '</small><b>' + fmt(r[1]) + '</b></div>'; }).join('');
+      $('#ptNext').textContent = nx >= 0 ? 'Next: ' + t[nx][0] + ' at ' + fmt(t[nx][1]) : 'All of today\'s prayers have passed. Fajr is first tomorrow.';
+      $('#ptNote').textContent = l ? 'Calculated on this phone for your saved location (Muslim World League angles). Check your local mosque for exact times.' : 'Estimated from your time zone, so it can be a few minutes off. Tap "Use my location" for better times.';
+      $('#hcLoc').textContent = l ? 'Update location' : 'Use my location';
+      var n = ITEMS.filter(isLow).length; $('#hcKit').textContent = n ? n + ' pantry items are running low.' : 'The pantry is fully stocked.';
+    }
+    $('#hcLoc').addEventListener('click', function () {
+      if (!navigator.geolocation) { toast('Location is not available here'); return; }
+      navigator.geolocation.getCurrentPosition(function (p) { try { localStorage.setItem(LK, JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude })); } catch (e) { } render(); toast('Location saved on this phone'); }, function () { toast('Could not get your location'); }, { timeout: 8000, maximumAge: 6e5 });
+    });
+    $('#hcOpen').addEventListener('click', function () { var t = document.querySelector('.tab[data-tab="kitchen"]'); if (t) t.click(); setTimeout(function () { DOORS.pantry.click(); }, 60); });
+    return { render: render };
+  })();
   window.WC = { stat: function () { return T.stat(); }, drawn: function () { return T.drawn(); }, overlap: function (t) { return T.overlap(t); }, dump: function (g, k) { return T.dump(g, k); }, pickAll: function (x, y) { return T.pickAll(x, y); }, nearBox: function () { return T.nearBox.apply(T, arguments); }, scene: function () { return T.scn(); }, sizes: function (g) { return T.sizes(g); }, get items() { return ITEMS; }, byId: byId, short: short, saveStore: saveStore, refreshAll: refreshAll, toast: toast };
   updateGlance();
   routeHash();

@@ -1,0 +1,898 @@
+{
+  "meta": {
+    "needs_review": true,
+    "note": "Draft for the Prayer mat zone (apartment-hub plan, row 'Prayer mat'). Every object is marked needs_review. Before release a qualified teacher or scholar must check: (1) every Arabic text and its tashkeel, (2) every school position marked 'reviewer to confirm', (3) the time windows and the Asr rule, (4) the travel and illness distances. Nothing here is a fatwa. Where the schools differ and the position was not verified, the entry says 'reviewer to confirm' instead of a guess. Texts are the well-known wordings of Al-Fatiha, the tashahhud, the salawat, subhanaka, the ruku and sujood tasbih, the adhan and the iqama; short surahs are cited by reference only.",
+    "created": "2026-12-12",
+    "schools": ["hanafi", "maliki", "shafii", "hanbali"],
+    "language_note": "English first; transliteration follows a simple, common system. Arabic is with full tashkeel.",
+    "sources_note": "Quran verses are cited by surah:verse. Hadith-based points should be cited to the book and number when the reviewer confirms them."
+  },
+
+  "prerequisites": [
+    {
+      "id": "wudu",
+      "needs_review": true,
+      "title": "Wudu (ablution) before prayer",
+      "agreed_obligatory_steps": [
+        "Wash the face, from the hairline to the chin and ear to ear.",
+        "Wash both hands up to and including the elbows.",
+        "Wipe some of the head with wet hands.",
+        "Wash both feet up to and including the ankles."
+      ],
+      "recommended_steps": [
+        "Say Bismillah at the start.",
+        "Wash the hands to the wrists first, three times.",
+        "Rinse the mouth and blow water into the nose and out, then wipe the nose."
+      ],
+      "differences": [
+        {
+          "point": "Intention (niyyah) for wudu",
+          "hanafi": "Not a required part of wudu in the common view; reviewer to confirm",
+          "maliki": "Required; reviewer to confirm",
+          "shafii": "Required; reviewer to confirm",
+          "hanbali": "Required; reviewer to confirm"
+        },
+        {
+          "point": "Rinsing the mouth and nose",
+          "hanafi": "Reviewer to confirm (status in wudu)",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Required in wudu; reviewer to confirm"
+        },
+        {
+          "point": "Order of the washing (tartib)",
+          "hanafi": "Not required; reviewer to confirm",
+          "maliki": "Required; reviewer to confirm",
+          "shafii": "Required; reviewer to confirm",
+          "hanbali": "Required; reviewer to confirm"
+        }
+      ],
+      "after_wudu": "Recite the dua after wudu (reviewer to confirm the exact Arabic and its source before use): ashhadu an la ilaha illa Allah wahdahu la sharika lah, wa ashhadu anna Muhammadan abduhu wa rasuluh."
+    },
+    {
+      "id": "what_breaks_wudu",
+      "needs_review": true,
+      "title": "What breaks wudu",
+      "agreed": [
+        "Anything coming out of the front or back passages (urine, stool, wind).",
+        "Deep sleep or losing awareness, such as fainting.",
+        "Losing a sense of the body's state through illness or intoxication, which the schools describe in their own terms."
+      ],
+      "differences": [
+        {
+          "point": "Touching the private parts with the hand",
+          "hanafi": "Does not break wudu in the common view; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Breaks wudu; reviewer to confirm",
+          "hanbali": "Breaks wudu; reviewer to confirm"
+        },
+        {
+          "point": "Touching a non-mahram person's skin",
+          "hanafi": "Does not break wudu; reviewer to confirm",
+          "maliki": "Breaks wudu under conditions of desire; reviewer to confirm",
+          "shafii": "Breaks wudu; reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        },
+        {
+          "point": "Eating meat from a camel",
+          "hanafi": "Does not break wudu; reviewer to confirm",
+          "maliki": "Does not break wudu; reviewer to confirm",
+          "shafii": "Does not break wudu; reviewer to confirm",
+          "hanbali": "Breaks wudu; reviewer to confirm"
+        }
+      ],
+      "if_unsure": "A new Muslim who is unsure whether wudu was broken should renew it. Ask a teacher for the school in use."
+    },
+    {
+      "id": "ghusl_basics",
+      "needs_review": true,
+      "title": "Ghusl (full washing)",
+      "when_required": [
+        "After sexual intercourse, whether or not there was ejaculation.",
+        "After ejaculation, whether from sleep or otherwise.",
+        "At the end of menstruation and post-childbirth bleeding (women)."
+      ],
+      "steps": [
+        "Make the intention in the heart.",
+        "Wash the whole body, starting with the hands and the private parts.",
+        "Wash the head and the whole body, making sure the water reaches the roots of the hair and the skin folds.",
+        "Rinse the mouth and nose, then wash the body in full (reviewer to confirm whether rinsing is required in ghusl in every school)."
+      ],
+      "after_ghusl": "Wudu is not needed again after a complete ghusl that the schools accept as sufficient; reviewer to confirm."
+    },
+    {
+      "id": "clean_clothes_and_place",
+      "needs_review": true,
+      "title": "Clean clothes and place",
+      "text": "The body, clothes and place of prayer should be free from najasah (impurity) that is visible or known to be there. Small, unseen traces are treated differently by each school; reviewer to confirm.",
+      "practical": "Pray on a clean mat, rug or floor. Wash any stain you can see before praying."
+    },
+    {
+      "id": "covering_awrah",
+      "needs_review": true,
+      "title": "Covering the awrah",
+      "men": "Cover at least the area between the navel and the knees. The exact boundary differs by school; reviewer to confirm.",
+      "women": "Cover the whole body except the face and hands. Whether the feet and the hands are included differs by school; reviewer to confirm.",
+      "differences": [
+        {
+          "point": "Boundary of the male awrah",
+          "hanafi": "The area between the navel and the knees; reviewer to confirm whether the navel and knees are included",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Navel to knees; reviewer to confirm",
+          "hanbali": "Navel to knees; reviewer to confirm"
+        },
+        {
+          "point": "Whether the feet of a woman are part of the awrah in prayer",
+          "hanafi": "Reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "facing_qibla",
+      "needs_review": true,
+      "title": "Facing the qibla",
+      "text": "Face the Ka'bah in Makkah. Where you cannot see it, face the direction of the qibla as well as you can with a compass or a trusted app. Quran 2:144 directs the Muslim to turn the face toward the Sacred Mosque.",
+      "note": "The app or compass gives the direction for your location; check it once in a new home or when travelling."
+    },
+    {
+      "id": "time",
+      "needs_review": true,
+      "title": "The time for prayer",
+      "text": "Each prayer has a time window. The five prayers are Fajr, Dhuhr, Asr, Maghrib and Isha. Prayer times by location, method and Asr choice are in the Prayer times section of the app. Quran 4:103 says that prayer is a timed obligation for the believers."
+    }
+  ],
+
+  "adhan_iqama": {
+    "needs_review": true,
+    "purpose": "The adhan (call) announces that the prayer time has begun. The iqama (second call) is said just before the congregation stands.",
+    "adhan_arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ\nأَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ\nأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ\nحَيَّ عَلَى الصَّلَاةِ، حَيَّ عَلَى الصَّلَاةِ\nحَيَّ عَلَى الْفَلَاحِ، حَيَّ عَلَى الْفَلَاحِ\nاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ\nلَا إِلَٰهَ إِلَّا اللَّهُ",
+    "adhan_transliteration": "Allahu akbar (x4). Ash-hadu an la ilaha illa Allah (x2). Ash-hadu anna Muhammadan rasul Allah (x2). Hayya 'ala as-salah (x2). Hayya 'ala al-falah (x2). Allahu akbar (x2). La ilaha illa Allah (x1).",
+    "adhan_english": "The caller repeats the words above. The listener repeats each phrase after the caller, except that at 'Hayya 'ala as-salah' and 'Hayya 'ala al-falah' the listener says 'La hawla wa la quwwata illa billah'.",
+    "fajr_addition": {
+      "arabic": "الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ، الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ",
+      "transliteration": "As-salatu khayrun min an-nawm (x2)",
+      "note": "Said in the Fajr adhan after 'Hayya 'ala al-falah'. Reviewer to confirm the placement and count."
+    },
+    "agreed": [
+      "Repeating the words of the adhan after the caller is recommended.",
+      "The adhan is said for each of the five prayers.",
+      "The adhan is said aloud by the caller."
+    ],
+    "iqama": {
+      "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، حَيَّ عَلَى الصَّلَاةِ، حَيَّ عَلَى الْفَلَاحِ، قَدْ قَامَتِ الصَّلَاةُ، قَدْ قَامَتِ الصَّلَاةُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ",
+      "transliteration": "Allahu akbar (x2). Ash-hadu an la ilaha illa Allah. Ash-hadu anna Muhammadan rasul Allah. Hayya 'ala as-salah. Hayya 'ala al-falah. Qad qamati as-salah (x2). Allahu akbar (x2). La ilaha illa Allah.",
+      "note": "The iqama is said in a faster rhythm than the adhan. The wording and count vary between the schools and traditions; reviewer to confirm the form to teach.",
+      "differences": [
+        {
+          "point": "Form of the iqama (repeats of each phrase)",
+          "hanafi": "Reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        }
+      ]
+    },
+    "for_the_new_muslim": "You can pray without an adhan or iqama. They are the sunnah and a reminder; a missing adhan does not cancel the prayer."
+  },
+
+  "five_prayers": [
+    {
+      "name": "Fajr",
+      "arabic_name": "الفَجْر",
+      "needs_review": true,
+      "time_window": "From true dawn (when the white light spreads across the horizon) until sunrise.",
+      "rakats_fard": 2,
+      "sunnah_rawatib_note": "Two rakats before Fajr are strongly recommended in most schools. The Maliki view is less strong; reviewer to confirm the wording."
+    },
+    {
+      "name": "Dhuhr",
+      "arabic_name": "الظُّهْر",
+      "needs_review": true,
+      "time_window": "From just after the sun passes its highest point until the shadow of an object equals its length, which is the start of Asr.",
+      "rakats_fard": 4,
+      "sunnah_rawatib_note": "Sunnah rakats before and after differ by school (commonly described as four before and two after, and two after alone); reviewer to confirm the exact count per school."
+    },
+    {
+      "name": "Asr",
+      "arabic_name": "العَصْر",
+      "needs_review": true,
+      "time_window": "From the end of Dhuhr time until sunset. The point at which Asr begins differs: one shadow length in most schools, two shadow lengths in the Hanafi view. Reviewer to confirm.",
+      "rakats_fard": 4,
+      "sunnah_rawatib_note": "No fixed rawatib in most schools. Some schools recommend four rakats before; reviewer to confirm."
+    },
+    {
+      "name": "Maghrib",
+      "arabic_name": "المَغْرِب",
+      "needs_review": true,
+      "time_window": "From sunset until the red twilight in the west disappears. The end of the time is short.",
+      "rakats_fard": 3,
+      "sunnah_rawatib_note": "Two rakats after are recommended in most schools; reviewer to confirm."
+    },
+    {
+      "name": "Isha",
+      "arabic_name": "العِشَاء",
+      "needs_review": true,
+      "time_window": "From the end of the red twilight until the middle of the night. Some schools extend the time to dawn; reviewer to confirm.",
+      "rakats_fard": 4,
+      "sunnah_rawatib_note": "Two rakats after are recommended in most schools. Witr is prayed after Isha; its status (obligatory or strongly recommended) differs; reviewer to confirm."
+    }
+  ],
+
+  "steps": [
+    {
+      "id": "intention",
+      "needs_review": true,
+      "title": "Intention (niyyah)",
+      "posture": "standing",
+      "what_to_say_arabic": "",
+      "transliteration": "",
+      "english": "Stand facing the qibla and make the intention in your heart for the prayer you are about to pray, for example 'Fajr, two rakats'. No words are required.",
+      "agreed": [
+        "The intention is made in the heart; no fixed words are required.",
+        "The intention is made at the start of the prayer, at or just before the opening takbir."
+      ],
+      "differences": [
+        {
+          "point": "Status of the intention",
+          "hanafi": "A condition made with the opening takbir; reviewer to confirm",
+          "maliki": "A condition; reviewer to confirm",
+          "shafii": "A pillar that accompanies the takbir; reviewer to confirm",
+          "hanbali": "A condition made before the takbir; reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "takbir",
+      "needs_review": true,
+      "title": "Opening takbir (takbir al-ihram)",
+      "posture": "standing",
+      "what_to_say_arabic": "اللَّهُ أَكْبَرُ",
+      "transliteration": "Allahu akbar",
+      "english": "Raise your hands and say 'Allahu akbar' to begin the prayer.",
+      "agreed": [
+        "The prayer begins with the words Allahu akbar; this is required.",
+        "The hands are raised at the opening takbir."
+      ],
+      "differences": [
+        {
+          "point": "Height to which the hands are raised at the opening takbir",
+          "hanafi": "To the earlobes; reviewer to confirm",
+          "maliki": "To shoulder height; reviewer to confirm",
+          "shafii": "To shoulder height",
+          "hanbali": "To shoulder height"
+        },
+        {
+          "point": "Raising the hands at other movements (before ruku and on rising from it)",
+          "hanafi": "Not raised at these points; reviewer to confirm",
+          "maliki": "Not raised at these points; reviewer to confirm",
+          "shafii": "Raised at these points",
+          "hanbali": "Raised at these points"
+        }
+      ]
+    },
+    {
+      "id": "standing_opening",
+      "needs_review": true,
+      "title": "Standing, hand placement and the opening supplication",
+      "posture": "standing",
+      "what_to_say_arabic": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ",
+      "transliteration": "Subhanaka Allahumma wa bihamdika, wa tabaraka ismuka, wa ta'ala jadduka, wa la ilaha ghayruk.",
+      "english": "Stand straight and place your hands as your school teaches (see the differences). In the first rakat you may recite the opening supplication quietly, then move on to Al-Fatiha.",
+      "agreed": [
+        "Stand upright and face the qibla.",
+        "The opening supplication, when recited, is said quietly and only in the first rakat."
+      ],
+      "differences": [
+        {
+          "point": "Hand placement while standing",
+          "hanafi": "Right hand over left, placed below the navel",
+          "maliki": "Hands at the sides is the common view for obligatory prayer; reviewer to confirm",
+          "shafii": "Right hand over left on the chest; reviewer to confirm the exact spot",
+          "hanbali": "Right hand over left on the chest; reviewer to confirm the exact spot"
+        },
+        {
+          "point": "Opening supplication (subhanaka)",
+          "hanafi": "Recommended, recited quietly; reviewer to confirm",
+          "maliki": "Not recited in obligatory prayer in the common view; reviewer to confirm",
+          "shafii": "Recommended, recited quietly",
+          "hanbali": "Recommended, recited quietly; reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "fatiha",
+      "needs_review": true,
+      "title": "Al-Fatiha (Quran 1:1-7)",
+      "posture": "standing",
+      "what_to_say_arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَٰنِ الرَّحِيمِ\nمَٰلِكِ يَوْمِ الدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+      "transliteration": "Bismi Allahi ar-rahmani ar-rahim. Al-hamdu lillahi rabbi al-'alamin. Ar-rahmani ar-rahim. Maliki yawmi ad-din. Iyyaka na'budu wa iyyaka nasta'in. Ihdina as-sirat al-mustaqim. Sirat alladhina an'amta 'alayhim, ghayri al-maghdubi 'alayhim wa la ad-dallin.",
+      "english": "Recite Al-Fatiha after the opening takbir and the opening supplication. Imams recite it aloud in the loud prayers, and you listen. In the quiet prayers you recite it quietly.",
+      "agreed": [
+        "Al-Fatiha is an essential part of salah and is recited in the standing of the first rakat in all four schools.",
+        "The imam recites aloud in Fajr, Maghrib and Isha (first two rakats), and in Friday prayer; he recites quietly in Dhuhr and Asr."
+      ],
+      "differences": [
+        {
+          "point": "Bismillah inside Al-Fatiha",
+          "hanafi": "Recited quietly, not counted as a verse of Al-Fatiha; reviewer to confirm",
+          "maliki": "Not recited in obligatory prayer in the common view; reviewer to confirm",
+          "shafii": "Counted as the first verse; recited aloud in the loud prayers",
+          "hanbali": "Counted as a verse of Al-Fatiha; reviewer to confirm how it is recited in loud prayers"
+        },
+        {
+          "point": "Saying Ameen after Al-Fatiha",
+          "hanafi": "Said quietly by imam and follower; reviewer to confirm",
+          "maliki": "Said quietly by imam and follower; reviewer to confirm",
+          "shafii": "The imam says it aloud in the loud prayers and the follower says it too",
+          "hanbali": "Said aloud in the loud prayers; reviewer to confirm"
+        },
+        {
+          "point": "Reciting Al-Fatiha behind an imam",
+          "hanafi": "The follower does not recite Al-Fatiha behind the imam in loud prayers; reviewer to confirm for quiet prayers",
+          "maliki": "The follower does not recite behind the imam in the common view; reviewer to confirm",
+          "shafii": "The follower recites Al-Fatiha in every rakat, quietly in the loud prayers",
+          "hanbali": "The follower recites Al-Fatiha in quiet prayers; the loud-prayer view differs; reviewer to confirm"
+        },
+        {
+          "point": "Al-Fatiha in the third and fourth rakats",
+          "hanafi": "Al-Fatiha or silent tasbih is enough; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Al-Fatiha is recited in every rakat",
+          "hanbali": "Al-Fatiha is recited in every rakat"
+        }
+      ]
+    },
+    {
+      "id": "surah",
+      "needs_review": true,
+      "title": "A short surah after Al-Fatiha",
+      "posture": "standing",
+      "what_to_say_arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+      "transliteration": "Qul huwa Allahu ahad. Allahu as-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.",
+      "english": "After Al-Fatiha, recite a short surah. Al-Ikhlas (112) is shown here as an example; the surahs for learning are in short_surahs_to_learn. Learn one and recite it in the first two rakats.",
+      "agreed": [
+        "Reciting a surah or verses after Al-Fatiha is the practice in the first two rakats of obligatory prayer in all four schools."
+      ],
+      "differences": [
+        {
+          "point": "Status of reciting a surah after Al-Fatiha in the first two rakats",
+          "hanafi": "Required in the first two rakats; reviewer to confirm",
+          "maliki": "Sunnah in the first two rakats; reviewer to confirm",
+          "shafii": "Sunnah in the first two rakats; reviewer to confirm",
+          "hanbali": "Sunnah in the first two rakats; reviewer to confirm"
+        },
+        {
+          "point": "Surah in the third and fourth rakats",
+          "hanafi": "Not required; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "ruku",
+      "needs_review": true,
+      "title": "Ruku (bowing)",
+      "posture": "ruku",
+      "what_to_say_arabic": "اللَّهُ أَكْبَرُ\nسُبْحَانَ رَبِّيَ الْعَظِيمِ",
+      "transliteration": "Allahu akbar. Subhana rabbiya al-'azim.",
+      "english": "Say Allahu akbar as you go down. Bow with your back flat and your head level with it, your hands on your knees, and be still for a moment while you say the tasbih.",
+      "agreed": [
+        "Bowing (ruku) is an essential part of salah in all four schools.",
+        "The back is kept straight and level, and the hands are placed on the knees.",
+        "Stillness in the bow is part of the prayer."
+      ],
+      "differences": [
+        {
+          "point": "Status of the tasbih in ruku",
+          "hanafi": "Reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Recommended; reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "rising",
+      "needs_review": true,
+      "title": "Rising from ruku",
+      "posture": "standing",
+      "what_to_say_arabic": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ\nرَبَّنَا وَلَكَ الْحَمْدُ",
+      "transliteration": "Sami'a Allahu liman hamidah. Rabbana wa laka al-hamd.",
+      "english": "Stand up straight from the bow and say 'Sami'a Allahu liman hamidah'. Once you are standing straight and still, say 'Rabbana wa laka al-hamd'.",
+      "agreed": [
+        "Rise to standing and be still before going down into sujood.",
+        "The words 'Sami'a Allahu liman hamidah' and 'Rabbana wa laka al-hamd' are recited as part of rising (recommended in all four schools)."
+      ],
+      "differences": [
+        {
+          "point": "Who says which words on rising",
+          "hanafi": "Reviewer to confirm for imam and follower",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "qunut",
+      "needs_review": true,
+      "optional": true,
+      "title": "Qunut (supplication while standing)",
+      "posture": "standing",
+      "what_to_say_arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+      "transliteration": "Allahumma ihdini fiman hadayt, wa 'afini fiman 'afayt, wa tawallani fiman tawallayt, wa barik li fima a'tayt, wa qini sharra ma qadayt, fa innaka taqdi wa la yuqda 'alayk, wa innahu la yadhillu man walayt, wa la ya'izzu man 'adayt, tabarakta rabbana wa ta'alayt.",
+      "english": "One common wording of the qunut, taught by Hasan ibn Ali (may Allah be pleased with them both). Only some schools recite it, and only in certain prayers (see the differences). It is not part of every prayer.",
+      "agreed": [
+        "The qunut is a supplication, not a required part of the prayer in any school's common view; its place and use differ."
+      ],
+      "differences": [
+        {
+          "point": "Qunut in Fajr",
+          "hanafi": "Not regular in Fajr; read in times of calamity; reviewer to confirm",
+          "maliki": "Recited in Fajr in the common view; reviewer to confirm where",
+          "shafii": "Recommended in Fajr, after rising from the second rakat's ruku; reviewer to confirm",
+          "hanbali": "Not regular in Fajr; read in times of calamity; reviewer to confirm"
+        },
+        {
+          "point": "Qunut in Witr",
+          "hanafi": "Required in Witr in the common view; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Recommended in Witr; reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "sujood",
+      "needs_review": true,
+      "title": "Sujood (prostration)",
+      "posture": "sujood",
+      "what_to_say_arabic": "اللَّهُ أَكْبَرُ\nسُبْحَانَ رَبِّيَ الْأَعْلَىٰ",
+      "transliteration": "Allahu akbar. Subhana rabbiya al-a'la.",
+      "english": "Say Allahu akbar and go down. Place your hands on the ground by your shoulders, then the knees, then forehead and nose, with the toes on the ground. Keep the forehead on the ground and say the tasbih. Sujood is done twice in every rakat.",
+      "agreed": [
+        "The forehead touches the ground in sujood; this is essential in all four schools.",
+        "Sujood is done twice in each rakat.",
+        "Sujood is performed with stillness, and the tasbih is recited (recommended in all four schools)."
+      ],
+      "differences": [
+        {
+          "point": "Order of hands, knees and forehead when going down",
+          "hanafi": "Hands before knees; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Knees before hands; reviewer to confirm"
+        },
+        {
+          "point": "Nose touching the ground",
+          "hanafi": "Reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Required with the forehead; reviewer to confirm"
+        },
+        {
+          "point": "Position of the hands in sujood",
+          "hanafi": "Level with the shoulders, fingers together facing the qibla; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Level with the shoulders; reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "sitting",
+      "needs_review": true,
+      "title": "Sitting between the two prostrations",
+      "posture": "sitting",
+      "what_to_say_arabic": "رَبِّ اغْفِرْ لِي",
+      "transliteration": "Rabbi ighfir li.",
+      "english": "Say Allahu akbar and rise to sit up between the two prostrations. Sit still for a moment and say 'Rabbi ighfir li'. Then go down into the second prostration.",
+      "agreed": [
+        "Sit between the two prostrations of each rakat.",
+        "Saying 'Rabbi ighfir li' is recommended."
+      ],
+      "differences": [
+        {
+          "point": "Jalsat al-istirahah (brief sitting before standing up for the next rakat)",
+          "hanafi": "Not a sunnah; rise straight from the second prostration; reviewer to confirm",
+          "maliki": "Not in the common view; reviewer to confirm",
+          "shafii": "Recommended (sunnah); reviewer to confirm",
+          "hanbali": "Recommended, especially if needed for balance; reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "tashahhud",
+      "needs_review": true,
+      "title": "Tashahhud (testimony, while seated)",
+      "posture": "sitting",
+      "what_to_say_arabic": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+      "transliteration": "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alayka ayyuha an-nabiyyu wa rahmatu Allahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibad Allahi as-salihin. Ash-hadu an la ilaha illa Allah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.",
+      "english": "Sit and recite the tashahhud. In a three- or four-rakat prayer it is said after the second rakat (first sitting) and again at the end (final sitting). In a two-rakat prayer it is said only at the end.",
+      "agreed": [
+        "The tashahhud is recited in the final sitting; this is required in all four schools.",
+        "The tashahhud is the testimony of faith (shahada) and greeting to the Prophet, peace be upon him."
+      ],
+      "differences": [
+        {
+          "point": "Status of the first sitting's tashahhud",
+          "hanafi": "Required (wajib); reviewer to confirm",
+          "maliki": "Sunnah; reviewer to confirm",
+          "shafii": "Sunnah; reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        },
+        {
+          "point": "Sitting position in the final tashahhud",
+          "hanafi": "Reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Tawarruk (left leg under, right foot upright) in the final sitting, and iftirash (left foot under, right foot upright) in the first; reviewer to confirm",
+          "hanbali": "Tawarruk in the final sitting; reviewer to confirm"
+        },
+        {
+          "point": "Index finger during the testimony",
+          "hanafi": "Reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Index finger raised toward the qibla at the testimony; reviewer to confirm the details",
+          "hanbali": "Index finger raised at the testimony; reviewer to confirm the details"
+        }
+      ]
+    },
+    {
+      "id": "salawat",
+      "needs_review": true,
+      "title": "Salawat on the Prophet (final sitting only)",
+      "posture": "sitting",
+      "what_to_say_arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      "transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka hamidun majid. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka hamidun majid.",
+      "english": "After the tashahhud in the final sitting, send blessings on the Prophet, peace be upon him, in the form taught by the Prophet's companions (the Ibrahimiyya).",
+      "agreed": [
+        "The salawat on the Prophet is said in the final sitting, after the tashahhud."
+      ],
+      "differences": [
+        {
+          "point": "Status of the salawat in the final sitting",
+          "hanafi": "Sunnah; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Obligatory; reviewer to confirm",
+          "hanbali": "Obligatory; reviewer to confirm"
+        }
+      ]
+    },
+    {
+      "id": "salam",
+      "needs_review": true,
+      "title": "Salam (ending the prayer)",
+      "posture": "sitting",
+      "what_to_say_arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+      "transliteration": "As-salamu 'alaykum wa rahmatu Allah.",
+      "english": "Turn your head to the right and say the salam, then turn to the left and say it again. Both are customary; the number and the required turn differ by school.",
+      "agreed": [
+        "The prayer is ended with the salam, turning the head to the right.",
+        "The salam is said with the words 'As-salamu alaykum'."
+      ],
+      "differences": [
+        {
+          "point": "Number of salams and which is required",
+          "hanafi": "The right salam is required; the second is recommended; reviewer to confirm",
+          "maliki": "One salam; reviewer to confirm",
+          "shafii": "Two salams; reviewer to confirm which is required",
+          "hanbali": "Two salams are common; reviewer to confirm"
+        }
+      ]
+    }
+  ],
+
+  "short_surahs_to_learn": [
+    {
+      "name": "Al-Fatiha",
+      "reference": "1:1-7",
+      "verses": 7,
+      "needs_review": true,
+      "note": "Recited in every rakat, as shown in the steps."
+    },
+    {
+      "name": "Al-Ikhlas",
+      "reference": "112:1-4",
+      "verses": 4,
+      "needs_review": true,
+      "note": "Short and used often in the prayer."
+    },
+    {
+      "name": "Al-Falaq",
+      "reference": "113:1-5",
+      "verses": 5,
+      "needs_review": true,
+      "note": "Read with An-Nas as the 'protection' surahs."
+    },
+    {
+      "name": "An-Nas",
+      "reference": "114:1-6",
+      "verses": 6,
+      "needs_review": true,
+      "note": "Read with Al-Falaq."
+    },
+    {
+      "name": "Al-Kawthar",
+      "reference": "108:1-3",
+      "verses": 3,
+      "needs_review": true,
+      "note": "The shortest surah with three verses; good for beginners."
+    },
+    {
+      "name": "Al-Asr",
+      "reference": "103:1-3",
+      "verses": 3,
+      "needs_review": true,
+      "note": "Short and commonly taught first."
+    },
+    {
+      "name": "Al-Kafirun",
+      "reference": "109:1-6",
+      "verses": 6,
+      "needs_review": true,
+      "note": "Often read in the Sunnah prayers."
+    },
+    {
+      "name": "An-Nasr",
+      "reference": "110:1-3",
+      "verses": 3,
+      "needs_review": true,
+      "note": "Short and easy to memorise."
+    }
+  ],
+
+  "common_mistakes": [
+    {
+      "needs_review": true,
+      "mistake": "Rushing the bow, the rising and the prostration.",
+      "fix": "Pause until the body is still in each position. Stillness is part of a valid prayer."
+    },
+    {
+      "needs_review": true,
+      "mistake": "Lifting the head from the prostration before the forehead has settled.",
+      "fix": "Say the tasbih slowly, then rise."
+    },
+    {
+      "needs_review": true,
+      "mistake": "Losing count of the rakats.",
+      "fix": "Use the pray-along sequence, or count with the fingers on each sitting."
+    },
+    {
+      "needs_review": true,
+      "mistake": "Reciting the Quran from a phone or looking down at the text in prayer.",
+      "fix": "Learn the short surahs by heart before the prayer; looking at a text is not part of the usual practice."
+    },
+    {
+      "needs_review": true,
+      "mistake": "Praying with the awrah uncovered or in a dirty place.",
+      "fix": "Check the clothes and place before starting (see prerequisites)."
+    },
+    {
+      "needs_review": true,
+      "mistake": "Turning the body away from the qibla during the prayer.",
+      "fix": "Keep the feet and chest facing the qibla. Check the direction once in a new room."
+    },
+    {
+      "needs_review": true,
+      "mistake": "Fidgeting, looking around, or talking.",
+      "fix": "Keep the gaze at the place of prostration and stay still and focused."
+    }
+  ],
+
+  "make_up_missed_prayer": {
+    "needs_review": true,
+    "rule": "A prayer missed by forgetting or sleeping is made up as soon as you remember it. Hadith: 'Whoever forgets a prayer, let him pray it when he remembers it.' Reported in Sahih al-Bukhari and Sahih Muslim (from Anas ibn Malik); reviewer to confirm the exact citation and number.",
+    "how": "Pray the missed prayer with the same number of rakats as the time it belongs to. It is not prayed with a different number of rakats because of the time you pray it.",
+    "agreed": [
+      "A missed prayer is made up when remembered, and must not be deliberately delayed.",
+      "The missed prayer is prayed with the same number of rakats as the usual prayer."
+    ],
+    "differences": [
+      {
+        "point": "Order of several missed prayers",
+        "hanafi": "Order required for a few prayers; reviewer to confirm the number",
+        "maliki": "Reviewer to confirm",
+        "shafii": "Order recommended; reviewer to confirm",
+        "hanbali": "Reviewer to confirm"
+      }
+    ],
+    "note_for_the_app": "The fasting and prayer make-up lists are kept on the phone and can be paused in private."
+  },
+
+  "jumuah": {
+    "needs_review": true,
+    "when": "Friday, in the time of Dhuhr. The prayer is preceded by a khutbah (sermon) and is two rakats.",
+    "who": "Adult men are required to attend in the common view. Women may attend and it is accepted for them; reviewer to confirm.",
+    "steps": [
+      "Attend the khutbah and listen quietly.",
+      "Pray the two rakats of Jumu'ah in congregation, following the imam.",
+      "Those who cannot attend pray Dhuhr at home."
+    ],
+    "differences": [
+      {
+        "point": "Minimum number needed for a valid Jumu'ah",
+        "hanafi": "Reviewer to confirm",
+        "maliki": "Reviewer to confirm",
+        "shafii": "Reviewer to confirm",
+        "hanbali": "Reviewer to confirm"
+      },
+      {
+        "point": "Whether the khutbah must be delivered in Arabic",
+        "hanafi": "Reviewer to confirm",
+        "maliki": "Reviewer to confirm",
+        "shafii": "Reviewer to confirm",
+        "hanbali": "Reviewer to confirm"
+      }
+    ]
+  },
+
+  "travel_and_ill": {
+    "needs_review": true,
+    "travel": {
+      "shortening": "Four-rakat prayers (Dhuhr, Asr, Isha) may be shortened to two rakats while travelling. Agreed in principle by all four schools.",
+      "combining": "Dhuhr with Asr, and Maghrib with Isha, may be combined while travelling. Conditions differ by school.",
+      "distance": "The distance that counts as travel differs by school; reviewer to confirm the figures and their sources.",
+      "differences": [
+        {
+          "point": "Shortening the prayer while travelling",
+          "hanafi": "Required while on journey; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        },
+        {
+          "point": "Combining prayers while travelling",
+          "hanafi": "Combining is not general outside Arafat and Muzdalifah in the common view; reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        }
+      ]
+    },
+    "ill": {
+      "standing": "Pray standing if you can. If you cannot, pray sitting. If you cannot sit, lie on the right side facing the qibla, and use the eyes or heart to indicate the bowing and prostration.",
+      "wudu": "If water would harm you, make tayammum (dry ablution) with clean earth, as taught by your school. Reviewer to confirm the steps.",
+      "differences": [
+        {
+          "point": "Praying lying down when the body cannot move",
+          "hanafi": "Reviewer to confirm",
+          "maliki": "Reviewer to confirm",
+          "shafii": "Reviewer to confirm",
+          "hanbali": "Reviewer to confirm"
+        }
+      ]
+    }
+  },
+
+  "pray_along_sequence": [
+    {
+      "prayer": "Fajr",
+      "needs_review": true,
+      "rakats": 2,
+      "sequence": [
+        {"step_id": "intention"},
+        {"step_id": "takbir"},
+        {
+          "loop": "rakat",
+          "count": 2,
+          "steps": ["fatiha", "surah", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "first_rakat_only": ["standing_opening"],
+          "second_rakat_only": ["qunut"],
+          "note": "The qunut is optional and school-dependent; see its differences."
+        },
+        {"step_id": "tashahhud", "note": "final sitting"},
+        {"step_id": "salawat"},
+        {"step_id": "salam"}
+      ]
+    },
+    {
+      "prayer": "Dhuhr",
+      "needs_review": true,
+      "rakats": 4,
+      "sequence": [
+        {"step_id": "intention"},
+        {"step_id": "takbir"},
+        {
+          "loop": "rakat",
+          "count": 2,
+          "steps": ["fatiha", "surah", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "first_rakat_only": ["standing_opening"]
+        },
+        {"step_id": "tashahhud", "note": "first sitting, after the second rakat"},
+        {
+          "loop": "rakat",
+          "from_rakat": 3,
+          "count": 2,
+          "steps": ["fatiha", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "note": "No surah in the third and fourth rakats; school-dependent (see the surah differences)."
+        },
+        {"step_id": "tashahhud", "note": "final sitting"},
+        {"step_id": "salawat"},
+        {"step_id": "salam"}
+      ]
+    },
+    {
+      "prayer": "Asr",
+      "needs_review": true,
+      "rakats": 4,
+      "sequence": [
+        {"step_id": "intention"},
+        {"step_id": "takbir"},
+        {
+          "loop": "rakat",
+          "count": 2,
+          "steps": ["fatiha", "surah", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "first_rakat_only": ["standing_opening"]
+        },
+        {"step_id": "tashahhud", "note": "first sitting, after the second rakat"},
+        {
+          "loop": "rakat",
+          "from_rakat": 3,
+          "count": 2,
+          "steps": ["fatiha", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "note": "No surah in the third and fourth rakats; school-dependent."
+        },
+        {"step_id": "tashahhud", "note": "final sitting"},
+        {"step_id": "salawat"},
+        {"step_id": "salam"}
+      ]
+    },
+    {
+      "prayer": "Maghrib",
+      "needs_review": true,
+      "rakats": 3,
+      "sequence": [
+        {"step_id": "intention"},
+        {"step_id": "takbir"},
+        {
+          "loop": "rakat",
+          "count": 2,
+          "steps": ["fatiha", "surah", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "first_rakat_only": ["standing_opening"]
+        },
+        {"step_id": "tashahhud", "note": "first sitting, after the second rakat"},
+        {
+          "loop": "rakat",
+          "from_rakat": 3,
+          "count": 1,
+          "steps": ["fatiha", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "note": "No surah in the third rakat; school-dependent."
+        },
+        {"step_id": "tashahhud", "note": "final sitting"},
+        {"step_id": "salawat"},
+        {"step_id": "salam"}
+      ]
+    },
+    {
+      "prayer": "Isha",
+      "needs_review": true,
+      "rakats": 4,
+      "sequence": [
+        {"step_id": "intention"},
+        {"step_id": "takbir"},
+        {
+          "loop": "rakat",
+          "count": 2,
+          "steps": ["fatiha", "surah", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "first_rakat_only": ["standing_opening"]
+        },
+        {"step_id": "tashahhud", "note": "first sitting, after the second rakat"},
+        {
+          "loop": "rakat",
+          "from_rakat": 3,
+          "count": 2,
+          "steps": ["fatiha", "ruku", "rising", "sujood", "sitting", "sujood"],
+          "note": "No surah in the third and fourth rakats; school-dependent."
+        },
+        {"step_id": "tashahhud", "note": "final sitting"},
+        {"step_id": "salawat"},
+        {"step_id": "salam"}
+      ]
+    }
+  ]
+}

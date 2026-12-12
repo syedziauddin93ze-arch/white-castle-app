@@ -1,0 +1,803 @@
+{
+  "meta": {
+    "title": "The 99 Names of Allah",
+    "numbering": "The numbered order follows the list traditionally associated with the hadith of Abu Hurairah (Tirmidhi version). This numbering is a scholarly convention; the exact list and its order vary between scholars and printed editions.",
+    "english_wording": "English meanings are short paraphrases written for this file, not quotations from any published list.",
+    "needs_review": true,
+    "count": 99
+  },
+  "names": [
+    {
+      "number": 1,
+      "arabic": "الرَّحْمَنُ",
+      "transliteration": "Ar-Rahman",
+      "english": "The Entirely Merciful, whose mercy reaches all creation in this world.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 2,
+      "arabic": "الرَّحِيمُ",
+      "transliteration": "Ar-Raheem",
+      "english": "The Ever-Compassionate, who bestows lasting mercy on the believers.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 3,
+      "arabic": "الْمَلِكُ",
+      "transliteration": "Al-Malik",
+      "english": "The Sovereign who owns and rules all things.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 4,
+      "arabic": "الْقُدُّوسُ",
+      "transliteration": "Al-Quddus",
+      "english": "The Utterly Pure, free from every flaw.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 5,
+      "arabic": "السَّلَامُ",
+      "transliteration": "As-Salam",
+      "english": "The Source of peace and freedom from harm.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 6,
+      "arabic": "الْمُؤْمِنُ",
+      "transliteration": "Al-Mu'min",
+      "english": "The Giver of security, who confirms His promise and truth.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 7,
+      "arabic": "الْمُهَيْمِنُ",
+      "transliteration": "Al-Muhaymin",
+      "english": "The Guardian who watches over and preserves all things.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 8,
+      "arabic": "الْعَزِيزُ",
+      "transliteration": "Al-Aziz",
+      "english": "The Mighty, whose power is never overcome.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 9,
+      "arabic": "الْجَبَّارُ",
+      "transliteration": "Al-Jabbar",
+      "english": "The Compeller who restores and mends what is broken.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 10,
+      "arabic": "الْمُتَكَبِّرُ",
+      "transliteration": "Al-Mutakabbir",
+      "english": "The Supremely Great, deserving of all greatness.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 11,
+      "arabic": "الْخَالِقُ",
+      "transliteration": "Al-Khaliq",
+      "english": "The Creator who brings things into being.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 12,
+      "arabic": "الْبَارِئُ",
+      "transliteration": "Al-Bari'",
+      "english": "The Originator who shapes creation without fault.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 13,
+      "arabic": "الْمُصَوِّرُ",
+      "transliteration": "Al-Musawwir",
+      "english": "The Fashioner who gives each thing its form.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 14,
+      "arabic": "الْغَفَّارُ",
+      "transliteration": "Al-Ghaffar",
+      "english": "The Constant Forgiver who covers sins again and again.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 15,
+      "arabic": "الْقَهَّارُ",
+      "transliteration": "Al-Qahhar",
+      "english": "The Subduer, before whom everything is overpowered.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 16,
+      "arabic": "الْوَهَّابُ",
+      "transliteration": "Al-Wahhab",
+      "english": "The Bestower of gifts freely, without return.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 17,
+      "arabic": "الرَّزَّاقُ",
+      "transliteration": "Ar-Razzaq",
+      "english": "The Provider of sustenance to every creature.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 18,
+      "arabic": "الْفَتَّاحُ",
+      "transliteration": "Al-Fattah",
+      "english": "The Opener who grants victory and opens what is closed.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 19,
+      "arabic": "الْعَلِيمُ",
+      "transliteration": "Al-Alim",
+      "english": "The All-Knowing.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 20,
+      "arabic": "الْقَابِضُ",
+      "transliteration": "Al-Qabid",
+      "english": "The One who withholds or restricts as He wills.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 21,
+      "arabic": "الْبَاسِطُ",
+      "transliteration": "Al-Basit",
+      "english": "The One who expands and grants abundance as He wills.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 22,
+      "arabic": "الْخَافِضُ",
+      "transliteration": "Al-Khafid",
+      "english": "The One who lowers whom He wills.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 23,
+      "arabic": "الرَّافِعُ",
+      "transliteration": "Ar-Rafi",
+      "english": "The One who raises whom He wills.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 24,
+      "arabic": "الْمُعِزُّ",
+      "transliteration": "Al-Mu'izz",
+      "english": "The Giver of honour.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 25,
+      "arabic": "الْمُذِلُّ",
+      "transliteration": "Al-Mudhill",
+      "english": "The One who humbles whom He wills.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 26,
+      "arabic": "السَّمِيعُ",
+      "transliteration": "As-Sami",
+      "english": "The All-Hearing.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 27,
+      "arabic": "الْبَصِيرُ",
+      "transliteration": "Al-Basir",
+      "english": "The All-Seeing.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 28,
+      "arabic": "الْحَكَمُ",
+      "transliteration": "Al-Hakam",
+      "english": "The Judge whose judgement is final.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 29,
+      "arabic": "الْعَدْلُ",
+      "transliteration": "Al-Adl",
+      "english": "The Perfectly Just.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 30,
+      "arabic": "اللَّطِيفُ",
+      "transliteration": "Al-Latif",
+      "english": "The Subtly Kind, who knows and cares for the finest details.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 31,
+      "arabic": "الْخَبِيرُ",
+      "transliteration": "Al-Khabir",
+      "english": "The All-Aware of inner realities.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 32,
+      "arabic": "الْحَلِيمُ",
+      "transliteration": "Al-Halim",
+      "english": "The Forbearing, who does not hasten punishment.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 33,
+      "arabic": "الْعَظِيمُ",
+      "transliteration": "Al-Azim",
+      "english": "The Magnificent, Great beyond measure.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 34,
+      "arabic": "الْغَفُورُ",
+      "transliteration": "Al-Ghafur",
+      "english": "The Oft-Forgiving.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 35,
+      "arabic": "الشَّكُورُ",
+      "transliteration": "Ash-Shakur",
+      "english": "The Appreciative, who rewards even small deeds generously.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 36,
+      "arabic": "الْعَلِيُّ",
+      "transliteration": "Al-Ali",
+      "english": "The Most High.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 37,
+      "arabic": "الْكَبِيرُ",
+      "transliteration": "Al-Kabir",
+      "english": "The Most Great.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 38,
+      "arabic": "الْحَفِيظُ",
+      "transliteration": "Al-Hafiz",
+      "english": "The Preserver who guards all things.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 39,
+      "arabic": "الْمُقِيتُ",
+      "transliteration": "Al-Muqit",
+      "english": "The Sustainer who provides for every creature.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 40,
+      "arabic": "الْحَسِيبُ",
+      "transliteration": "Al-Hasib",
+      "english": "The Reckoner who suffices and holds to account.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 41,
+      "arabic": "الْجَلِيلُ",
+      "transliteration": "Al-Jalil",
+      "english": "The Majestic.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 42,
+      "arabic": "الْكَرِيمُ",
+      "transliteration": "Al-Karim",
+      "english": "The Generous, Bountiful.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 43,
+      "arabic": "الرَّقِيبُ",
+      "transliteration": "Ar-Raqib",
+      "english": "The Watchful, who observes everything.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 44,
+      "arabic": "الْمُجِيبُ",
+      "transliteration": "Al-Mujib",
+      "english": "The Responder who answers prayers.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 45,
+      "arabic": "الْوَاسِعُ",
+      "transliteration": "Al-Wasi",
+      "english": "The All-Encompassing in knowledge and bounty.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 46,
+      "arabic": "الْحَكِيمُ",
+      "transliteration": "Al-Hakim",
+      "english": "The Wise.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 47,
+      "arabic": "الْوَدُودُ",
+      "transliteration": "Al-Wadud",
+      "english": "The Loving, who loves the righteous.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 48,
+      "arabic": "الْمَجِيدُ",
+      "transliteration": "Al-Majid",
+      "english": "The Glorious.",
+      "note": "Some lists also include Al-Majid as #65 with a different spelling.",
+      "needs_review": true
+    },
+    {
+      "number": 49,
+      "arabic": "الْبَاعِثُ",
+      "transliteration": "Al-Ba'ith",
+      "english": "The Resurrector who raises the dead.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 50,
+      "arabic": "الشَّهِيدُ",
+      "transliteration": "Ash-Shahid",
+      "english": "The Witness to all things.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 51,
+      "arabic": "الْحَقُّ",
+      "transliteration": "Al-Haqq",
+      "english": "The Truth, whose existence is certain.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 52,
+      "arabic": "الْوَكِيلُ",
+      "transliteration": "Al-Wakil",
+      "english": "The Trustee in whom affairs are entrusted.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 53,
+      "arabic": "الْقَوِيُّ",
+      "transliteration": "Al-Qawi",
+      "english": "The All-Strong.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 54,
+      "arabic": "الْمَتِينُ",
+      "transliteration": "Al-Matin",
+      "english": "The Firm, whose strength never fails.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 55,
+      "arabic": "الْوَلِيُّ",
+      "transliteration": "Al-Wali",
+      "english": "The Protector and Ally of the believers.",
+      "note": "Appears twice in some lists (here and #77).",
+      "needs_review": true
+    },
+    {
+      "number": 56,
+      "arabic": "الْحَمِيدُ",
+      "transliteration": "Al-Hamid",
+      "english": "The Praiseworthy.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 57,
+      "arabic": "الْمُحْصِي",
+      "transliteration": "Al-Muhsi",
+      "english": "The One who counts and records everything.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 58,
+      "arabic": "الْمُبْدِئُ",
+      "transliteration": "Al-Mubdi",
+      "english": "The Initiator who begins creation.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 59,
+      "arabic": "الْمُعِيدُ",
+      "transliteration": "Al-Mu'id",
+      "english": "The Restorer who returns creation.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 60,
+      "arabic": "الْمُحْيِي",
+      "transliteration": "Al-Muhyi",
+      "english": "The Giver of life.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 61,
+      "arabic": "الْمُمِيتُ",
+      "transliteration": "Al-Mumit",
+      "english": "The Giver of death.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 62,
+      "arabic": "الْحَيُّ",
+      "transliteration": "Al-Hayy",
+      "english": "The Ever-Living.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 63,
+      "arabic": "الْقَيُّومُ",
+      "transliteration": "Al-Qayyum",
+      "english": "The Self-Subsisting Sustainer of all.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 64,
+      "arabic": "الْوَاجِدُ",
+      "transliteration": "Al-Wajid",
+      "english": "The Finder, who lacks nothing.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 65,
+      "arabic": "الْمَاجِدُ",
+      "transliteration": "Al-Majid",
+      "english": "The Most Glorious in nobility.",
+      "note": "Variant spelling of #48, as listed in some traditions.",
+      "needs_review": true
+    },
+    {
+      "number": 66,
+      "arabic": "الْوَاحِدُ",
+      "transliteration": "Al-Wahid",
+      "english": "The One, without partner.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 67,
+      "arabic": "الْأَحَدُ",
+      "transliteration": "Al-Ahad",
+      "english": "The Unique, indivisible in essence.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 68,
+      "arabic": "الصَّمَدُ",
+      "transliteration": "As-Samad",
+      "english": "The Eternal Refuge to whom all turn in need.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 69,
+      "arabic": "الْقَادِرُ",
+      "transliteration": "Al-Qadir",
+      "english": "The All-Powerful.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 70,
+      "arabic": "الْمُقْتَدِرُ",
+      "transliteration": "Al-Muqtadir",
+      "english": "The Possessor of complete ability.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 71,
+      "arabic": "الْمُقَدِّمُ",
+      "transliteration": "Al-Muqaddim",
+      "english": "The One who advances whom He wills.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 72,
+      "arabic": "الْمُؤَخِّرُ",
+      "transliteration": "Al-Mu'akhkhir",
+      "english": "The One who delays whom He wills.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 73,
+      "arabic": "الْأَوَّلُ",
+      "transliteration": "Al-Awwal",
+      "english": "The First, before all things.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 74,
+      "arabic": "الْآخِرُ",
+      "transliteration": "Al-Akhir",
+      "english": "The Last, after all things.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 75,
+      "arabic": "الظَّاهِرُ",
+      "transliteration": "Az-Zahir",
+      "english": "The Manifest, evident through His signs.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 76,
+      "arabic": "الْبَاطِنُ",
+      "transliteration": "Al-Batin",
+      "english": "The Hidden, beyond perception.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 77,
+      "arabic": "الْوَالِي",
+      "transliteration": "Al-Wali",
+      "english": "The Governor and Master of all affairs.",
+      "note": "Listed separately from #55 in some traditions.",
+      "needs_review": true
+    },
+    {
+      "number": 78,
+      "arabic": "الْمُتَعَالِي",
+      "transliteration": "Al-Muta'ali",
+      "english": "The Exalted above all.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 79,
+      "arabic": "الْبَرُّ",
+      "transliteration": "Al-Barr",
+      "english": "The Benevolent, Good to His servants.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 80,
+      "arabic": "التَّوَّابُ",
+      "transliteration": "At-Tawwab",
+      "english": "The Accepter of repentance.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 81,
+      "arabic": "الْمُنْتَقِمُ",
+      "transliteration": "Al-Muntaqim",
+      "english": "The Avenger of wrongdoing.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 82,
+      "arabic": "الْعَفُوُّ",
+      "transliteration": "Al-Afuww",
+      "english": "The Pardoner who erases sins.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 83,
+      "arabic": "الرَّءُوفُ",
+      "transliteration": "Ar-Ra'uf",
+      "english": "The Compassionate, Most Kind.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 84,
+      "arabic": "مَالِكُ الْمُلْكِ",
+      "transliteration": "Malik al-Mulk",
+      "english": "The Owner of all sovereignty.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 85,
+      "arabic": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+      "transliteration": "Dhul-Jalali wal-Ikram",
+      "english": "Possessor of Majesty and Honour.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 86,
+      "arabic": "الْمُقْسِطُ",
+      "transliteration": "Al-Muqsit",
+      "english": "The Equitable, who gives everyone their due.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 87,
+      "arabic": "الْجَامِعُ",
+      "transliteration": "Al-Jami",
+      "english": "The Gatherer who brings all things together.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 88,
+      "arabic": "الْغَنِيُّ",
+      "transliteration": "Al-Ghani",
+      "english": "The Self-Sufficient, who needs nothing.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 89,
+      "arabic": "الْمُغْنِي",
+      "transliteration": "Al-Mughni",
+      "english": "The Enricher who makes others independent.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 90,
+      "arabic": "الْمَانِعُ",
+      "transliteration": "Al-Mani",
+      "english": "The Preventer who blocks harm.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 91,
+      "arabic": "الضَّارَّ",
+      "transliteration": "Ad-Darr",
+      "english": "The One who permits harm as a test.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 92,
+      "arabic": "النَّافِعُ",
+      "transliteration": "An-Nafi",
+      "english": "The Bestower of benefit.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 93,
+      "arabic": "النُّورُ",
+      "transliteration": "An-Nur",
+      "english": "The Light that guides and illuminates.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 94,
+      "arabic": "الْهَادِي",
+      "transliteration": "Al-Hadi",
+      "english": "The Guide.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 95,
+      "arabic": "الْبَدِيعُ",
+      "transliteration": "Al-Badi",
+      "english": "The Incomparable Originator.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 96,
+      "arabic": "الْبَاقِي",
+      "transliteration": "Al-Baqi",
+      "english": "The Everlasting.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 97,
+      "arabic": "الْوَارِثُ",
+      "transliteration": "Al-Warith",
+      "english": "The Inheritor after all else has passed away.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 98,
+      "arabic": "الرَّشِيدُ",
+      "transliteration": "Ar-Rashid",
+      "english": "The Guide to right conduct and wise outcomes.",
+      "note": null,
+      "needs_review": true
+    },
+    {
+      "number": 99,
+      "arabic": "الصَّبُورُ",
+      "transliteration": "As-Sabur",
+      "english": "The Patient, who delays punishment.",
+      "note": null,
+      "needs_review": true
+    }
+  ]
+}

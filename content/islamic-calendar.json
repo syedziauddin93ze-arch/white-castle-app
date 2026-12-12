@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "title": "Islamic (Hijri) Calendar Reference",
+    "needs_review": true,
+    "note": "Hijri dates depend on moon sighting and on the calendar setting a user or community follows, so the actual day may differ by one day from the dates listed here. Use the local moon-sighting announcement or your chosen Hijri setting.",
+    "event_hijri_days_are": "Dates are Hijri day and month numbers as traditionally observed, not Gregorian dates."
+  },
+  "months": [
+    {
+      "number": 1,
+      "arabic": "مُحَرَّم",
+      "transliteration": "Muharram",
+      "english": "First month; one of the four sacred months.",
+      "sacred": true
+    },
+    {
+      "number": 2,
+      "arabic": "صَفَر",
+      "transliteration": "Safar",
+      "english": "Second month.",
+      "sacred": false
+    },
+    {
+      "number": 3,
+      "arabic": "رَبِيع الْأَوَّل",
+      "transliteration": "Rabi al-Awwal",
+      "english": "Third month.",
+      "sacred": false
+    },
+    {
+      "number": 4,
+      "arabic": "رَبِيع الْآخِر",
+      "transliteration": "Rabi al-Thani (Rabi al-Akhir)",
+      "english": "Fourth month.",
+      "sacred": false
+    },
+    {
+      "number": 5,
+      "arabic": "جُمَادَى الْأُولَى",
+      "transliteration": "Jumada al-Ula",
+      "english": "Fifth month.",
+      "sacred": false
+    },
+    {
+      "number": 6,
+      "arabic": "جُمَادَى الْآخِرَة",
+      "transliteration": "Jumada al-Akhirah",
+      "english": "Sixth month.",
+      "sacred": false
+    },
+    {
+      "number": 7,
+      "arabic": "رَجَب",
+      "transliteration": "Rajab",
+      "english": "Seventh month; one of the four sacred months.",
+      "sacred": true
+    },
+    {
+      "number": 8,
+      "arabic": "شَعْبَان",
+      "transliteration": "Sha'ban",
+      "english": "Eighth month, before Ramadan.",
+      "sacred": false
+    },
+    {
+      "number": 9,
+      "arabic": "رَمَضَان",
+      "transliteration": "Ramadan",
+      "english": "Ninth month; the month of fasting.",
+      "sacred": false
+    },
+    {
+      "number": 10,
+      "arabic": "شَوَّال",
+      "transliteration": "Shawwal",
+      "english": "Tenth month; Eid al-Fitr falls on its first day.",
+      "sacred": false
+    },
+    {
+      "number": 11,
+      "arabic": "ذُو الْقَعْدَة",
+      "transliteration": "Dhul-Qa'dah",
+      "english": "Eleventh month; one of the four sacred months.",
+      "sacred": true
+    },
+    {
+      "number": 12,
+      "arabic": "ذُو الْحِجَّة",
+      "transliteration": "Dhul-Hijjah",
+      "english": "Twelfth month; the Hajj and Eid al-Adha month; one of the four sacred months.",
+      "sacred": true
+    }
+  ],
+  "events": [
+    {
+      "id": "islamic-new-year",
+      "name": "Islamic New Year (1 Muharram)",
+      "hijri_month": 1,
+      "hijri_day": 1,
+      "description": "The first day of the Hijri year, marking the Prophet's migration to Madinah as the start of the calendar.",
+      "recommended_action": "Remember Allah, make dua, and reflect on the passing year. No specific ritual is required.",
+      "source": null,
+      "kind": "remembrance",
+      "needs_review": true
+    },
+    {
+      "id": "ashura",
+      "name": "Ashura (fasting on 9th and 10th Muharram)",
+      "hijri_month": 1,
+      "hijri_day": "9-10",
+      "description": "A day of fasting on the 10th of Muharram. Fasting the 9th alongside it is recommended to differ from the Jewish practice.",
+      "recommended_action": "Fast on the 10th, ideally with the 9th or 11th as well.",
+      "source": "Sahih Muslim (hadith of Abu Qatadah on fasting Ashura)",
+      "kind": "fast",
+      "needs_review": true
+    },
+    {
+      "id": "mawlid",
+      "name": "Mawlid al-Nabi (12 Rabi al-Awwal)",
+      "hijri_month": 3,
+      "hijri_day": 12,
+      "description": "The traditional date of the Prophet's birth, which many Muslims commemorate. Scholars differ on whether it should be observed.",
+      "recommended_action": "Informational only. Scholars differ on observing it; follow your local scholarly guidance.",
+      "source": null,
+      "kind": "remembrance",
+      "needs_review": true
+    },
+    {
+      "id": "isra-miraj",
+      "name": "Isra and Mi'raj (traditionally 27 Rajab)",
+      "hijri_month": 7,
+      "hijri_day": 27,
+      "description": "The traditional commemoration of the Prophet's night journey and ascension. The date is traditional, not certain, and scholars differ on observing it.",
+      "recommended_action": "Informational only. Scholars differ on observing it; follow your local scholarly guidance.",
+      "source": "Quran 17:1 (the Isra journey)",
+      "kind": "night",
+      "needs_review": true
+    },
+    {
+      "id": "mid-shaban",
+      "name": "Mid-Sha'ban (15 Sha'ban)",
+      "hijri_month": 8,
+      "hijri_day": 15,
+      "description": "A night that some Muslims observe with extra worship. Scholars differ, and the specific practices attached to it are not established by strong evidence.",
+      "recommended_action": "Informational only. Scholars differ; avoid making it obligatory or attaching unconfirmed rituals to it.",
+      "source": null,
+      "kind": "night",
+      "needs_review": true
+    },
+    {
+      "id": "ramadan-start",
+      "name": "Start of Ramadan (1 Ramadan)",
+      "hijri_month": 9,
+      "hijri_day": 1,
+      "description": "The month of fasting from dawn to sunset, obligatory for adult Muslims who are able.",
+      "recommended_action": "Begin fasting from dawn to sunset; increase recitation, charity and prayer.",
+      "source": "Quran 2:185",
+      "kind": "fast",
+      "needs_review": true
+    },
+    {
+      "id": "laylat-al-qadr",
+      "name": "Laylat al-Qadr (odd nights of the last ten of Ramadan)",
+      "hijri_month": 9,
+      "hijri_day": "21, 23, 25, 27, 29",
+      "description": "A night better than a thousand months, believed to fall on one of the odd nights of the last ten days of Ramadan.",
+      "recommended_action": "Seek it through extra worship and dua on the odd nights of the last ten days.",
+      "source": "Quran 97:1-5; Sahih al-Bukhari (seek it in the odd nights of the last ten)",
+      "kind": "night",
+      "needs_review": true
+    },
+    {
+      "id": "eid-al-fitr",
+      "name": "Eid al-Fitr (1 Shawwal)",
+      "hijri_month": 10,
+      "hijri_day": 1,
+      "description": "The festival marking the end of Ramadan.",
+      "recommended_action": "Pray the Eid prayer, give Zakat al-Fitr before the prayer, and celebrate. Fasting is forbidden on this day.",
+      "source": null,
+      "kind": "eid",
+      "needs_review": true
+    },
+    {
+      "id": "shawwal-six",
+      "name": "Six days of fasting in Shawwal (2-7 Shawwal)",
+      "hijri_month": 10,
+      "hijri_day": "2-7",
+      "description": "Voluntary fasting of six days in Shawwal, which is rewarded as a complement to the Ramadan fast.",
+      "recommended_action": "Optionally fast six days in Shawwal, consecutively or not.",
+      "source": "Sahih Muslim (hadith of Abu Ayyub on fasting Ramadan and six days of Shawwal)",
+      "kind": "fast",
+      "needs_review": true
+    },
+    {
+      "id": "first-ten-dhul-hijjah",
+      "name": "First ten days of Dhul-Hijjah (1-10)",
+      "hijri_month": 12,
+      "hijri_day": "1-10",
+      "description": "Days especially recommended for good deeds, dhikr, takbir, fasting and charity.",
+      "recommended_action": "Increase good deeds, dhikr and takbir; fasting on these days is recommended, except the day of Eid.",
+      "source": "Sahih al-Bukhari (hadith of Ibn Abbas on the first ten days of Dhul-Hijjah)",
+      "kind": "season",
+      "needs_review": true
+    },
+    {
+      "id": "arafah-fast",
+      "name": "Day of Arafah fast (9 Dhul-Hijjah)",
+      "hijri_month": 12,
+      "hijri_day": 9,
+      "description": "The day of standing at Arafah during Hajj. Fasting it is recommended for those not performing Hajj.",
+      "recommended_action": "Fast if not on Hajj; it is hoped to expiate the sins of the previous and coming year.",
+      "source": "Sahih Muslim (hadith of Abu Qatadah on fasting the day of Arafah)",
+      "kind": "fast",
+      "needs_review": true
+    },
+    {
+      "id": "eid-al-adha",
+      "name": "Eid al-Adha (10 Dhul-Hijjah)",
+      "hijri_month": 12,
+      "hijri_day": 10,
+      "description": "The festival of sacrifice, marking the end of the Hajj rites.",
+      "recommended_action": "Pray the Eid prayer and offer a sacrifice if able. Fasting is forbidden on this day.",
+      "source": "Quran 108:2",
+      "kind": "eid",
+      "needs_review": true
+    },
+    {
+      "id": "tashreeq",
+      "name": "Days of Tashreeq (11-13 Dhul-Hijjah)",
+      "hijri_month": 12,
+      "hijri_day": "11-13",
+      "description": "Days following Eid al-Adha, described as days of eating, drinking and remembrance of Allah. Fasting is not permitted on them.",
+      "recommended_action": "Eat, drink, and make takbir and dhikr. Do not fast (except for pilgrims who have not made an offering, by scholarly ruling).",
+      "source": "Sahih Muslim (hadith of Nubaysha al-Hudhali on the days of Tashreeq)",
+      "kind": "remembrance",
+      "needs_review": true
+    },
+    {
+      "id": "white-days",
+      "name": "White days (13, 14, 15 of each month)",
+      "hijri_month": null,
+      "hijri_day": "13-15",
+      "description": "Three days each lunar month recommended for voluntary fasting.",
+      "recommended_action": "Optionally fast these three days each month.",
+      "source": null,
+      "kind": "fast",
+      "needs_review": true
+    },
+    {
+      "id": "monday-thursday",
+      "name": "Monday and Thursday fasts (weekly)",
+      "hijri_month": null,
+      "hijri_day": null,
+      "description": "Voluntary fasts on Mondays and Thursdays of every week. Monday is described as the day of the Prophet's birth and his deeds being presented.",
+      "recommended_action": "Optionally fast on Mondays and Thursdays.",
+      "source": "Sahih Muslim (hadith of Abu Qatadah on fasting Monday)",
+      "kind": "fast",
+      "needs_review": true
+    },
+    {
+      "id": "friday",
+      "name": "Friday (weekly, Jumu'ah)",
+      "hijri_month": null,
+      "hijri_day": null,
+      "description": "The best day of the week, with the Friday congregational prayer. Scholars advise against singling out Friday alone for fasting.",
+      "recommended_action": "Attend Jumu'ah, recite Surat al-Kahf and send blessings on the Prophet. Avoid singling out Friday alone for fasting.",
+      "source": null,
+      "kind": "remembrance",
+      "needs_review": true
+    }
+  ]
+}

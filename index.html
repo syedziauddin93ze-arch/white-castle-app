@@ -3489,7 +3489,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
         tile: [{ m: M.splash }],
         wicker: [{ m: PM.wickerV }],
         hessian: [{ m: M.burlap }].concat(SACKM.map(function (m) { return { m: m }; })),
-        metal: [{ m: M.steel }, { m: PM.brassCap, tile: [.3, 1.2], tint: [1.75, 1.62, 1.4], rough: .9, metalness: 1, nscale: .35 }, { m: M.brass, tile: [.4, .4], tint: [1.0, .56, .1], rough: .85, metalness: 1, nscale: .3 }],
+        metal: [{ m: M.steel }, { m: PM.brassCap, tile: [.3, 1.2], tint: [2.0, 1.78, 1.35], rough: .75, metalness: .72, nscale: .35 }, { m: M.brass, tile: [.4, .4], tint: [1.0, .56, .1], rough: .85, metalness: 1, nscale: .3 }],
         metal2: [{ m: PM.metalV }]
       };
     }
@@ -4557,7 +4557,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       PM.matteV = new P.MeshLambertMaterial({ vertexColors: true, emissive: 0x120e08 });
       PM.sage = pbr({ map: M.cab.map, vertexColors: true, color: 0xFFFFFF, roughness: .6, metalness: 0 });
       PM.cork = pbr({ map: corkTex(), bumpMap: corkTex(1), bumpScale: 1.4, color: 0xFFFFFF, roughness: .95, metalness: 0 });
-      PM.brassCap = pbr({ vertexColors: true, color: 0xFFFFFF, metalness: .9, roughness: .42, envMapIntensity: 1.2 }); PM.brassCap.userData.env = 'metal';
+      PM.brassCap = pbr({ vertexColors: true, color: 0xFFFFFF, metalness: .9, roughness: .42, envMapIntensity: 1.2, emissive: 0x3a2608 }); PM.brassCap.userData.env = 'metal';
       PM.steelCap = pbr({ vertexColors: true, color: 0xFFFFFF, metalness: .85, roughness: .36, envMapIntensity: 1.1 }); PM.steelCap.userData.env = 'metal';
       PM.woodV = pbr({ map: M.woodLite.map, roughnessMap: M.woodLite.roughnessMap, bumpMap: M.woodLite.bumpMap, bumpScale: 2, vertexColors: true, roughness: .95, metalness: 0 });
       PM.butcher = pbr({ map: M.woodLite.map, roughnessMap: M.woodLite.roughnessMap, bumpMap: M.woodLite.bumpMap, bumpScale: 1, vertexColors: true, roughness: .8, metalness: 0 });
@@ -4813,7 +4813,7 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       left2: { W: 1.8, H: 2.9, x: -RH - REC, z: .55, ry: Math.PI / 2, top: 2.62, kind: 'left2', wall: 'left', c: .55 },
       right: { W: 1.9, H: 2.9, x: RH + REC, z: -1.75, ry: -Math.PI / 2, top: 2.62, kind: 'right', wall: 'right', c: -1.75 },
       right2: { W: 1.8, H: 2.9, x: RH + REC, z: .55, ry: -Math.PI / 2, top: 2.62, kind: 'right2', wall: 'right', c: .55 },
-      bayL: { W: 2.0, H: .1, x: 1.72, z: RH, ry: Math.PI, top: 0, kind: 'bay', noBuild: true, wall: 'front', c: 1.72, sack: 1 },   // sack alcove RIGHT of the door (the rice sacks)
+      bayL: { W: 1.9, H: .1, x: 1.95, z: RH, ry: Math.PI, top: 0, kind: 'bay', noBuild: true, wall: 'front', c: 1.95, sack: 1 },   // sack alcove RIGHT of the door (the rice sacks)
       bayR: { W: 1.15, H: .1, x: -1.55, z: RH, ry: Math.PI, top: 0, kind: 'bay', noBuild: true, wall: 'front', c: -1.55, sack: 1 },   // sack alcove LEFT of the door (sugar, salt, potatoes)
       prodU: { W: 1.5, H: 1, x: RH, z: .05, ry: -Math.PI / 2, top: 0, kind: 'prod', noBuild: true }   // frame of the produce drawers (counter in front of the right wall)
     };
@@ -5250,8 +5250,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var g = new THREE.Group(), A = new Acc(), L = u1 - u0, uc = (u0 + u1) / 2, y0 = .1, fh = CT - .045 - y0, n = Math.max(1, Math.round(L / .62)), bw = L / n, i, q;
       var BR = 0xCFA445, BLK = 0xE9D3AE, zf = CD - .012;
       g.position.set(px, 0, pz); g.rotation.y = ry; roomG.add(g);
-      A.box('butcher', L, .045, CD + REC, uc, CT - .0225, (CD - REC) / 2, 0, 0, 0, BLK);
-      A.add('butcher', G.cyl, uc + L / 2, CT - .0225, CD, 0, 0, Math.PI / 2, .0225, L, .0225, BLK);
+      A.box('stone', L, .045, CD + REC, uc, CT - .0225, (CD - REC) / 2, 0, 0, 0, 0xFFFFFF);
+      A.add('stone', G.cyl, uc + L / 2, CT - .0225, CD, 0, 0, Math.PI / 2, .0225, L, .0225, 0xFFFFFF);
       A.box('sage', L - .02, fh, CD - .07, uc, y0 + fh / 2, (CD - .07) / 2, 0, 0, 0, 0xB9C4B0);
       A.box('matteV', L - .04, y0, CD - .14, uc, y0 / 2, (CD - .14) / 2 + .04, 0, 0, 0, 0x2A241C);
       A.add('shadow', G.plane, uc, .006, CD + .12, -Math.PI / 2, 0, 0, L * 1.02, .5, 1);
@@ -5560,13 +5560,12 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
       var zn = zones.produce, bk = zn.bank;
       if (on) {
         var u = h.bx - PB.UOFF, y = h.kind === 'drawer' ? h.g.position.y : h.hy;
-        if (h.kind === 'door') { zn.bb = { u0: u - .34, u1: u + .34, y0: y - .36, y1: y + .36 }; zn.c.pit = -14; zn.c.fz = CD + .05; zn.c.fw = .9; zn.c.dmin = 1.3; } else { zn.bb = { u0: u - .34, u1: u + .34, y0: y - .2, y1: y + .14 }; zn.c.pit = -36; zn.c.fz = CD + .16; zn.c.fw = .82; zn.c.dmin = 1.0; }
+        if (h.kind === 'door') { zn.bb = { u0: u - .34, u1: u + .34, y0: y - .36, y1: y + .36 }; zn.c.pit = -14; zn.c.fz = CD + .05; zn.c.fw = .9; zn.c.dmin = 1.3; } else { zn.bb = { u0: u - .34, u1: u + .34, y0: y - .24, y1: y + .12 }; zn.c.pit = -44; zn.c.fz = CD + .14; zn.c.fw = .66; zn.c.dmin = .9; }
         zn.c.dmax = null; zn.c.vo = 0;
       } else { zn.bb = bk; zn.c.pit = -24; zn.c.fz = CD + .02; zn.c.fw = .8; zn.c.dmin = null; zn.c.dmax = 2.8; zn.c.vo = -.08; }
       if (Z.on && Z.gid === 'produce') T.zoomRefit();
     }
     T.drawerKey = function () { return PB.open; };
-    T.zdbg = function () { var zn = zones[Z.gid]; if (!zn) return null; var g = zGeom(zn); return { gid: Z.gid, bb: zn.bb, c: { pit: zn.c.pit, fw: zn.c.fw, fz: zn.c.fz, vo: zn.c.vo, dmin: zn.c.dmin }, open: PB.open, d: g.d, asp: g.asp, cv: Z.cv, zoom: Z.zoom }; };
     T.drawerOpen = function (key) {
       var h = hostByKey(key); if (!h) return;
       if (PB.open && PB.open !== key) { var o = hostByKey(PB.open); o.tgt = 0; o.t0 = performance.now(); o.from = o.k; }
@@ -5927,8 +5926,8 @@ Grapefruit;#F29A8A;1000;bin;uc-`;
     function buildHall() {
       var P = THREE, len = LEND - 2, cz = 2 + len / 2;
       function pl(w, h, mat, x, y, z, ry, rx, t) { return wplane(w, h, mat, x, y, z, ry, rx, t || 1, null, scene); }
-      pl(HALLW * 2, len, M.floor, 0, 0, cz, 0, -Math.PI / 2, 1);
-      pl(HALLW * 2, len, M.ceil, 0, HHT, cz, 0, Math.PI / 2, 2);
+      pl(HALLW * 2, LEND - RH, M.floor, 0, 0, (RH + LEND) / 2, 0, -Math.PI / 2, 1);   // starts where the room floor ends: two coplanar floors fought (flicker in front of the sack arches)
+      pl(HALLW * 2, LEND - RH, M.ceil, 0, HHT, (RH + LEND) / 2, 0, Math.PI / 2, 2);
       pl(len, HHT, M.wall, -HALLW, HHT / 2, cz, Math.PI / 2, 0, 1); pl(len, HHT, M.wall, HALLW, HHT / 2, cz, -Math.PI / 2, 0, 1); pl(HALLW * 2, HHT, M.wall, 0, HHT / 2, LEND, Math.PI, 0, 1);
       hallG.add(box(HALLW * 2 - .02, .11, .06, M.wood, 0, .055, LEND - .03)); hallG.add(box(.06, .11, len, M.wood, -HALLW + .03, .055, cz)); hallG.add(box(.06, .11, len, M.wood, HALLW - .03, .055, cz));
       hallG.add(box(5.7, .11, .06, M.wood, -3.55, .055, 2.23)); hallG.add(box(5.7, .11, .06, M.wood, 3.55, .055, 2.23));

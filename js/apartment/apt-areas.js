@@ -106,10 +106,10 @@ APT.buildAreas = function (THREE, M) {
   // ---------- FLOOR PATCHES ----------
 
   // Living: warm hardwood.
-  floorPatch(-6.35, -1.6, 3.4, 8.9, function (rx, ry) { return hardwoodMat(rx, ry, 0x6f4c34); });
+  floorPatch(-6.35, -1.6, 3.4, 8.9, function (rx, ry) { return hardwoodMat(rx, ry, 0x4a3223); });
 
   // Dining: terracotta-tinted tile.
-  floorPatch(2.3, 6.35, 5.6, 9.2, function (rx, ry) { return hardwoodMat(rx, ry, 0x6f4c34); });
+  floorPatch(2.3, 6.35, 5.6, 9.2, function (rx, ry) { return hardwoodMat(rx, ry, 0x4a3223); });
 
   // Prayer corner: soft green tile.
   floorPatch(3.2, 6.35, 2.4, 5.2, function (rx, ry) { return tileMat(0xA8CBAA, rx, ry); });

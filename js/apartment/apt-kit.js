@@ -13,9 +13,9 @@ window.APT = window.APT || {};
   var P = null;
   function mats() {
     if (cache) return cache; var L = new P.TextureLoader();
-    function wtex() { var t = L.load('tex/hardwood2_diffuse.jpg'); t.wrapS = t.wrapT = P.RepeatWrapping; t.repeat.set(1, 1); t.encoding = P.sRGBEncoding; t.anisotropy = 4; return t; }
+    function wtex() { var t = L.load('tex/hardwood2_diffuse.jpg'); t.wrapS = t.wrapT = P.RepeatWrapping; t.repeat.set(0.35, 0.35); t.encoding = P.sRGBEncoding; t.anisotropy = 4; return t; }
     cache = {
-      walnut: new P.MeshStandardMaterial({ color: 0x7a5232, map: wtex(), roughness: 0.55, metalness: 0 }),
+      walnut: new P.MeshStandardMaterial({ color: 0x4a2f1c, map: wtex(), roughness: 0.5, metalness: 0 }),
       brass: new P.MeshStandardMaterial({ color: 0xc19a4a, roughness: 0.32, metalness: 0.55 }),
       cream: new P.MeshStandardMaterial({ color: 0xf3e8d0, map: noiseTex(P, '#efe6d3', ['#d8ccb4', '#fffaf0', '#cbbf9f'], 2600), roughness: 1, metalness: 0 }),
       plaster: new P.MeshStandardMaterial({ color: 0xe9dcc2, roughness: 0.95, metalness: 0 }),
@@ -58,7 +58,7 @@ window.APT = window.APT || {};
     console: function (it, p) {
       P = p; var M = mats(), g = new P.Group(), W = 1.5, D = 0.4;
       g.add(rb(W, 0.05, D, 0.02, M.walnut, 0, 0.6, 0)); g.add(rb(W - 0.06, 0.26, D - 0.04, 0.015, M.walnut, 0, 0.45, 0));
-      [-1, 1].forEach(function (s) { g.add(rb(W / 2 - 0.06, 0.2, 0.012, 0.01, M.walnut, s * W / 4, 0.45, D / 2 - 0.016)); g.add(cyl(0.008, 0.008, 0.12, M.brass, s * W / 4, 0.45, D / 2 + 0.01, 10)).rotation.z = Math.PI / 2; });
+      [-1, 1].forEach(function (s) { g.add(rb(W / 2 - 0.06, 0.2, 0.012, 0.01, M.walnut, s * W / 4, 0.45, D / 2 - 0.016)); var hp = cyl(0.008, 0.008, 0.12, M.brass, s * W / 4, 0.45, D / 2 + 0.01, 10); hp.rotation.z = Math.PI / 2; g.add(hp); });
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { g.add(leg(M.walnut, M.brass, q[0] * (W / 2 - 0.08), 0, q[1] * (D / 2 - 0.05), 0.33)); });
       g.scale.setScalar(it.s || 1); return g;
     },
@@ -91,7 +91,7 @@ window.APT = window.APT || {};
       P = p; var M = mats(), g = new P.Group(), drop = it.drop || 0.7;
       g.add(cyl(0.004, 0.004, drop, M.brass, 0, drop / 2 + 0.38, 0, 6));
       g.add(lathe([[0.001, 0.38], [0.02, 0.38], [0.08, 0.34], [0.12, 0.3], [0.001, 0.3]], M.brass, 8));
-      g.add(cyl(0.11, 0.09, 0.22, M.glow, 0, 0.19, 0, 8)); g.add(lathe([[0.001, 0.07], [0.09, 0.07], [0.1, 0.09], [0.1, 0.3]], M.brass, 8)).visible = false;
+      g.add(cyl(0.11, 0.09, 0.22, M.glow, 0, 0.19, 0, 8)); 
       [0, 1, 2, 3].forEach(function (i) { var r = cyl(0.007, 0.007, 0.25, M.brass, Math.cos(i * 1.571) * 0.105, 0.19, Math.sin(i * 1.571) * 0.105, 6); g.add(r); });
       g.add(lathe([[0.001, 0.05], [0.09, 0.07], [0.11, 0.08], [0.09, 0.09], [0.001, 0.06]], M.brass, 8));
       g.scale.setScalar(it.s || 1.3); return g;
@@ -102,6 +102,24 @@ window.APT = window.APT || {};
         x.strokeStyle = '#8a6a44'; x.lineWidth = 10; x.strokeRect(30, 30, 452, 640); x.strokeStyle = '#2f7a78'; x.lineWidth = 4; x.strokeRect(52, 52, 408, 596); x.strokeStyle = '#b4583a'; x.lineWidth = 5; for (var k = 0; k < 3; k++) { var q = 190 - k * 55; x.beginPath(); x.moveTo(256, 350 - q * 1.3); x.lineTo(256 + q, 350); x.lineTo(256, 350 + q * 1.3); x.lineTo(256 - q, 350); x.closePath(); x.stroke(); }
         var tt = new P.CanvasTexture(c); tt.encoding = P.sRGBEncoding; tt.anisotropy = 4; return tt; })();
       var m = new P.Mesh(new P.BoxGeometry(w, 0.018, l), [0, 1, 2, 3, 4, 5].map(function (i) { return new P.MeshStandardMaterial({ map: i === 2 ? t : null, color: i === 2 ? 0xffffff : 0xcbbf9f, roughness: 1 }); })); m.position.y = 0.02; g.add(m); return g;
+    },
+    // north-wall kitchen run: tall fridge, walnut base cabinets with stone counter, hob, sink tap, upper cabinets
+    kitchen: function (it, p) {
+      P = p; var M = mats(), g = new P.Group(), x0 = 0.0, bw = 0.6, n = it.n || 5, D = 0.6, H = 0.88;
+      var fr = new P.Group(); fr.add(rb(0.72, 1.85, 0.68, 0.03, M.cream, 0, 0.925, 0)); fr.add(rb(0.012, 1.4, 0.03, 0.005, M.brass, 0.3, 1.0, 0.35)); fr.add(rb(0.012, 0.5, 0.03, 0.005, M.brass, 0.3, 0.45, 0.35)); fr.add(rb(0.7, 0.01, 0.01, 0.003, M.walnut, 0, 0.62, 0.345)); fr.position.set(0.0, 0, 0); g.add(fr);
+      var ox = 0.36 + bw / 2 + 0.02;
+      for (var i = 0; i < n; i++) {
+        var c = new P.Group(), cx = ox + i * bw; c.add(rb(bw - 0.01, H - 0.1, D - 0.05, 0.015, M.walnut, 0, 0.45, 0)); c.add(rb(bw - 0.05, 0.62, 0.015, 0.01, M.walnut, 0, 0.5, D / 2 - 0.02)); c.add(rb(0.012, 0.18, 0.02, 0.005, M.brass, 0, 0.78, D / 2 + 0.005)); c.add(rb(bw - 0.01, 0.1, D - 0.1, 0.01, M.walnut, 0, 0.05, -0.02)); c.position.set(cx, 0, D / 2 + 0.02); g.add(c);
+      }
+      var L = n * bw; var top = rb(L + 0.02, 0.04, D + 0.03, 0.01, M.stone, ox + (L - bw) / 2, H - 0.02, D / 2 + 0.03); g.add(top);
+      var hob = rb(0.5, 0.012, 0.4, 0.01, M.screen, ox + 2 * bw, H + 0.006, D / 2 + 0.02); g.add(hob);
+      [[-0.1, -0.08], [0.1, -0.08], [-0.1, 0.08], [0.1, 0.08]].forEach(function (q) { var r = new P.Mesh(new P.TorusGeometry(0.045, 0.004, 8, 24), M.brass); r.rotation.x = Math.PI / 2; r.position.set(ox + 2 * bw + q[0], H + 0.016, D / 2 + 0.02 + q[1]); g.add(r); });
+      var sx = ox + 4 * bw; g.add(cyl(0.012, 0.012, 0.26, M.brass, sx, H + 0.15, 0.1, 12)); var arm = cyl(0.01, 0.01, 0.16, M.brass, sx, H + 0.27, 0.18, 12); arm.rotation.x = Math.PI / 2; g.add(arm);
+      var basin = lathe([[0.001, H - 0.03], [0.17, H - 0.03], [0.2, H + 0.005], [0.001, H + 0.005]], M.stone, 36); basin.position.set(sx, 0.0, D / 2 + 0.02); g.add(basin);
+      for (var j = 0; j < 4; j++) { var u = rb(bw - 0.01, 0.7, 0.34, 0.015, M.cream, 0, 0, 0); u.position.set(ox + (j + 1) * bw, 1.62, 0.19); g.add(u); var hh = rb(0.012, 0.16, 0.02, 0.005, M.brass, ox + (j + 1) * bw, 1.4, 0.375); g.add(hh); }
+      var hd = new P.Mesh(new P.CylinderGeometry(0.22, 0.34, 0.3, 4, 1, false), M.brass); hd.rotation.y = Math.PI / 4; hd.position.set(ox + 2 * bw, 1.9, 0.25); hd.scale.set(1, 1, 0.8); g.add(hd);
+      var tb = new P.Mesh(new P.PlaneGeometry(L + 0.2, 0.5), new P.MeshStandardMaterial({ color: 0xffffff, map: (function () { var c = document.createElement('canvas'); c.width = 512; c.height = 128; var x = c.getContext('2d'); x.fillStyle = '#eadfc8'; x.fillRect(0, 0, 512, 128); for (var a = 0; a < 8; a++) for (var b = 0; b < 2; b++) { x.fillStyle = (a + b) % 2 ? '#2f7a78' : '#c98a62'; x.beginPath(); x.moveTo(a * 64 + 32, b * 64 + 18); x.lineTo(a * 64 + 46, b * 64 + 32); x.lineTo(a * 64 + 32, b * 64 + 46); x.lineTo(a * 64 + 18, b * 64 + 32); x.fill(); x.strokeStyle = '#d6c8a8'; x.lineWidth = 2; x.strokeRect(a * 64 + 1, b * 64 + 1, 62, 62); } var t = new P.CanvasTexture(c); t.encoding = P.sRGBEncoding; return t; })(), roughness: 0.4 })); tb.position.set(ox + (L - bw) / 2, 1.1, 0.011); g.add(tb);
+      return g;
     },
     // dining set: pedestal table and four chairs, set as one piece
     dining: function (it, p) {

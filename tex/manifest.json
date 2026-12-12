@@ -2,13 +2,35 @@
  "floor": "Wood049",
  "shelfWood": "Wood035",
  "trimWood": "Wood035",
- "counterStone": "Marble014",
+ "counterStone": {
+  "name": "Limestone",
+  "dir": "tex/limestone",
+  "tile": [
+   1.4,
+   1.4
+  ]
+ },
  "wallPlaster": "Concrete032",
- "tile": "Tiles009",
+ "tile": {
+  "name": "Mosaic",
+  "dir": "tex/mosaic",
+  "tile": [
+   0.6,
+   0.6
+  ]
+ },
  "wicker": "Wicker004",
  "burlap": "Wicker010B",
  "metal": "Metal009",
  "metal2": "Metal010",
  "shelfBoards": "Wood049",
- "cabFront": "Wood035"
+ "cabFront": "Wood035",
+ "stoneWall": {
+  "name": "Rubble",
+  "dir": "tex/rubble",
+  "tile": [
+   1.8,
+   1.8
+  ]
+ }
 }

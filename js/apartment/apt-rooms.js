@@ -23,6 +23,22 @@ APT.rooms = {
   }
 };
 
+APT.rooms.washroom = {
+  name: 'Washroom', bounds: { x0: 6.4, x1: 10.0, z0: 8.4, z1: 12.0 }, floor: 'tile', wall: 'tile', wallColor: 0xe6efec,
+  stand: { x: 4.9, z: 10.2 }, inside: { x: 7.1, z: 10.2 }, yawIn: -Math.PI / 2,
+  props: [
+    { kind: 'basin', x: 8.6, z: 8.8, ry: 0, s: 1.0, obj: 'sink' },
+    { f: 'ph/ornate_mirror_01/ornate_mirror_01.gltf', x: 8.6, z: 8.45, y: 1.25, ry: 0, s: 0.9, obj: 'sink' },
+    { f: 'ph/wooden_bucket_01/wooden_bucket_01.gltf', x: 9.4, z: 9.0, ry: 0, s: 0.35, obj: 'sink' },
+    { f: 'ph/worn_metal_rack/worn_metal_rack.gltf', x: 9.8, z: 10.9, ry: -Math.PI / 2, s: 1.6, obj: 'laundry' },
+    { f: 'polyhaven_plant_floor-02_lite.glb', x: 7.0, z: 11.6, ry: 0, s: 1.1 }
+  ],
+  objs: {
+    sink: { name: 'Wudu sink', blurb: 'Wudu duas and sunnahs.', file: 'duas.json', filter: 'washroom', objs: ['wudu sink', 'miswak at the sink', 'wash basin stand', 'bucket and mug', 'washroom door sign'], d: 2.4 },
+    laundry: { name: 'Laundry and cleaning', blurb: 'Cleaning and laundry.', file: 'duas.json', filter: 'washroom', objs: ['laundry and cleaning corner', 'hair and nail kit'], d: 2.6 }
+  }
+};
+
 // Sealed shell: floor, ceiling and four walls facing inward. Returns a Group (caller disposes).
 APT.buildRoomShell = function (THREE, def, H) {
   var b = def.bounds, w = b.x1 - b.x0, d = b.z1 - b.z0, cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2, g = new THREE.Group(), L = new THREE.TextureLoader();

@@ -333,8 +333,10 @@ function buildJar(it) {
   var lk = clamp(r / (small ? .04 : .046), .6, 1.3), lw = (small ? .074 : .094) * lk, lh = (small ? .054 : .07) * lk, fmL = (small ? .0168 : .0212) * lk;
   // small jars (spices, side walls): the label wraps further round and stands taller so the name can be read from the room
   if (r < .042) { var big = Math.min(2.55 * (r + .004), .11); lh = Math.min(hb * .62, Math.max(lh, big * .66)); fmL = Math.max(fmL, Math.min(.022, big * .225)); lw = Math.max(lw, big); }
+  // slim band set high (Syed): more of the grains show below it
+  lh = Math.max(lh * .66, fmL * 2.2); var ly = h * .68;
   var la = lw / (r + .004) / D2R;
-  g.add(mesh(arcGeo(r + .004, lh, -la / 2, la), labelMat(it, lw, lh, fmL), 0, h * .44, 0)); obj.labG = { r: r + .004, w: lw, h: lh, y: h * .44 };
+  g.add(mesh(arcGeo(r + .004, lh, -la / 2, la), labelMat(it, lw, lh, fmL), 0, ly, 0)); obj.labG = { r: r + .004, w: lw, h: lh, y: ly };
   g.add(mesh(arcGeo(r * 1.012, hb * .8, -62, 7), M.shine, 0, hb * .5 + h * .03, 0));
   var md = mound(obj, g, r * .86, hb, h * .3, it.color), fh = 0;
   obj.applyDet = function () {

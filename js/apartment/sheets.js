@@ -203,7 +203,7 @@ window.APT = window.APT || {};
 
   function close() {
     seq++;
-    if (sheetEl) sheetEl.hidden = true;
+    if (sheetEl) { sheetEl.hidden = true; bodyEl.textContent = ''; } // empties the body so a TV iframe stops playing
   }
 
   function isOpen() {

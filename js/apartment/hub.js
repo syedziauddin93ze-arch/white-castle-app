@@ -7,7 +7,7 @@ window.APT = window.APT || {};
   var A = window.APT, P = THREE;
   var on = false, aptG = null, areaG = null, groups = {}, ui = null, raf = 0, need = false, zoomed = null, ray = null, ndc = null, leaving = false;
   A.hubKick = function () { need = true; kick(); };
-  var inRoom = null, roomG = null, rgroups = {}, fade = null;
+  var inRoom = null, roomG = null, rgroups = {}, fade = null, rlive = null;
   var cam = { x: 0, y: 1.6, z: 0, yaw: 0, pitch: 0 }, tw = null, back = null, lastT = 0;
   var drag = null, vel = { y: 0, p: 0 }, START = { x: 0, y: 1.6, z: 9.0, yaw: 0, pitch: -0.03 };
   var KY = 0.0042, PMAX = 0.62;
@@ -61,8 +61,9 @@ window.APT = window.APT || {};
       cam.yaw += vel.y * dt; cam.pitch = Math.max(-PMAX, Math.min(PMAX, cam.pitch + vel.p * dt));
       var f = Math.exp(-dt * 3.4); vel.y *= f; vel.p *= f; need = true;
     }
+    if (rlive && !tw) { if (rlive.tick(dt, n / 1000)) need = true; else if (!need) { raf = requestAnimationFrame(loop); return; } }
     if (need) { need = false; apply(); renderer.render(scene, camera); }
-    if (tw || drag || Math.abs(vel.y) > 0.01 || Math.abs(vel.p) > 0.01) raf = requestAnimationFrame(loop); else lastT = 0;
+    if (rlive || tw || drag || Math.abs(vel.y) > 0.01 || Math.abs(vel.p) > 0.01) raf = requestAnimationFrame(loop); else lastT = 0;
   }
 
   // ---- input (on the shared canvas) ----
@@ -124,6 +125,7 @@ window.APT = window.APT || {};
   function wait(ms, f) { setTimeout(f, ms); }
   function fadeTo(o, f) { fade.style.opacity = o; wait(240, f); }
   function disposeRoom() {
+    if (rlive) { try { rlive.dispose(); } catch (e) { } rlive = null; }
     if (!roomG) return; if (roomG.parent) roomG.parent.remove(roomG);
     roomG.traverse(function (o) { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(function (m) { if (m.userData && m.userData.shared) return; ['map', 'normalMap', 'roughnessMap', 'bumpMap', 'metalnessMap', 'aoMap'].forEach(function (k) { if (m[k]) m[k].dispose(); }); m.dispose(); }); });
     roomG = null; rgroups = {};
@@ -136,7 +138,9 @@ window.APT = window.APT || {};
     fly(st, 800, function () {
       fadeTo(1, function () {
         roomG = new P.Group(); hallG.add(roomG); rgroups = {};
-        roomG.add(A.buildRoomShell(P, R, 3.0)); inRoom = id;
+        inRoom = id;
+        if (R.build) rlive = R.build({ P: P, roomG: roomG, rgroups: rgroups, ui: ui, camera: camera, kick: function () { need = true; kick(); }, group: function (gid, parent) { if (!rgroups[gid]) { var g = new P.Group(); g.userData.aptObj = gid; rgroups[gid] = g; (parent || roomG).add(g); } return rgroups[gid]; } });
+        else roomG.add(A.buildRoomShell(P, R, 3.0));
         (R.props || []).forEach(function (it) {
           var gid = it.obj || 'decor';
           if (!rgroups[gid]) { var g = new P.Group(); if (gid !== 'decor') g.userData.aptObj = gid; rgroups[gid] = g; roomG.add(g); }

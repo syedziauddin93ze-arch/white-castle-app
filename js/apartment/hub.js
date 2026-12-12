@@ -1,89 +1,200 @@
-/* Apartment hub, phase 1: room shell, ten tappable zones, tap-to-zoom camera, placeholder sheets.
-   Own THREE renderer, created on open and disposed on close. Pantry hallway loop is stopped while open. */
+/* Apartment: the hallway outside the pantry door as a real eye-level 3D room, in the SAME scene and renderer as the pantry.
+   Mode T.mode === 'apt': drag to look around (with momentum), tap an object to fly the camera to it and open its dua / sunnah sheet.
+   Props (apt-layout.js) and area looks (apt-areas.js) are built on enter and disposed on exit. See ARCHITECTURE.md. */
 'use strict';
 window.APT = window.APT || {};
 (function () {
-  var A = window.APT, el, cv, R, S, C, pads = [], raf = 0, tw = null, cur = null, open = false, ray, mv;
-  var OV = { p: [0, 21, 11], l: [0, 0, 0.6] };
-  function w(px, py) { return [(px - 420) / 60, (py - 325) / 60]; }
-  function zc(z) { var r = z.rect, c = w(r[0] + r[2] / 2, r[1] + r[3] / 2); return { x: c[0], z: c[1], w: r[2] / 60, d: r[3] / 60 }; }
-  function build() {
-    el = document.createElement('section'); el.id = 'hub'; el.className = 'apt-hub'; el.hidden = true;
-    el.innerHTML = '<button type="button" class="apt-back" aria-label="Back to the kitchen">Back</button><canvas class="apt-cv"></canvas><nav class="apt-chips" aria-label="Zones"></nav>';
-    document.body.appendChild(el); cv = el.querySelector('canvas');
-    var st = document.createElement('style');
-    st.textContent = '.apt-hub{position:fixed;inset:0;z-index:50;background:#f6efe0}.apt-hub[hidden]{display:none}.apt-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}' +
-      '.apt-back{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:2;padding:10px 16px;border-radius:20px;border:1px solid #b88a2e;background:#fffaf0;color:#3a2614;font:600 15px system-ui}' +
-      '.apt-chips{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;gap:8px;overflow-x:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#f6efe0 40%)}' +
-      '.apt-chips button{flex:none;padding:9px 14px;border-radius:18px;border:1px solid #b88a2e;background:#fffaf0;color:#3a2614;font:600 14px system-ui}';
+  var A = window.APT, P = THREE;
+  var on = false, aptG = null, areaG = null, groups = {}, ui = null, raf = 0, need = false, zoomed = null, ray = null, ndc = null, leaving = false;
+  var cam = { x: 0, y: 1.6, z: 0, yaw: 0, pitch: 0 }, tw = null, back = null, lastT = 0;
+  var drag = null, vel = { y: 0, p: 0 }, START = { x: 0, y: 1.6, z: 9.0, yaw: 0, pitch: -0.03 };
+  var KY = 0.0042, PMAX = 0.62;
+
+  function css() {
+    if (document.getElementById('aptCss')) return;
+    var st = document.createElement('style'); st.id = 'aptCss';
+    st.textContent = 'body.apt-on .app{pointer-events:none}body.apt-on #home,body.apt-on .tabs,body.apt-on #ph,body.apt-on .apt-enter{display:none!important}' +
+      '.apt-ui{position:fixed;inset:0;z-index:40;pointer-events:none}.apt-ui[hidden]{display:none}' +
+      '.apt-ui button{pointer-events:auto}' +
+      '.apt-back{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;padding:10px 16px;border-radius:20px;border:1px solid #b88a2e;background:rgba(255,250,240,.92);color:#3a2614;font:600 15px system-ui}' +
+      '.apt-hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;color:#fff3dc;font:600 14px system-ui;text-shadow:0 1px 4px rgba(0,0,0,.7);transition:opacity .5s}' +
+      '.apt-enter{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:30;padding:10px 16px;border-radius:20px;border:1px solid #8a5a1e;background:linear-gradient(#f6d584,#d9a441);color:#3a2614;font:700 15px system-ui;box-shadow:0 2px 6px rgba(0,0,0,.35)}' +
+      '.apt-enter-card{position:static;display:block;width:100%;margin:0 0 12px;padding:14px 16px;font-size:17px;text-align:center}';
     document.head.appendChild(st);
-    el.querySelector('.apt-back').onclick = function () { if (A.sheet.isOpen()) { A.sheet.close(); fly(OV); cur = null; } else location.hash = '#'; };
-    var nav = el.querySelector('.apt-chips');
-    A.zones.forEach(function (z) { var b = document.createElement('button'); b.type = 'button'; b.textContent = z.name; b.onclick = function () { pick(z); }; nav.appendChild(b); });
-    cv.addEventListener('pointerup', function (e) {
-      if (!R || (e.pointerType === 'mouse' && e.button)) return;
-      var r = cv.getBoundingClientRect(); mv.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-      ray.setFromCamera(mv, C); var h = ray.intersectObjects(pads)[0]; if (h) pick(h.object.userData.z);
-    });
   }
-  function mat(c, o) { return new THREE.MeshLambertMaterial({ color: c, transparent: o < 1, opacity: o }); }
-  function scene3() {
-    S = new THREE.Scene(); S.background = new THREE.Color(0xf6efe0);
-    S.add(new THREE.HemisphereLight(0xfff4de, 0xb89a70, 0.8));
-    var d = new THREE.DirectionalLight(0xffe3b0, 0.6); d.position.set(-4, 10, 6); S.add(d);
-    var P = A.PLAN, fl = new THREE.Mesh(new THREE.PlaneGeometry(P.w / P.s, P.h / P.s), mat(0xd9c6a0, 1)); fl.rotation.x = -Math.PI / 2; var fc = w(P.x0 + P.w / 2, P.y0 + P.h / 2); fl.position.set(fc[0], -0.01, fc[1]); S.add(fl);
-    A.zones.forEach(function (z) {
-      var c = zc(z), m = new THREE.Mesh(new THREE.PlaneGeometry(c.w - 0.1, c.d - 0.1), mat(parseInt(z.color.slice(1), 16), 0.55));
-      m.rotation.x = -Math.PI / 2; m.position.set(c.x, 0.01, c.z); m.userData.z = z; S.add(m); pads.push(m); z._pad = m;
-      var b = new THREE.Mesh(new THREE.BoxGeometry(Math.min(1.1, c.w * 0.4), 0.5, Math.min(0.8, c.d * 0.3)), mat(parseInt(z.color.slice(1), 16), 1)); b.position.set(c.x, 0.26, c.z); S.add(b); z._box = b;
-    });
-    var wm = mat(0x8a6a48, 1);
-    [[30, 40, 810, 40], [30, 40, 30, 610], [810, 40, 810, 436], [30, 610, 300, 610], [390, 610, 630, 610], [300, 436, 300, 610], [390, 436, 390, 610], [630, 436, 630, 610], [630, 436, 810, 436]].forEach(function (s) {
-      var a = w(s[0], s[1]), b = w(s[2], s[3]), len = Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.1, m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.7, 0.1), wm);
-      m.position.set((a[0] + b[0]) / 2, 0.35, (a[1] + b[1]) / 2); m.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]); S.add(m);
-    });
+  function buildUi() {
+    ui = document.createElement('div'); ui.className = 'apt-ui'; ui.hidden = true;
+    ui.innerHTML = '<button type="button" class="apt-back" aria-label="Back">Back</button><div class="apt-hint">Drag to look around. Tap an object.</div>';
+    document.body.appendChild(ui);
+    ui.querySelector('.apt-back').onclick = function () { if (zoomed) unzoom(); else location.hash = '#'; };
   }
-  function size() { var W = innerWidth, H = innerHeight; R.setSize(W, H, false); C.aspect = W / H; C.fov = W / H < 1 ? 62 : 45; C.updateProjectionMatrix(); draw(); }
-  function draw() { if (R && S) R.render(S, C); }
-  function pose(p, l) { C.position.set(p[0], p[1], p[2]); C.lookAt(l[0], l[1], l[2]); }
-  var look = [0, 0, 0.6];
-  function fly(t) {
-    if (!R) return;
-    var a = { p: C.position.toArray(), l: look.slice() }, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 700;
+
+  // ---- camera ----
+  function apply() {
+    resize();
+    camera.clearViewOffset(); camera.rotation.order = 'YXZ';
+    camera.fov = (cw / ch) < 1 ? 76 : 55; camera.aspect = cw / ch; camera.updateProjectionMatrix();
+    camera.position.set(cam.x, cam.y, cam.z); camera.rotation.set(cam.pitch, cam.yaw, 0);
+  }
+  function lookTo(from, q) { var v = { x: q.x - from.x, y: q.y - from.y, z: q.z - from.z }; return { yaw: Math.atan2(-v.x, -v.z), pitch: Math.atan2(v.y, Math.hypot(v.x, v.z)) }; }
+  function angDiff(a, b) { var d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; }
+  function fly(to, ms, done) {
+    var a = { x: cam.x, y: cam.y, z: cam.z, yaw: cam.yaw, pitch: cam.pitch }, t0 = performance.now(), dy = angDiff(a.yaw, to.yaw);
+    var dur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : ms; vel.y = vel.p = 0;
     tw = function (n) {
-      var k = Math.min(1, (n - t0) / ms), e = k * k * (3 - 2 * k), p = [], l = [], i;
-      for (i = 0; i < 3; i++) { p[i] = a.p[i] + (t.p[i] - a.p[i]) * e; l[i] = a.l[i] + (t.l[i] - a.l[i]) * e; }
-      look = l; pose(p, l); draw(); if (k >= 1) tw = null;
+      var k = Math.min(1, (n - t0) / dur), e = k * k * (3 - 2 * k);
+      cam.x = a.x + (to.x - a.x) * e; cam.y = a.y + (to.y - a.y) * e; cam.z = a.z + (to.z - a.z) * e;
+      cam.yaw = a.yaw + dy * e; cam.pitch = a.pitch + (to.pitch - a.pitch) * e; need = true;
+      if (k >= 1) { tw = null; if (done) done(); }
     };
-    loop();
+    kick();
   }
-  function loop() { if (raf) return; raf = requestAnimationFrame(function f(n) { raf = 0; if (tw) { tw(n); if (tw) raf = requestAnimationFrame(f); } }); }
-  function pick(z) {
-    var c = zc(z), h = Math.max(c.w, c.d * 1.3) * 1.1 + 2.5;
-    if (!z._furn && A.furnish) { z._furn = true; if (z._box) z._box.visible = false; A.furnish(z, S, c, draw); }
-    cur = z; var sh = h * 0.5; // look point south of the zone so it sits in the top third, above the sheet
-    fly({ p: [c.x, h, c.z + h * 0.55 + sh], l: [c.x, 0, c.z - 0.3 + sh] }); A.sheet.open(z);
-  }
-  A.hub = {
-    isOpen: function () { return open; },
-    open: function () {
-      if (open) return; if (typeof THREE === 'undefined') return;
-      if (window.T && T.homeStop) T.homeStop();
-      if (!el) build();
-      try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'low-power' }); } catch (e) { R = null; el.hidden = false; open = true; return; }
-      R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = false;
-      C = new THREE.PerspectiveCamera(55, 1, 0.1, 80); ray = new THREE.Raycaster(); mv = new THREE.Vector2(); pads = []; scene3(); look = OV.l.slice(); pose(OV.p, OV.l);
-      el.hidden = false; open = true; size(); addEventListener('resize', size);
-    },
-    close: function () {
-      if (!open) return; open = false; A.sheet.close(); if (el) el.hidden = true; removeEventListener('resize', size); tw = null; cur = null;
-      if (S) S.traverse(function (o) { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(function (m) { ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach(function (k) { if (m[k]) m[k].dispose(); }); m.dispose(); }); });
-      if (S) S.clear(); if (R) R.dispose(); R = S = C = null; pads = []; A.zones.forEach(function (z) { z._furn = false; z._box = z._pad = null; });
-      if (window.T && T.homeStart && typeof view !== 'undefined' && view === 'home') T.homeStart();
+  function kick() { need = true; if (!raf) raf = requestAnimationFrame(loop); }
+  function loop(n) {
+    raf = 0; if (!on || T.mode !== 'apt') return;
+    var dt = Math.min(0.05, (n - (lastT || n)) / 1000); lastT = n;
+    if (tw) tw(n);
+    if (!drag && (Math.abs(vel.y) > 0.01 || Math.abs(vel.p) > 0.01)) {
+      cam.yaw += vel.y * dt; cam.pitch = Math.max(-PMAX, Math.min(PMAX, cam.pitch + vel.p * dt));
+      var f = Math.exp(-dt * 3.4); vel.y *= f; vel.p *= f; need = true;
     }
-  };
-  function route() { if (location.hash === '#hub') A.hub.open(); else if (open) A.hub.close(); }
-  addEventListener('hashchange', route); route();
-  var fb = document.getElementById('stockBtn');
-  if (fb) { var b = document.createElement('button'); b.className = fb.className; b.id = 'aptBtn'; b.type = 'button'; b.textContent = 'Apartment'; b.onclick = function () { location.hash = '#hub'; }; fb.parentNode.insertBefore(b, fb); }
+    if (need) { need = false; apply(); renderer.render(scene, camera); }
+    if (tw || drag || Math.abs(vel.y) > 0.01 || Math.abs(vel.p) > 0.01) raf = requestAnimationFrame(loop); else lastT = 0;
+  }
+
+  // ---- input (on the shared canvas) ----
+  function pdown(e) {
+    if (!on || tw || leaving) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), lt: performance.now(), moved: 0 }; vel.y = vel.p = 0;
+    try { canvas.setPointerCapture(e.pointerId); } catch (x) { }
+    kick();
+  }
+  function pmove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dts = Math.max(0.008, (now - drag.lt) / 1000);
+    drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; drag.lt = now;
+    cam.yaw += dx * KY; cam.pitch = Math.max(-PMAX, Math.min(PMAX, cam.pitch + dy * KY));
+    var iy = dx * KY / dts, ip = dy * KY / dts; vel.y = vel.y * 0.5 + iy * 0.5; vel.p = vel.p * 0.5 + ip * 0.5; need = true;
+    var h = ui && ui.querySelector('.apt-hint'); if (h) h.style.opacity = 0;
+  }
+  function pup(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    if (performance.now() - d.lt > 90) { vel.y = vel.p = 0; }   // a paused finger does not throw the view
+    if (d.moved < 10 && performance.now() - d.t < 400) { vel.y = vel.p = 0; pick(e.clientX, e.clientY); }
+    kick();
+  }
+
+  // ---- picking and zoom ----
+  function groupOf(o) { while (o) { if (o.userData && o.userData.aptObj) return o; o = o.parent; } return null; }
+  function pick(cx, cy) {
+    if (zoomed) return;
+    var r = canvas.getBoundingClientRect(); ndc = ndc || new P.Vector2(); ray = ray || new P.Raycaster();
+    ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    camera.updateMatrixWorld(true); ray.setFromCamera(ndc, camera);
+    var list = [aptG, areaG]; if (typeof doorHinge !== 'undefined' && doorHinge) { doorHinge.userData.aptObj = 'pantry'; list.push(doorHinge); }
+    var hits = ray.intersectObjects(list.filter(Boolean), true), g = null;
+    for (var i = 0; i < hits.length && !g; i++) g = groupOf(hits[i].object);
+    if (g) zoomTo(g.userData.aptObj, g);
+  }
+  function zoomTo(id, g) {
+    if (id === 'pantry') { exit(function () { requestAnimationFrame(function () { layoutHome(); openRoom('pantry'); }); }); return; }
+    var def = (A.objs || {})[id]; if (!def) return;
+    var bb = new P.Box3().setFromObject(g); if (bb.isEmpty()) return;
+    var c = bb.getCenter(new P.Vector3()), d = (def.d || 2.4) * 1.25, ty = Math.min(c.y, 2.0);
+    var dx = cam.x - c.x, dz = cam.z - c.z, L = Math.hypot(dx, dz) || 1;
+    var p = { x: Math.max(-6, Math.min(6, c.x + dx / L * d)), y: Math.min(1.7, Math.max(1.2, ty + 0.2)), z: Math.max(DZ + 2.9, Math.min(DZ + 11.4, c.z + dz / L * d)) };
+    var q = { x: c.x, y: ty, z: c.z }, a = lookTo(p, q); a.pitch -= ((innerHeight > innerWidth) ? 0.55 : 0.2);
+    back = { x: cam.x, y: cam.y, z: cam.z, yaw: cam.yaw, pitch: cam.pitch }; zoomed = id;
+    p.yaw = a.yaw; p.pitch = a.pitch; fly(p, 900);
+    var z = def.zone ? (A.zones || []).filter(function (k) { return k.id === def.zone; })[0] : null;
+    if (!z && def.custom) z = { id: id, name: def.custom.name, blurb: def.custom.blurb, file: def.custom.file, filter: def.custom.filter, objs: def.custom.objs, color: '#b88a2e' };
+    if (z) A.sheet.open(z);
+    var h = ui.querySelector('.apt-hint'); if (h) h.style.opacity = 0;
+  }
+  function unzoom() { A.sheet.close(); var b = back; zoomed = null; back = null; if (b) fly(b, 800); }
+
+  // ---- building the room ----
+  function doorProp(it) {
+    var g = new P.Group(), w = it.w || 1, h = it.h || 2.2, wm = M.wood, lm = M.woodLite || M.wood;
+    g.add(box(w + 0.16, 0.1, 0.1, wm, 0, h + 0.05, 0)); g.add(box(0.08, h, 0.1, wm, -w / 2 - 0.04, h / 2, 0)); g.add(box(0.08, h, 0.1, wm, w / 2 + 0.04, h / 2, 0));
+    g.add(box(w, h, 0.05, lm, 0, h / 2, 0.01));
+    if (M.brass) { var k = new P.Mesh(G.sph, M.brass); k.scale.setScalar(0.045); k.position.set(w / 2 - 0.12, 1.05, 0.06); g.add(k); }
+    var c = cv(256, 64), x = c.getContext('2d'); x.fillStyle = '#c9a13a'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#3a2614'; x.font = 'bold 34px Georgia,serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(it.label || '', 128, 34);
+    var t = new P.CanvasTexture(c); t.encoding = P.sRGBEncoding;
+    var sign = new P.Mesh(new P.PlaneGeometry(0.5, 0.125), new P.MeshBasicMaterial({ map: t })); sign.position.set(0, h + 0.28, 0.06); g.add(sign);
+    return g;
+  }
+  function place(gltf, it) {
+    var o = gltf.scene.clone(true), box3 = new P.Box3().setFromObject(o), sz = box3.getSize(new P.Vector3()), mx = Math.max(sz.x, sz.y, sz.z) || 1, k = (it.s || 1) / mx;
+    o.traverse(function (n) { n.castShadow = n.receiveShadow = false; [].concat(n.material || []).forEach(function (m) { if (m.metalness > 0.2) m.metalness = 0.2; if (m.roughness < 0.5) m.roughness = 0.6; }); });
+    var wrap = new P.Group(); o.scale.setScalar(k); o.position.set(-(box3.min.x + sz.x / 2) * k, -box3.min.y * k, -(box3.min.z + sz.z / 2) * k);
+    wrap.add(o); wrap.position.set(it.x, it.y || 0, it.z); wrap.rotation.y = it.ry || 0; return wrap;
+  }
+  function build() {
+    aptG = new P.Group(); hallG.add(aptG); groups = {};
+    function gr(id) { if (!groups[id]) { var g = new P.Group(); if (id !== 'decor') g.userData.aptObj = id; groups[id] = g; aptG.add(g); } return groups[id]; }
+    if (A.buildAreas) { areaG = A.buildAreas(P, M); hallG.add(areaG); }
+    (A.props || []).forEach(function (it) {
+      var g = gr(it.obj || 'decor');
+      if (it.kind === 'door') { var d = doorProp(it); d.position.set(it.x, 0, it.z); d.rotation.y = it.ry || 0; g.add(d); return; }
+      A.glb(it.f).then(function (gl) { if (!aptG) return; g.add(place(gl, it)); need = true; kick(); }).catch(function (e) { console.warn('apt glb fail ' + it.f + ' ' + (e && (e.message || e))); });
+    });
+  }
+  function dispose() {
+    var keep = []; Object.keys(M).forEach(function (k) { keep.push(M[k]); });
+    [aptG, areaG].forEach(function (g) {
+      if (!g) return; if (g.parent) g.parent.remove(g);
+      g.traverse(function (o) {
+        if (o.geometry) o.geometry.dispose();
+        [].concat(o.material || []).forEach(function (m) { if (keep.indexOf(m) >= 0 || (m.userData && m.userData.shared)) return; ['map', 'normalMap', 'roughnessMap', 'bumpMap', 'metalnessMap', 'aoMap'].forEach(function (k) { if (m[k]) m[k].dispose(); }); m.dispose(); });
+      });
+    });
+    aptG = areaG = null; groups = {}; A.glbReset();
+  }
+
+  // ---- enter / exit ----
+  function enter() {
+    if (on || !T.ready() || typeof view === 'undefined' || view !== 'home' || ST !== 'closed' || !window.hallG) return false;
+    css(); if (!ui) buildUi();
+    T.homeStart(); T.mode = 'apt'; T.homeOn = false; shotVisuals(0);
+    on = true; leaving = false; zoomed = null; back = null;
+    document.body.classList.add('apt-on'); ui.hidden = false; var h = ui.querySelector('.apt-hint'); if (h) { h.style.opacity = 1; }
+    document.documentElement.style.overflow = 'hidden';
+    cam.x = camera.position.x; cam.y = camera.position.y; cam.z = camera.position.z; cam.yaw = 0; cam.pitch = 0;
+    build(); kick(); fly({ x: START.x, y: START.y, z: DZ + START.z, yaw: START.yaw, pitch: START.pitch }, 1300);
+    return true;
+  }
+  function exit(then) {
+    if (!on || leaving) return; leaving = true; A.sheet.close(); zoomed = null; back = null;
+    var m = homeMetrics(); fly({ x: 0, y: 1.55, z: 2.22 + DZ + m.d, yaw: 0, pitch: 0 }, 900, function () {
+      on = false; document.body.classList.remove('apt-on'); ui.hidden = true; document.documentElement.style.overflow = '';
+      dispose(); camera.rotation.order = 'XYZ'; camera.rotation.set(0, 0, 0); T.homeStart(); window.scrollTo(0, 0); leaving = false;
+      if (then) then();
+    });
+  }
+  function route() {
+    if (location.hash === '#hub') { if (!on) { var tries = 0; (function t() { if (location.hash !== '#hub' || on) return; if (!enter() && ++tries < 40) setTimeout(t, 500); })(); } }
+    else if (on) exit();
+  }
+  A.hub = { isOpen: function () { return on; }, open: function () { location.hash = '#hub'; }, close: function () { if (on) exit(); },
+    set: function (yaw, pitch) { cam.yaw = yaw; cam.pitch = pitch || 0; kick(); }, // for tests
+    dbg: function () { return Object.keys(groups).map(function (k) { var b = new P.Box3().setFromObject(groups[k]); return k + ':' + groups[k].children.length + ' z' + (b.isEmpty() ? '-' : b.min.z.toFixed(1) + '..' + b.max.z.toFixed(1)); }).join(' | ') + ' cam z' + camera.position.z.toFixed(2); },
+    tap: function (id) { var g = groups[id]; if (g) zoomTo(id, g); } };
+
+  // pointer handlers once, on the shared canvas (they do nothing unless the apartment is on)
+  (function wire() {
+    if (typeof canvas === 'undefined' || !canvas) { setTimeout(wire, 800); return; }
+    canvas.addEventListener('pointerdown', pdown); canvas.addEventListener('pointermove', pmove); canvas.addEventListener('pointerup', pup); canvas.addEventListener('pointercancel', pup);
+  })();
+  addEventListener('resize', function () { if (on) kick(); }); addEventListener('orientationchange', function () { setTimeout(function () { if (on) kick(); }, 250); });
+  addEventListener('hashchange', route);
+
+  // entry buttons: a gold pill top right of the Kitchen screen, and a big one at the top of the Home tab
+  css();
+  var hm = document.getElementById('home');
+  if (hm) { var b = document.createElement('button'); b.id = 'aptBtn'; b.type = 'button'; b.className = 'apt-enter'; b.textContent = 'Apartment'; b.onclick = function () { location.hash = '#hub'; }; hm.appendChild(b); }
+  var hp = document.getElementById('hub');
+  if (hp && hp.classList.contains('hub')) { var c = document.createElement('button'); c.type = 'button'; c.className = 'apt-enter apt-enter-card'; c.textContent = 'Open the apartment'; c.onclick = function () { location.hash = '#hub'; }; hp.insertBefore(c, hp.firstChild); }
+  route();
 })();

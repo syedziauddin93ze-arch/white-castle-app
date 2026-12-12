@@ -123,9 +123,10 @@ window.APT = window.APT || {};
     return card;
   }
 
-  function duaNodes(list, zoneKey) {
+  function duaNodes(list, zoneKey, objs) {
+    var want = objs && objs.length ? objs.map(function (o) { return String(o).toLowerCase(); }) : null;
     var items = Array.isArray(list) ? list.filter(function (it) {
-      return it && it.zone === zoneKey;
+      return it && it.zone === zoneKey && (!want || want.indexOf(String(it.object || '').toLowerCase()) >= 0);
     }) : [];
     if (!items.length) return [el('p', 'apt-note', 'No items for this zone yet.')];
     return items.map(duaCard);
@@ -169,7 +170,7 @@ window.APT = window.APT || {};
     var load = null;
     if (zone.file === 'duas.json') {
       load = fetchJson('duas.json').then(function (list) {
-        return duaNodes(list, zone.filter);
+        return duaNodes(list, zone.filter, zone.objs);
       });
     } else if (zone.file === 'prayer-guide.json') {
       load = Promise.all([fetchJson('prayer-guide.json'), fetchJson('duas.json')]).then(function (r) {
@@ -203,7 +204,7 @@ window.APT = window.APT || {};
 
   function close() {
     seq++;
-    if (sheetEl) sheetEl.hidden = true;
+    if (sheetEl) { sheetEl.hidden = true; bodyEl.textContent = ''; } // empties the body so a TV iframe stops playing
   }
 
   function isOpen() {

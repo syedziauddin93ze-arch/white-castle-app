@@ -3,7 +3,7 @@
 // rect is [x, y, w, h] in floor-plan pixels (60px = 1 m).
 var APT = window.APT = window.APT || {};
 APT.zones = [
-  { id: 'tv', name: 'TV', rect: [232, 44, 190, 250], color: '#3d6b8a', file: null, filter: null, blurb: 'Live Makkah and Madinah. Coming later.' },
+  { id: 'tv', name: 'TV', rect: [232, 44, 190, 250], color: '#3d6b8a', file: null, filter: null, blurb: 'Live Makkah and Madinah, muted until you unmute.' },
   { id: 'books', name: 'Bookshelf', rect: [428, 44, 88, 110], color: '#8a5a2b', file: null, filter: null, blurb: 'Hadith: Bukhari and Muslim. Coming later.' },
   { id: 'prayer', name: 'Prayer corner', rect: [522, 44, 104, 170], color: '#2f7d5b', file: 'prayer-guide.json', filter: 'Prayer mat', blurb: 'How to pray, prayer times, duas.' },
   { id: 'kitchen', name: 'Kitchen', rect: [34, 104, 196, 188], color: '#b88a2e', file: null, filter: null, blurb: 'Cookbook and recipes.' },

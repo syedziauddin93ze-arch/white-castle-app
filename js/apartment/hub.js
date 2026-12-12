@@ -8,7 +8,7 @@ window.APT = window.APT || {};
   function w(px, py) { return [(px - 420) / 60, (py - 325) / 60]; }
   function zc(z) { var r = z.rect, c = w(r[0] + r[2] / 2, r[1] + r[3] / 2); return { x: c[0], z: c[1], w: r[2] / 60, d: r[3] / 60 }; }
   function build() {
-    el = document.createElement('section'); el.id = 'hub'; el.className = 'apt-hub'; el.hidden = true;
+    el = document.createElement('section'); el.id = 'aptHub'; el.className = 'apt-hub'; el.hidden = true;
     el.innerHTML = '<button type="button" class="apt-back" aria-label="Back to the kitchen">Back</button><canvas class="apt-cv"></canvas><nav class="apt-chips" aria-label="Zones"></nav>';
     document.body.appendChild(el); cv = el.querySelector('canvas');
     var st = document.createElement('style');
@@ -84,6 +84,23 @@ window.APT = window.APT || {};
   };
   function route() { if (location.hash === '#hub') A.hub.open(); else if (open) A.hub.close(); }
   addEventListener('hashchange', route); route();
-  var fb = document.getElementById('stockBtn');
-  if (fb) { var b = document.createElement('button'); b.className = fb.className; b.id = 'aptBtn'; b.type = 'button'; b.textContent = 'Apartment'; b.onclick = function () { location.hash = '#hub'; }; fb.parentNode.insertBefore(b, fb); }
+  // Entry button: a gold pill at the top right of Home (the footer is hidden under the tab bar on phones)
+  var hm = document.getElementById('home');
+  if (hm) {
+    var b = document.createElement('button'); b.id = 'aptBtn'; b.type = 'button'; b.className = 'apt-enter'; b.textContent = 'Apartment';
+    b.setAttribute('aria-label', 'Open the apartment');
+    b.onclick = function () { location.hash = '#hub'; };
+    var cs = document.createElement('style');
+    cs.textContent = '.apt-enter{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:30;padding:10px 16px;border-radius:20px;border:1px solid #8a5a1e;background:linear-gradient(#f6d584,#d9a441);color:#3a2614;font:700 15px system-ui;box-shadow:0 2px 6px rgba(0,0,0,.35)}';
+    document.head.appendChild(cs); hm.appendChild(b);
+  }
+  // Same entry at the top of the Home tab panel
+  var hp = document.getElementById('hub');
+  if (hp && hp.classList.contains('hub')) {
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'apt-enter apt-enter-card'; c.textContent = 'Open the apartment';
+    c.onclick = function () { location.hash = '#hub'; };
+    var cs2 = document.createElement('style');
+    cs2.textContent = '.apt-enter-card{position:static;display:block;width:100%;margin:0 0 12px;padding:14px 16px;font-size:17px;text-align:center}';
+    document.head.appendChild(cs2); hp.insertBefore(c, hp.firstChild);
+  }
 })();

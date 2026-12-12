@@ -1,24 +1,23 @@
 /* Theme B: modern Islamic minimal (cream, walnut, brass, olive). Loaded last, overrides the rustic chrome.
    Source file: `§ ` stands for the specificity prefix; build with tools/build-theme.sh -> theme-b.css */
-§ {}
 :root{--cream-bg:#F7F1E5;--plaster:#EFE6D2;--paper:#FCF9F2;--wn:#5B3E2B;--wn2:#7A5539;--br:#B58A3A;--br-hi:#D4AE5E;--ol:#6B7A45;--sg:#DDE2CB;--rs:#B5473A;--tx:#3A2819;--ln:rgba(91,62,43,.16);
- --ink:#3A2819;--cream:#3A2819;--cream-on-wood:#3A2819;--goldtxt:#7A5539;--saff:#7A5539;--gold:#B58A3A;--brass:#B58A3A;--brass-hi:#D4AE5E;--low:#B5473A;--mint:#6B7A45;--sage:#6B7A45;--focus:#6B7A45;--nail:none;--rivet:none;--iron:none;
+ --ink:#3A2819;--cream:#3A2819;--cream-on-wood:#F6EBD3;--goldtxt:#7A5539;--saff:#7A5539;--gold:#B58A3A;--brass:#B58A3A;--brass-hi:#D4AE5E;--low:#B5473A;--mint:#6B7A45;--sage:#6B7A45;--focus:#6B7A45;--nail:none;--rivet:none;--iron:none;
  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 6l4 10 10-4-4 10 10 4-10 4 4 10-10-4-4 10-4-10-10 4 4-10-10-4 10-4-4-10 10 4z' fill='none' stroke='%23B58A3A' stroke-opacity='.16'/%3E%3C/svg%3E")}
 html,body{background:var(--cream-bg);color:var(--tx)}
 body::before{background:var(--star),radial-gradient(ellipse at 50% 0,#FFFDF7,var(--cream-bg) 70%);box-shadow:none}
-§ .head h1,§ html.h3d .head h1{padding:6px 28px 9px;border-radius:16px;font-size:30px;color:var(--wn);text-shadow:none;letter-spacing:.2px;
+§ .head h1{padding:6px 28px 9px;border-radius:16px;font-size:30px;color:var(--wn);text-shadow:none;letter-spacing:.2px;
  background:rgba(252,249,242,.94);box-shadow:0 0 0 1.5px var(--br),0 8px 18px rgba(91,62,43,.22)}
 § .head h1::before,§ .head h1::after{display:none}
 § .tabs{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:400px;margin:0 auto;height:64px;padding:4px;border-radius:22px;border:1px solid var(--ln);
  background:var(--paper);box-shadow:0 8px 22px rgba(91,62,43,.2);gap:2px}
 § .tab{border-radius:16px;color:#8B7560;font-weight:700}
-§ .tab.on{color:var(--ol);background:var(--sg)}
+§ .tab.on{color:#4F5C33;background:var(--sg)}
 § .tab.on::after{display:none}
 § .tab svg{color:inherit}
 § .btn-gold,§ .cook,§ .zadd,§ .save{background:linear-gradient(180deg,var(--br-hi),var(--br));color:#2E1F10;border:0;border-radius:16px;box-shadow:0 3px 0 #8E6A26;text-shadow:none}
 § .btn-gold::before,§ .btn-gold::after,§ .cook::before,§ .cook::after,§ .zadd::before,§ .zadd::after{display:none}
 § .btn-ghost,§ .back,§ .zback{background:transparent;color:var(--wn);border:1.5px solid var(--br);border-radius:16px;box-shadow:none}
-§ .link-btn,§ html.h3d .link-btn{background:rgba(252,249,242,.95);color:var(--wn);border:1.5px solid var(--br);border-radius:22px;outline:0;transform:none;font:700 13px 'Nunito Sans',sans-serif;letter-spacing:0;box-shadow:0 4px 10px rgba(91,62,43,.2)}
+§ .link-btn{background:rgba(252,249,242,.95);color:var(--wn);border:1.5px solid var(--br);border-radius:22px;transform:none;font:700 13px 'Nunito Sans',sans-serif;letter-spacing:0;box-shadow:0 4px 10px rgba(91,62,43,.2)}
 § .chip,§ .opt,§ .qchip,§ .zone-map button,§ .spill{background:var(--paper);color:var(--wn);border:1.5px solid var(--ln);border-radius:22px;box-shadow:none}
 § .chip::before,§ .chip::after,§ .opt::before,§ .opt::after,§ .qchip::before,§ .qchip::after,§ .spill::before,§ .spill::after,§ .zone-map button::before,§ .zone-map button::after{display:none}
 § .chip[aria-pressed="true"],§ .opt[aria-pressed="true"],§ .spill[aria-pressed="true"]{background:var(--ol);color:#fff;border-color:var(--ol)}
@@ -28,7 +27,6 @@ body::before{background:var(--star),radial-gradient(ellipse at 50% 0,#FFFDF7,var
 § .glance-in{clip-path:none;border-radius:18px;background:var(--paper);border:1px solid var(--ln);box-shadow:0 2px 0 rgba(181,138,58,.18),0 8px 18px rgba(91,62,43,.12);color:var(--tx)}
 § .glance-in::before,§ .glance-in::after{display:none}
 § .sheet{border:0;border-radius:26px 26px 0 0;background:var(--cream-bg);color:var(--tx);box-shadow:0 -10px 34px rgba(60,40,20,.3)}
-§ .sheet .grab::before,§ .grab::before{background:var(--ln)}
 § .tinput{border:1.5px solid var(--ln);border-radius:12px;background:var(--paper);color:var(--tx);box-shadow:none}
 § .tinput:focus{border-color:var(--ol)}
 § .toast{border-radius:14px;clip-path:none;background:var(--wn);color:#FBF3E2;box-shadow:0 8px 20px rgba(0,0,0,.3)}
@@ -58,7 +56,7 @@ body::before{background:var(--star),radial-gradient(ellipse at 50% 0,#FFFDF7,var
 § .cs-find input,§ .cs-yt input{border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--tx);box-shadow:none}
 /* shelf tags and door chip */
 § .door-chip,§ .door-chip.alert{background:var(--paper);color:var(--wn);border:1.5px solid var(--br);border-radius:22px;box-shadow:0 4px 10px rgba(91,62,43,.2)}
-§ .sub,§ html.h3d .sub{background:rgba(252,249,242,.94);color:var(--wn);border-radius:14px;box-shadow:0 0 0 1px var(--ln),0 4px 10px rgba(91,62,43,.15)}
+§ .sub{background:rgba(252,249,242,.94);color:var(--wn);border-radius:14px;box-shadow:0 0 0 1px var(--ln),0 4px 10px rgba(91,62,43,.15)}
 /* Shop */
 § .shop-st{background:radial-gradient(ellipse at 50% 90%,rgba(181,138,58,.18),transparent 70%),linear-gradient(#EFE6D2,#E6D9BD);border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--br),0 8px 18px rgba(91,62,43,.15)}
 § .shop-send{border:0;border-radius:16px;background:linear-gradient(180deg,var(--br-hi),var(--br));color:#2E1F10;box-shadow:0 3px 0 #8E6A26}
@@ -72,7 +70,6 @@ body::before{background:var(--star),radial-gradient(ellipse at 50% 0,#FFFDF7,var
 § .irons{display:none}
 § .grab{width:40px;height:4px;border-radius:2px;background:var(--ln);border:0;box-shadow:none;margin:0 auto 10px}
 § .sheet .grab::before{background:none}
-§ .sheet{border-top-width:0}
 § .icon-btn{background:var(--paper);color:var(--wn);border:1.5px solid var(--br);box-shadow:none}
 § .step-btn,§ #sheetWrap .step-btn{background:linear-gradient(180deg,var(--br-hi),var(--br));color:#2E1F10;border:0;text-shadow:none;box-shadow:0 3px 0 #8E6A26}
 § .field label,§ .alab{color:var(--wn)}
@@ -81,3 +78,4 @@ body::before{background:var(--star),radial-gradient(ellipse at 50% 0,#FFFDF7,var
 § .sheet::-webkit-scrollbar-thumb{background:var(--br)}
 § .sheet input,§ .sheet select,§ .sheet textarea{border:1.5px solid var(--ln);border-radius:12px;background:var(--paper);color:var(--tx);box-shadow:none}
 § .sheet input:focus{border-color:var(--ol);outline-color:var(--ol)}
+§ .door-chip.alert{background:var(--rs);border-color:var(--rs);color:#fff}

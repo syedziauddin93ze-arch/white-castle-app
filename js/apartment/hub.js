@@ -139,7 +139,7 @@ window.APT = window.APT || {};
         (R.props || []).forEach(function (it) {
           var gid = it.obj || 'decor';
           if (!rgroups[gid]) { var g = new P.Group(); if (gid !== 'decor') g.userData.aptObj = gid; rgroups[gid] = g; roomG.add(g); }
-          var g2 = rgroups[gid];
+          var g2 = rgroups[gid]; var pr = proc(it); if (pr) { pr.position.set(it.x, it.y || 0, it.z); pr.rotation.y = it.ry || 0; g2.add(pr); return; }
           A.glb(it.f).then(function (gl) { if (roomG && g2.parent) { g2.add(place(gl, it)); need = true; kick(); } }).catch(function (e) { console.warn('apt glb fail ' + it.f + ' ' + (e && (e.message || e))); });
         });
         cam.x = R.inside.x; cam.y = 1.6; cam.z = R.inside.z + DZ; cam.yaw = R.yawIn; cam.pitch = -0.05; vel.y = vel.p = 0; need = true; kick();
@@ -171,6 +171,24 @@ window.APT = window.APT || {};
     var sign = new P.Mesh(new P.PlaneGeometry(0.5, 0.125), new P.MeshBasicMaterial({ map: t })); sign.position.set(0, h + 0.28, 0.06); g.add(sign);
     return g;
   }
+  function basinProp(it) {
+    var g = new P.Group(), ce = new P.MeshStandardMaterial({ color: 0xf3f1ec, roughness: 0.22, metalness: 0.0 });
+    var br = M.brass || new P.MeshStandardMaterial({ color: 0xb58a2e, roughness: 0.35, metalness: 0.6 });
+    function lathe(pts, m, seg) { var v = pts.map(function (a) { return new P.Vector2(a[0], a[1]); }); return new P.Mesh(new P.LatheGeometry(v, seg || 56), m); }
+    var ped = lathe([[0.001, 0], [0.13, 0], [0.14, 0.02], [0.10, 0.12], [0.075, 0.35], [0.07, 0.6], [0.09, 0.74], [0.001, 0.76]], ce); g.add(ped);
+    var bowl = lathe([[0.001, 0.74], [0.16, 0.76], [0.27, 0.84], [0.32, 0.93], [0.325, 0.96], [0.31, 0.965], [0.295, 0.95], [0.25, 0.88], [0.12, 0.83], [0.001, 0.82]], ce, 64); bowl.material.side = P.DoubleSide; g.add(bowl);
+    var rim = new P.Mesh(new P.TorusGeometry(0.318, 0.012, 14, 64), ce); rim.rotation.x = Math.PI / 2; rim.position.y = 0.962; g.add(rim);
+    var col = new P.Mesh(new P.CylinderGeometry(0.018, 0.022, 0.26, 20), br); col.position.set(0, 1.08, -0.2); g.add(col);
+    var arm = new P.Mesh(new P.CylinderGeometry(0.014, 0.014, 0.2, 20), br); arm.rotation.x = Math.PI / 2; arm.position.set(0, 1.2, -0.1); g.add(arm);
+    var tip = new P.Mesh(new P.CylinderGeometry(0.014, 0.011, 0.05, 20), br); tip.position.set(0, 1.17, 0.0); g.add(tip);
+    [-0.07, 0.07].forEach(function (x) { var k = new P.Mesh(new P.CylinderGeometry(0.02, 0.02, 0.05, 20), br); k.position.set(x, 1.0, -0.22); g.add(k); var h = new P.Mesh(new P.SphereGeometry(0.026, 20, 14), br); h.position.set(x, 1.04, -0.22); g.add(h); });
+    g.scale.setScalar(it.s || 1); return g;
+  }
+  function proc(it) {
+    if (it.kind === 'door') return doorProp(it);
+    if (it.kind === 'basin') return basinProp(it);
+    return null;
+  }
   function place(gltf, it) {
     var o = gltf.scene.clone(true), box3 = new P.Box3().setFromObject(o), sz = box3.getSize(new P.Vector3()), mx = Math.max(sz.x, sz.y, sz.z) || 1, k = (it.s || 1) / mx;
     o.traverse(function (n) { n.castShadow = n.receiveShadow = false; [].concat(n.material || []).forEach(function (m) { if (m.metalness > 0.2) m.metalness = 0.2; if (m.roughness < 0.5) m.roughness = 0.6; }); });
@@ -183,7 +201,7 @@ window.APT = window.APT || {};
     if (A.buildAreas) { areaG = A.buildAreas(P, M); hallG.add(areaG); }
     (A.props || []).forEach(function (it) {
       var g = gr(it.obj || 'decor');
-      if (it.kind === 'door') { var d = doorProp(it); d.position.set(it.x, 0, it.z); d.rotation.y = it.ry || 0; g.add(d); return; }
+      var pr = proc(it); if (pr) { pr.position.set(it.x, it.y || 0, it.z); pr.rotation.y = it.ry || 0; g.add(pr); return; }
       A.glb(it.f).then(function (gl) { if (!aptG) return; g.add(place(gl, it)); need = true; kick(); }).catch(function (e) { console.warn('apt glb fail ' + it.f + ' ' + (e && (e.message || e))); });
     });
   }

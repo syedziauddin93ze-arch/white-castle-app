@@ -65,6 +65,8 @@ APT.props = [
   { f: 'polyhaven_plant_floor-tall_lite.glb', x: 6.1, z: 9.2, ry: 0, s: 1.3 },
   { kind: 'door', x: 0, z: 10.78, ry: Math.PI, w: 1.1, h: 2.2, label: 'Front door', obj: 'door' },
 
+  { f: 'ph/rubber_boots/rubber_boots.gltf', x: 1.6, z: 10.4, ry: Math.PI, s: 0.35, obj: 'door' },
+  { f: 'ph/worn_metal_rack/worn_metal_rack.gltf', x: 1.6, z: 10.6, ry: Math.PI, s: 1.0, obj: 'door' },
   // ---- DOORS (procedural) ----
   { kind: 'door', x: -6.35, z: 10.2, ry: Math.PI / 2, w: 1.0, h: 2.2, label: 'Bedroom', obj: 'bedroom' },
   { kind: 'door', x: 6.35, z: 10.2, ry: -Math.PI / 2, w: 1.0, h: 2.2, label: 'Washroom', obj: 'washroom' },

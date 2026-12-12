@@ -36,15 +36,6 @@ APT.props = [
   { kind: 'calig', x: 5.0, z: 2.36, y: 1.65, ry: 0, w: 0.7 },
   // ---- MODERN ARAB LIVING SET (one palette: cream, walnut, brass, terracotta) ----
   // Focal wall is the west wall. Console and TV against it, sofa facing it, rug under both.
-  { kind: 'rug', x: -4.55, z: 6.2, ry: Math.PI / 2, w: 2.3, l: 3.2 },
-  { kind: 'console', x: -6.17, z: 6.2, ry: Math.PI / 2, s: 1.0, obj: 'tv' },
-  { kind: 'tv', x: -6.2, z: 6.2, y: 0.63, ry: Math.PI / 2, s: 1.0, obj: 'tv' },
-  { kind: 'sofa', x: -3.35, z: 6.2, ry: -Math.PI / 2, s: 1.0, obj: 'sofa' },
-  { kind: 'coffee', x: -4.75, z: 6.2, s: 1.0, obj: 'sofa' },
-  { kind: 'pendant', x: -4.75, z: 6.2, y: 2.05, s: 1.3 },
-  { kind: 'niche', x: -6.38, z: 4.7, y: 0.45, ry: Math.PI / 2, w: 0.7, h: 1.35 },
-  { kind: 'screen', x: -6.38, z: 7.9, y: 0.45, ry: Math.PI / 2, w: 0.9, h: 1.7 },
-  { f: 'polyhaven_plant_floor-tall_lite.glb', x: -5.95, z: 3.95, ry: 0, s: 1.7 },
   { kind: 'dining', x: 4.7, z: 7.4, s: 1.0, obj: 'dining' },
   { kind: 'jug', x: 4.5, z: 7.3, y: 0.77, ry: 0, s: 1.0, obj: 'dining' },
   { kind: 'dates', x: 4.95, z: 7.5, y: 0.77, ry: 0, s: 1.0, obj: 'dining' },
@@ -53,6 +44,7 @@ APT.props = [
   { kind: 'bookshelf', x: 3.4, z: 2.5, ry: 0, s: 1.0, obj: 'books' },
   { kind: 'bench', x: 1.6, z: 10.6, ry: Math.PI, s: 1.0, obj: 'door' },
   // ---- DOORS (procedural) ----
+  { kind: 'door', x: -6.35, z: 6.1, ry: Math.PI / 2, w: 1.0, h: 2.2, label: 'Living room', obj: 'living' },
   { kind: 'door', x: -6.35, z: 10.2, ry: Math.PI / 2, w: 1.0, h: 2.2, label: 'Bedroom', obj: 'bedroom' },
   { kind: 'door', x: 6.35, z: 10.2, ry: -Math.PI / 2, w: 1.0, h: 2.2, label: 'Washroom', obj: 'washroom' },
   { kind: 'door', x: -3.6, z: 10.75, ry: Math.PI, w: 1.0, h: 2.2, label: 'Garage', obj: 'garage' },
@@ -77,6 +69,7 @@ APT.objs = {
   dining: { name: 'Dining', zone: 'dining', custom: null, d: 2.6, h: 0.8 },
   kitchen: { name: 'Kitchen', zone: 'kitchen', custom: null, d: 2.8, h: 1.2 },
   door: { name: 'Front door', zone: 'door', custom: null, d: 2.6, h: 1.2 },
+  living: { name: 'Living room', zone: null, custom: null, d: 2.4, h: 1.2 },
   bedroom: { name: 'Bedroom', zone: 'bedroom', custom: null, d: 2.4, h: 1.2 },
   washroom: { name: 'Washroom', zone: 'washroom', custom: null, d: 2.4, h: 1.2 },
   garage: { name: 'Garage', zone: 'garage', custom: null, d: 2.6, h: 1.2 },

@@ -12,6 +12,6 @@ APT.zones = [
   { id: 'bedroom', name: 'Bedroom', rect: [634, 44, 172, 202], color: '#3d5a96', file: 'duas.json', filter: 'bedroom', blurb: 'Sleep, waking and dressing.' },
   { id: 'washroom', name: 'Washroom', rect: [634, 254, 172, 178], color: '#2a8a96', file: 'duas.json', filter: 'washroom', blurb: 'Wudu and washroom duas.' },
   { id: 'garage', name: 'Garage and car', rect: [34, 440, 262, 166], color: '#c0572b', file: 'duas.json', filter: 'Garage and car', blurb: 'Travel duas.' },
-  { id: 'gym', name: 'Gym', rect: [394, 440, 232, 166], color: '#6b6f78', file: 'gym.json', filter: null, blurb: 'Exercises and tracking. Coming later.' }
+  { id: 'gym', name: 'Gym', rect: [394, 440, 232, 166], color: '#6b6f78', file: 'gym.json', filter: null, blurb: 'Exercise library and workout log.' }
 ];
 APT.PLAN = { x0: 30, y0: 40, w: 780, h: 570, s: 60 };

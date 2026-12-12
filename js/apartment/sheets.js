@@ -153,6 +153,12 @@ window.APT = window.APT || {};
     if (zone.color) sheetEl.style.borderTop = '3px solid ' + zone.color;
     sheetEl.hidden = false;
 
+    var mod = window.APT.modules && window.APT.modules[zone.id];
+    if (mod) { // a zone module (gym) renders its own body
+      setBody([]);
+      try { mod(bodyEl, zone); } catch (e) { setBody([el('p', 'apt-error', 'Could not load this section.')]); }
+      return;
+    }
     if (!zone.file) {
       setBody([]);
       return;
@@ -186,6 +192,8 @@ window.APT = window.APT || {};
 
     load.then(function (nodes) {
       if (my !== seq) return;
+      var top = window.APT.tops && window.APT.tops[zone.id]; // a zone card shown above the list (prayer times)
+      if (top) { try { nodes = [top(zone)].concat(nodes); } catch (e) { } }
       setBody(nodes);
     }).catch(function () {
       if (my !== seq) return;

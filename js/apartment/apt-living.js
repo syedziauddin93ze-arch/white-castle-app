@@ -7,7 +7,7 @@
 window.APT = window.APT || {};
 (function () {
   var A = window.APT;
-  var OX = -7.2, OZ = 8.9, RD = 4.2;
+  var OX = -7.2, OZ = 8.9, RD = 4.2, GAIN = 1.9;
 
   A.rooms = A.rooms || {};
   A.rooms.living = {
@@ -28,7 +28,7 @@ window.APT = window.APT || {};
   function L(x, y, z) { return [x, z, -y]; }
 
   function buildLiving(ctx) {
-    var P = ctx.P, ui = ctx.ui, camera = ctx.camera, W = new P.Group(), dead = false;
+    var P = ctx.P, roomG = ctx.roomG, ui = ctx.ui, camera = ctx.camera, W = new P.Group(), dead = false;
     W.position.set(OX, 0, OZ); W.rotation.y = Math.PI / 2; roomG.add(W);
     var low = false; try { low = localStorage.getItem('aptq') === 'low'; } catch (e) { }
     var snd = true; try { snd = localStorage.getItem('aptsnd') !== 'off'; } catch (e) { }
@@ -42,8 +42,8 @@ window.APT = window.APT || {};
         if (!o.isMesh) return;
         var m = o.material, t = m.emissiveMap || m.map;
         if (t) { t.encoding = P.sRGBEncoding; t.anisotropy = 4; }
-        o.material = new P.MeshBasicMaterial({ map: t || null, color: t ? 0xffffff : (m.color ? m.color.getHex() : 0x808080), side: P.DoubleSide });
-        o.frustumCulled = true;
+        o.material = new P.MeshBasicMaterial({ map: t || null, color: t ? 0xffffff : (m.color ? m.color.getHex() : 0x808080), side: P.DoubleSide, toneMapped: false });
+        o.material.color.setRGB(GAIN * 1.06, GAIN * 0.98, GAIN * 0.86);
       });
       W.add(s); ctx.kick();
     }).catch(function (e) { console.warn('living glb ' + (e && (e.message || e))); });
@@ -116,8 +116,8 @@ window.APT = window.APT || {};
     dg.setAttribute('position', new P.BufferAttribute(dp, 3)); dg.setAttribute('b', new P.BufferAttribute(db, 1));
     var dustM = new P.ShaderMaterial({
       uniforms: { t: { value: soft }, s: { value: 1 } }, transparent: true, depthWrite: false, blending: P.AdditiveBlending,
-      vertexShader: 'attribute float b;varying float vb;uniform float s;void main(){vb=b;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=(0.9+b*1.6)*s*(2.4/-mv.z)*90.;gl_Position=projectionMatrix*mv;}',
-      fragmentShader: 'uniform sampler2D t;varying float vb;void main(){float a=texture2D(t,gl_PointCoord).a;gl_FragColor=vec4(vec3(1.,.93,.78),a*(.10+vb*.75));}'
+      vertexShader: 'attribute float b;varying float vb;uniform float s;void main(){vb=b;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=(0.7+b*1.1)*s*(2.4/-mv.z)*34.;gl_Position=projectionMatrix*mv;}',
+      fragmentShader: 'uniform sampler2D t;varying float vb;void main(){float a=texture2D(t,gl_PointCoord).a;gl_FragColor=vec4(vec3(1.,.93,.78),a*(.16+vb*.8));}'
     });
     var dust = new P.Points(dg, dustM); dust.frustumCulled = false; live.add(dust);
 

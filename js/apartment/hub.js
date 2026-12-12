@@ -6,6 +6,7 @@ window.APT = window.APT || {};
 (function () {
   var A = window.APT, P = THREE;
   var on = false, aptG = null, areaG = null, groups = {}, ui = null, raf = 0, need = false, zoomed = null, ray = null, ndc = null, leaving = false;
+  var inRoom = null, roomG = null, rgroups = {}, fade = null;
   var cam = { x: 0, y: 1.6, z: 0, yaw: 0, pitch: 0 }, tw = null, back = null, lastT = 0;
   var drag = null, vel = { y: 0, p: 0 }, START = { x: 0, y: 1.6, z: 9.0, yaw: 0, pitch: -0.03 };
   var KY = 0.0042, PMAX = 0.62;
@@ -26,7 +27,8 @@ window.APT = window.APT || {};
     ui = document.createElement('div'); ui.className = 'apt-ui'; ui.hidden = true;
     ui.innerHTML = '<button type="button" class="apt-back" aria-label="Back">Back</button><div class="apt-hint">Drag to look around. Tap an object.</div>';
     document.body.appendChild(ui);
-    ui.querySelector('.apt-back').onclick = function () { if (zoomed) unzoom(); else location.hash = '#'; };
+    ui.querySelector('.apt-back').onclick = function () { if (zoomed) unzoom(); else if (inRoom) leaveRoom(); else location.hash = '#'; };
+    fade = document.createElement('div'); fade.style.cssText = 'position:absolute;inset:0;background:#000;opacity:0;transition:opacity .22s;pointer-events:none'; ui.insertBefore(fade, ui.firstChild);
   }
 
   // ---- camera ----
@@ -92,27 +94,71 @@ window.APT = window.APT || {};
     var r = canvas.getBoundingClientRect(); ndc = ndc || new P.Vector2(); ray = ray || new P.Raycaster();
     ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     camera.updateMatrixWorld(true); ray.setFromCamera(ndc, camera);
-    var list = [aptG, areaG]; if (typeof doorHinge !== 'undefined' && doorHinge) { doorHinge.userData.aptObj = 'pantry'; list.push(doorHinge); }
+    var list = inRoom ? [roomG] : [aptG, areaG]; if (!inRoom && typeof doorHinge !== 'undefined' && doorHinge) { doorHinge.userData.aptObj = 'pantry'; list.push(doorHinge); }
     var hits = ray.intersectObjects(list.filter(Boolean), true), g = null;
     for (var i = 0; i < hits.length && !g; i++) g = groupOf(hits[i].object);
     if (g) zoomTo(g.userData.aptObj, g);
   }
   function zoomTo(id, g) {
     if (id === 'pantry') { exit(function () { requestAnimationFrame(function () { layoutHome(); openRoom('pantry'); }); }); return; }
-    var def = (A.objs || {})[id]; if (!def) return;
+    if (!inRoom && A.rooms && A.rooms[id]) { enterRoom(id); return; }
+    var def = (inRoom ? A.rooms[inRoom].objs : (A.objs || {}))[id]; if (!def) return;
     var bb = new P.Box3().setFromObject(g); if (bb.isEmpty()) return;
     var c = bb.getCenter(new P.Vector3()), d = (def.d || 2.4) * 1.25, ty = Math.min(c.y, 2.0);
     var dx = cam.x - c.x, dz = cam.z - c.z, L = Math.hypot(dx, dz) || 1;
-    var p = { x: Math.max(-6, Math.min(6, c.x + dx / L * d)), y: Math.min(1.7, Math.max(1.2, ty + 0.2)), z: Math.max(DZ + 2.9, Math.min(DZ + 11.4, c.z + dz / L * d)) };
+    var bd = inRoom ? A.rooms[inRoom].bounds : { x0: -6, x1: 6, z0: 2.9, z1: 11.4 };
+    var p = { x: Math.max(bd.x0 + 0.3, Math.min(bd.x1 - 0.3, c.x + dx / L * d)), y: Math.min(1.7, Math.max(1.2, ty + 0.2)), z: Math.max(DZ + bd.z0 + (inRoom ? 0.3 : 0), Math.min(DZ + bd.z1 - (inRoom ? 0.3 : 0), c.z + dz / L * d)) };
     var q = { x: c.x, y: ty, z: c.z }, a = lookTo(p, q); a.pitch -= ((innerHeight > innerWidth) ? 0.55 : 0.2);
     back = { x: cam.x, y: cam.y, z: cam.z, yaw: cam.yaw, pitch: cam.pitch }; zoomed = id;
     p.yaw = a.yaw; p.pitch = a.pitch; fly(p, 900);
-    var z = def.zone ? (A.zones || []).filter(function (k) { return k.id === def.zone; })[0] : null;
+    var z = (!def.custom && def.file) ? { id: id, name: def.name, blurb: def.blurb, file: def.file, filter: def.filter, objs: def.objs, color: '#b88a2e' } : def.zone ? (A.zones || []).filter(function (k) { return k.id === def.zone; })[0] : null;
     if (!z && def.custom) z = { id: id, name: def.custom.name, blurb: def.custom.blurb, file: def.custom.file, filter: def.custom.filter, objs: def.custom.objs, color: '#b88a2e' };
     if (z) A.sheet.open(z);
     var h = ui.querySelector('.apt-hint'); if (h) h.style.opacity = 0;
   }
   function unzoom() { A.sheet.close(); var b = back; zoomed = null; back = null; if (b) fly(b, 800); }
+
+
+  // ---- rooms behind the doors ----
+  function wait(ms, f) { setTimeout(f, ms); }
+  function fadeTo(o, f) { fade.style.opacity = o; wait(240, f); }
+  function disposeRoom() {
+    if (!roomG) return; if (roomG.parent) roomG.parent.remove(roomG);
+    roomG.traverse(function (o) { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(function (m) { if (m.userData && m.userData.shared) return; ['map', 'normalMap', 'roughnessMap', 'bumpMap', 'metalnessMap', 'aoMap'].forEach(function (k) { if (m[k]) m[k].dispose(); }); m.dispose(); }); });
+    roomG = null; rgroups = {};
+  }
+  function enterRoom(id) {
+    var R = A.rooms[id]; if (!R || tw || inRoom) return;
+    A.sheet.close(); zoomed = null; back = null;
+    var st = { x: R.stand.x, y: 1.6, z: R.stand.z + DZ }, door = { x: R.bounds.x0 < 0 ? R.bounds.x1 : R.bounds.x0, y: 1.5, z: R.stand.z + DZ };
+    var a = lookTo(st, door); st.yaw = a.yaw; st.pitch = -0.02;
+    fly(st, 800, function () {
+      fadeTo(1, function () {
+        roomG = new P.Group(); hallG.add(roomG); rgroups = {};
+        roomG.add(A.buildRoomShell(P, R, 3.0)); inRoom = id;
+        (R.props || []).forEach(function (it) {
+          var gid = it.obj || 'decor';
+          if (!rgroups[gid]) { var g = new P.Group(); if (gid !== 'decor') g.userData.aptObj = gid; rgroups[gid] = g; roomG.add(g); }
+          var g2 = rgroups[gid];
+          A.glb(it.f).then(function (gl) { if (roomG && g2.parent) { g2.add(place(gl, it)); need = true; kick(); } }).catch(function (e) { console.warn('apt glb fail ' + it.f + ' ' + (e && (e.message || e))); });
+        });
+        cam.x = R.inside.x; cam.y = 1.6; cam.z = R.inside.z + DZ; cam.yaw = R.yawIn; cam.pitch = -0.05; vel.y = vel.p = 0; need = true; kick();
+        var h = ui.querySelector('.apt-hint'); if (h) { h.textContent = R.name + '. Tap an object.'; h.style.opacity = 1; }
+        wait(60, function () { fade.style.opacity = 0; });
+      });
+    });
+  }
+  function leaveRoom() {
+    var R = A.rooms[inRoom]; if (!R || tw) return;
+    A.sheet.close(); zoomed = null; back = null;
+    fadeTo(1, function () {
+      var sx = R.stand.x, face = R.bounds.x0 < 0 ? -Math.PI / 2 : Math.PI / 2;
+      cam.x = sx; cam.y = 1.6; cam.z = R.stand.z + DZ; cam.yaw = face; cam.pitch = -0.02; vel.y = vel.p = 0;
+      disposeRoom(); inRoom = null; need = true; kick();
+      var h = ui.querySelector('.apt-hint'); if (h) { h.textContent = 'Drag to look around. Tap an object.'; h.style.opacity = 1; }
+      wait(60, function () { fade.style.opacity = 0; });
+    });
+  }
 
   // ---- building the room ----
   function doorProp(it) {
@@ -150,7 +196,7 @@ window.APT = window.APT || {};
         [].concat(o.material || []).forEach(function (m) { if (keep.indexOf(m) >= 0 || (m.userData && m.userData.shared)) return; ['map', 'normalMap', 'roughnessMap', 'bumpMap', 'metalnessMap', 'aoMap'].forEach(function (k) { if (m[k]) m[k].dispose(); }); m.dispose(); });
       });
     });
-    aptG = areaG = null; groups = {}; A.glbReset();
+    aptG = areaG = null; groups = {}; disposeRoom(); inRoom = null; A.glbReset();
   }
 
   // ---- enter / exit ----
@@ -166,7 +212,7 @@ window.APT = window.APT || {};
     return true;
   }
   function exit(then) {
-    if (!on || leaving) return; leaving = true; A.sheet.close(); zoomed = null; back = null;
+    if (!on || leaving) return; leaving = true; if (inRoom) { disposeRoom(); inRoom = null; var h0 = ui.querySelector('.apt-hint'); if (h0) h0.textContent = 'Drag to look around. Tap an object.'; fade.style.opacity = 0; } A.sheet.close(); zoomed = null; back = null;
     var m = homeMetrics(); fly({ x: 0, y: 1.55, z: 2.22 + DZ + m.d, yaw: 0, pitch: 0 }, 900, function () {
       on = false; document.body.classList.remove('apt-on'); ui.hidden = true; document.documentElement.style.overflow = '';
       dispose(); camera.rotation.order = 'XYZ'; camera.rotation.set(0, 0, 0); T.homeStart(); window.scrollTo(0, 0); leaving = false;
@@ -180,7 +226,7 @@ window.APT = window.APT || {};
   A.hub = { isOpen: function () { return on; }, open: function () { location.hash = '#hub'; }, close: function () { if (on) exit(); },
     set: function (yaw, pitch) { cam.yaw = yaw; cam.pitch = pitch || 0; kick(); }, // for tests
     dbg: function () { return Object.keys(groups).map(function (k) { var b = new P.Box3().setFromObject(groups[k]); return k + ':' + groups[k].children.length + ' z' + (b.isEmpty() ? '-' : b.min.z.toFixed(1) + '..' + b.max.z.toFixed(1)); }).join(' | ') + ' cam z' + camera.position.z.toFixed(2); },
-    tap: function (id) { var g = groups[id]; if (g) zoomTo(id, g); } };
+    tap: function (id) { var g = (inRoom ? rgroups : groups)[id]; if (g) zoomTo(id, g); } };
 
   // pointer handlers once, on the shared canvas (they do nothing unless the apartment is on)
   (function wire() {

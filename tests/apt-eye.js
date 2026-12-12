@@ -9,11 +9,12 @@ const [,, port, tag, ...views]=process.argv; // node tests/apt-eye.js <port> <ta
  let i=0;
  for(const v of views){i++;
   if(v.startsWith('tap:')){await p.evaluate(id=>APT.hub.tap(id),v.slice(4));}
+  else if(v==='wait'){await p.waitForTimeout(3000);}
   else if(v==='hide'){await p.evaluate(()=>APT.sheet.close());}
   else if(v==='dbg'){console.log(await p.evaluate(()=>APT.hub.dbg()));}
   else if(v==='back'){await p.click('.apt-back');}
   else{const [y,pi]=v.split(',').map(Number);await p.evaluate(([y,pi])=>APT.hub.set(y,pi),[y,pi||0]);}
-  await p.waitForTimeout(2500);await p.screenshot({path:`/tmp/shots/${tag}-${i}-${v.replace(/\W/g,'_')}.png`});
+  await p.waitForTimeout(v.startsWith('tap:')?4500:3500);await p.screenshot({path:`/tmp/shots/${tag}-${i}-${v.replace(/\W/g,'_')}.png`});
  }
  console.log(JSON.stringify({on:await p.evaluate(()=>APT.hub.isOpen()),errs}));await b.close();
 })();

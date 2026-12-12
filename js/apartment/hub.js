@@ -6,6 +6,7 @@ window.APT = window.APT || {};
 (function () {
   var A = window.APT, P = THREE;
   var on = false, aptG = null, areaG = null, groups = {}, ui = null, raf = 0, need = false, zoomed = null, ray = null, ndc = null, leaving = false;
+  A.hubKick = function () { need = true; kick(); };
   var inRoom = null, roomG = null, rgroups = {}, fade = null;
   var cam = { x: 0, y: 1.6, z: 0, yaw: 0, pitch: 0 }, tw = null, back = null, lastT = 0;
   var drag = null, vel = { y: 0, p: 0 }, START = { x: 0, y: 1.6, z: 9.0, yaw: 0, pitch: -0.03 };
@@ -105,10 +106,10 @@ window.APT = window.APT || {};
     var def = (inRoom ? A.rooms[inRoom].objs : (A.objs || {}))[id]; if (!def) return;
     var bb = new P.Box3().setFromObject(g); if (bb.isEmpty()) return;
     var c = bb.getCenter(new P.Vector3()), d = (def.d || 2.4) * 1.25, ty = Math.min(c.y, 2.0);
-    var dx = cam.x - c.x, dz = cam.z - c.z, L = Math.hypot(dx, dz) || 1;
+    var dx = cam.x - c.x, dz = cam.z - c.z, L = Math.hypot(dx, dz) || 1; if (def.appr) { dx = def.appr[0]; dz = def.appr[1]; L = Math.hypot(dx, dz); }
     var bd = inRoom ? A.rooms[inRoom].bounds : { x0: -6, x1: 6, z0: 2.9, z1: 11.4 };
     var p = { x: Math.max(bd.x0 + 0.3, Math.min(bd.x1 - 0.3, c.x + dx / L * d)), y: Math.min(1.7, Math.max(1.2, ty + 0.2)), z: Math.max(DZ + bd.z0 + (inRoom ? 0.3 : 0), Math.min(DZ + bd.z1 - (inRoom ? 0.3 : 0), c.z + dz / L * d)) };
-    var q = { x: c.x, y: ty, z: c.z }, a = lookTo(p, q); a.pitch -= ((innerHeight > innerWidth) ? 0.55 : 0.2);
+    var q = { x: c.x, y: ty, z: c.z }, a = lookTo(p, q); a.pitch -= ((innerHeight > innerWidth) ? 0.38 : 0.15);
     back = { x: cam.x, y: cam.y, z: cam.z, yaw: cam.yaw, pitch: cam.pitch }; zoomed = id;
     p.yaw = a.yaw; p.pitch = a.pitch; fly(p, 900);
     var z = (!def.custom && def.file) ? { id: id, name: def.name, blurb: def.blurb, file: def.file, filter: def.filter, objs: def.objs, color: '#b88a2e' } : def.zone ? (A.zones || []).filter(function (k) { return k.id === def.zone; })[0] : null;
@@ -187,6 +188,8 @@ window.APT = window.APT || {};
   function proc(it) {
     if (it.kind === 'door') return doorProp(it);
     if (it.kind === 'basin') return basinProp(it);
+    if (A.kitProcs && A.kitProcs[it.kind]) return A.kitProcs[it.kind](it, P);
+    if (A.procs && A.procs[it.kind]) { var q = A.procs[it.kind](it, P, M); if (it.s && it.kind !== 'jug' && it.kind !== 'dates' && it.kind !== 'rehal') q.scale.setScalar(it.s); return q; }
     return null;
   }
   function place(gltf, it) {
@@ -214,7 +217,7 @@ window.APT = window.APT || {};
         [].concat(o.material || []).forEach(function (m) { if (keep.indexOf(m) >= 0 || (m.userData && m.userData.shared)) return; ['map', 'normalMap', 'roughnessMap', 'bumpMap', 'metalnessMap', 'aoMap'].forEach(function (k) { if (m[k]) m[k].dispose(); }); m.dispose(); });
       });
     });
-    aptG = areaG = null; groups = {}; disposeRoom(); inRoom = null; A.glbReset();
+    aptG = areaG = null; groups = {}; disposeRoom(); inRoom = null; A.glbReset(); if (A.kitReset) A.kitReset();
   }
 
   // ---- enter / exit ----
@@ -242,6 +245,8 @@ window.APT = window.APT || {};
     else if (on) exit();
   }
   A.hub = { isOpen: function () { return on; }, open: function () { location.hash = '#hub'; }, close: function () { if (on) exit(); },
+    areas: function () { return areaG; },
+    pos: function (x, y, z, yaw, pitch) { cam.x = x; cam.y = y; cam.z = z + DZ; cam.yaw = yaw; cam.pitch = pitch || 0; kick(); },
     set: function (yaw, pitch) { cam.yaw = yaw; cam.pitch = pitch || 0; kick(); }, // for tests
     dbg: function () { return Object.keys(groups).map(function (k) { var b = new P.Box3().setFromObject(groups[k]); return k + ':' + groups[k].children.length + ' z' + (b.isEmpty() ? '-' : b.min.z.toFixed(1) + '..' + b.max.z.toFixed(1)); }).join(' | ') + ' cam z' + camera.position.z.toFixed(2); },
     tap: function (id) { var g = (inRoom ? rgroups : groups)[id]; if (g) zoomTo(id, g); } };

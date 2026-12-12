@@ -77,9 +77,9 @@ APT.buildAreas = function (THREE, M) {
     });
   }
 
-  function hardwoodMat(rx, ry) {
+  function hardwoodMat(rx, ry, col) {
     return std({
-      color: 0xffffff,
+      color: col === undefined ? 0xffffff : col,
       map: tex('tex/hardwood2_diffuse.jpg', true, rx, ry),
       bumpMap: tex('tex/hardwood2_bump.jpg', false, rx, ry),
       bumpScale: 0.5,
@@ -106,10 +106,10 @@ APT.buildAreas = function (THREE, M) {
   // ---------- FLOOR PATCHES ----------
 
   // Living: warm hardwood.
-  floorPatch(-6.35, -1.6, 3.4, 8.9, function (rx, ry) { return hardwoodMat(rx, ry); });
+  floorPatch(-6.35, -1.6, 3.4, 8.9, function (rx, ry) { return hardwoodMat(rx, ry, 0x6f4c34); });
 
   // Dining: terracotta-tinted tile.
-  floorPatch(2.3, 6.35, 5.6, 9.2, function (rx, ry) { return tileMat(0xE0A27A, rx, ry); });
+  floorPatch(2.3, 6.35, 5.6, 9.2, function (rx, ry) { return hardwoodMat(rx, ry, 0x6f4c34); });
 
   // Prayer corner: soft green tile.
   floorPatch(3.2, 6.35, 2.4, 5.2, function (rx, ry) { return tileMat(0xA8CBAA, rx, ry); });
@@ -122,15 +122,15 @@ APT.buildAreas = function (THREE, M) {
 
   // ---------- WALL SKINS AND DADOS ----------
 
-  // Living west wall (x=-6.38, faces east), z 3.4..8.9.
-  panel(5.5, 3.4, limeMat || plainMat(0xEBD9B9), -6.38, 1.7, 6.15, Math.PI / 2);
-  // Walnut dado along the same stretch, 1.0 m tall, 0.04 thick.
-  trim(0.04, 1.0, 5.5, -6.36, 0.5, 6.15, woodMat || plainMat(0x6b4a2e, 0.6));
+  // Living west wall: warm cream plaster with a thin zellige band at the base.
+  panel(5.5, 3.4, plainMat(0xEFE4CE, 0.95), -6.38, 1.7, 6.15, Math.PI / 2);
+  panel(5.5, 0.26, tileMat(0xB85C38, 5.5 / TILE, 0.26 / TILE), -6.37, 0.13, 6.15, Math.PI / 2);
+  trim(0.03, 0.025, 5.5, -6.36, 0.27, 6.15, plainMat(0x2f7a78, 0.4));
 
-  // Dining east wall (x=6.38, faces west), z 5.6..9.2.
-  panel(3.6, 3.4, plainMat(0xE8C9A5), 6.38, 1.7, 7.4, -Math.PI / 2);
-  // Tile dado, 0.9 m tall, tinted 0xD9946A.
-  panel(3.6, 0.9, tileMat(0xD9946A, 3.6 / TILE, 0.9 / TILE), 6.37, 0.45, 7.4, -Math.PI / 2);
+  // Dining east wall: cream plaster with the same band.
+  panel(3.6, 3.4, plainMat(0xEFE4CE, 0.95), 6.38, 1.7, 7.4, -Math.PI / 2);
+  panel(3.6, 0.26, tileMat(0xB85C38, 3.6 / TILE, 0.26 / TILE), 6.37, 0.13, 7.4, -Math.PI / 2);
+  trim(0.03, 0.025, 3.6, 6.36, 0.27, 7.4, plainMat(0x2f7a78, 0.4));
 
   // Prayer corner: north wall (z=2.35, faces south), x 3.2..6.35.
   panel(3.15, 3.4, plainMat(0xB5D1B6), 4.775, 1.7, 2.35, 0);

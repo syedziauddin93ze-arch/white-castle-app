@@ -1,0 +1,83 @@
+/* Theme B: modern Islamic minimal (cream, walnut, brass, olive). Loaded last, overrides the rustic chrome.
+   Source file: `html:not(#_) ` stands for the specificity prefix; build with tools/build-theme.sh -> theme-b.css */
+html:not(#_) {}
+:root{--cream-bg:#F7F1E5;--plaster:#EFE6D2;--paper:#FCF9F2;--wn:#5B3E2B;--wn2:#7A5539;--br:#B58A3A;--br-hi:#D4AE5E;--ol:#6B7A45;--sg:#DDE2CB;--rs:#B5473A;--tx:#3A2819;--ln:rgba(91,62,43,.16);
+ --ink:#3A2819;--cream:#3A2819;--cream-on-wood:#3A2819;--goldtxt:#7A5539;--saff:#7A5539;--gold:#B58A3A;--brass:#B58A3A;--brass-hi:#D4AE5E;--low:#B5473A;--mint:#6B7A45;--sage:#6B7A45;--focus:#6B7A45;--nail:none;--rivet:none;--iron:none;
+ --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 6l4 10 10-4-4 10 10 4-10 4 4 10-10-4-4 10-4-10-10 4 4-10-10-4 10-4-4-10 10 4z' fill='none' stroke='%23B58A3A' stroke-opacity='.16'/%3E%3C/svg%3E")}
+html,body{background:var(--cream-bg);color:var(--tx)}
+body::before{background:var(--star),radial-gradient(ellipse at 50% 0,#FFFDF7,var(--cream-bg) 70%);box-shadow:none}
+html:not(#_) .head h1,html:not(#_) html.h3d .head h1{padding:6px 28px 9px;border-radius:16px;font-size:30px;color:var(--wn);text-shadow:none;letter-spacing:.2px;
+ background:rgba(252,249,242,.94);box-shadow:0 0 0 1.5px var(--br),0 8px 18px rgba(91,62,43,.22)}
+html:not(#_) .head h1::before,html:not(#_) .head h1::after{display:none}
+html:not(#_) .tabs{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:400px;margin:0 auto;height:64px;padding:4px;border-radius:22px;border:1px solid var(--ln);
+ background:var(--paper);box-shadow:0 8px 22px rgba(91,62,43,.2);gap:2px}
+html:not(#_) .tab{border-radius:16px;color:#8B7560;font-weight:700}
+html:not(#_) .tab.on{color:var(--ol);background:var(--sg)}
+html:not(#_) .tab.on::after{display:none}
+html:not(#_) .tab svg{color:inherit}
+html:not(#_) .btn-gold,html:not(#_) .cook,html:not(#_) .zadd,html:not(#_) .save{background:linear-gradient(180deg,var(--br-hi),var(--br));color:#2E1F10;border:0;border-radius:16px;box-shadow:0 3px 0 #8E6A26;text-shadow:none}
+html:not(#_) .btn-gold::before,html:not(#_) .btn-gold::after,html:not(#_) .cook::before,html:not(#_) .cook::after,html:not(#_) .zadd::before,html:not(#_) .zadd::after{display:none}
+html:not(#_) .btn-ghost,html:not(#_) .back,html:not(#_) .zback{background:transparent;color:var(--wn);border:1.5px solid var(--br);border-radius:16px;box-shadow:none}
+html:not(#_) .link-btn,html:not(#_) html.h3d .link-btn{background:rgba(252,249,242,.95);color:var(--wn);border:1.5px solid var(--br);border-radius:22px;outline:0;transform:none;font:700 13px 'Nunito Sans',sans-serif;letter-spacing:0;box-shadow:0 4px 10px rgba(91,62,43,.2)}
+html:not(#_) .chip,html:not(#_) .opt,html:not(#_) .qchip,html:not(#_) .zone-map button,html:not(#_) .spill{background:var(--paper);color:var(--wn);border:1.5px solid var(--ln);border-radius:22px;box-shadow:none}
+html:not(#_) .chip::before,html:not(#_) .chip::after,html:not(#_) .opt::before,html:not(#_) .opt::after,html:not(#_) .qchip::before,html:not(#_) .qchip::after,html:not(#_) .spill::before,html:not(#_) .spill::after,html:not(#_) .zone-map button::before,html:not(#_) .zone-map button::after{display:none}
+html:not(#_) .chip[aria-pressed="true"],html:not(#_) .opt[aria-pressed="true"],html:not(#_) .spill[aria-pressed="true"]{background:var(--ol);color:#fff;border-color:var(--ol)}
+html:not(#_) .card{background:var(--paper);border:1px solid var(--ln);border-radius:18px;box-shadow:0 2px 0 rgba(181,138,58,.18),0 8px 18px rgba(91,62,43,.08)}
+html:not(#_) .card h3,html:not(#_) .s-title,html:not(#_) .gl-title,html:not(#_) h1{color:var(--wn);text-shadow:none}
+html:not(#_) .glance{transform:none;filter:none;margin:10px 6px}
+html:not(#_) .glance-in{clip-path:none;border-radius:18px;background:var(--paper);border:1px solid var(--ln);box-shadow:0 2px 0 rgba(181,138,58,.18),0 8px 18px rgba(91,62,43,.12);color:var(--tx)}
+html:not(#_) .glance-in::before,html:not(#_) .glance-in::after{display:none}
+html:not(#_) .sheet{border:0;border-radius:26px 26px 0 0;background:var(--cream-bg);color:var(--tx);box-shadow:0 -10px 34px rgba(60,40,20,.3)}
+html:not(#_) .sheet .grab::before,html:not(#_) .grab::before{background:var(--ln)}
+html:not(#_) .tinput{border:1.5px solid var(--ln);border-radius:12px;background:var(--paper);color:var(--tx);box-shadow:none}
+html:not(#_) .tinput:focus{border-color:var(--ol)}
+html:not(#_) .toast{border-radius:14px;clip-path:none;background:var(--wn);color:#FBF3E2;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+html:not(#_) .toast::before{display:none}
+/* full-page backdrop used by Shop / Plan / Cook */
+html:not(#_) .ph-bg{background:var(--star),radial-gradient(ellipse at 50% 0,#FFFDF7,var(--cream-bg) 70%);box-shadow:none}
+html:not(#_) .ph-title h2,html:not(#_) .cs h2.cs-h{display:inline-block;padding:6px 26px 8px;border-radius:16px;color:var(--wn);text-shadow:none;background:rgba(252,249,242,.94);box-shadow:0 0 0 1.5px var(--br),0 6px 14px rgba(91,62,43,.15);font:700 28px 'Alegreya',Georgia,serif}
+html:not(#_) .cs h2.cs-h{display:block;background:none;box-shadow:none;padding:0 0 8px}
+html:not(#_) .ph-title h2::before,html:not(#_) .ph-title h2::after{display:none}
+html:not(#_) .ph-card{transform:none;filter:none;margin:24px 6px 0}
+html:not(#_) .ph-card-in{clip-path:none;border-radius:20px;background:var(--paper);border:1px solid var(--ln);box-shadow:0 2px 0 rgba(181,138,58,.18),0 8px 18px rgba(91,62,43,.1)}
+html:not(#_) .ph-card-in::before{display:none}
+html:not(#_) .ph-ico{background:var(--sg);color:var(--ol);box-shadow:inset 0 0 0 1.5px var(--br)}
+html:not(#_) .ph-ico svg{stroke:var(--ol)}
+html:not(#_) .ph-card h3{color:var(--wn)}html:not(#_) .ph-card p{color:var(--tx)}
+html:not(#_) .ph-stamp{border-color:var(--br);color:var(--wn2);transform:none;border-radius:20px;border-width:1.5px;font-weight:700}
+html:not(#_) .ph-card .rope{display:none}
+html:not(#_) .room-title{color:var(--wn);text-shadow:none}html:not(#_) .room-sub{color:var(--wn2)}
+/* Cook */
+html:not(#_) .kraft,html:not(#_) .cs-yt,html:not(#_) .cs-stub{background:var(--paper);color:var(--tx);border:1px solid var(--ln);border-radius:18px;box-shadow:0 2px 0 rgba(181,138,58,.16),0 6px 14px rgba(91,62,43,.08);transform:none}
+html:not(#_) .rcard{background:var(--paper);border:1px solid var(--ln);border-radius:18px;box-shadow:0 2px 0 rgba(181,138,58,.16),0 6px 14px rgba(91,62,43,.08);transform:none;clip-path:none}
+html:not(#_) .rcard::before{background:var(--br);box-shadow:none;width:8px;height:8px;margin-top:-4px;left:16px}
+html:not(#_) .rcard h3{color:var(--wn)}html:not(#_) .rcard p{color:var(--tx)}
+html:not(#_) .rb{background:var(--sg);color:var(--ol);border:0;box-shadow:none}
+html:not(#_) .rb.dk{background:var(--plaster);color:var(--wn)}
+html:not(#_) .rb.fav{background:none;color:var(--rs)}
+html:not(#_) .cs-find input,html:not(#_) .cs-yt input{border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--tx);box-shadow:none}
+/* shelf tags and door chip */
+html:not(#_) .door-chip,html:not(#_) .door-chip.alert{background:var(--paper);color:var(--wn);border:1.5px solid var(--br);border-radius:22px;box-shadow:0 4px 10px rgba(91,62,43,.2)}
+html:not(#_) .sub,html:not(#_) html.h3d .sub{background:rgba(252,249,242,.94);color:var(--wn);border-radius:14px;box-shadow:0 0 0 1px var(--ln),0 4px 10px rgba(91,62,43,.15)}
+/* Shop */
+html:not(#_) .shop-st{background:radial-gradient(ellipse at 50% 90%,rgba(181,138,58,.18),transparent 70%),linear-gradient(#EFE6D2,#E6D9BD);border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--br),0 8px 18px rgba(91,62,43,.15)}
+html:not(#_) .shop-send{border:0;border-radius:16px;background:linear-gradient(180deg,var(--br-hi),var(--br));color:#2E1F10;box-shadow:0 3px 0 #8E6A26}
+html:not(#_) .shop-list{background:var(--paper);border:1px solid var(--ln);border-radius:18px;box-shadow:0 2px 0 rgba(181,138,58,.16),0 6px 14px rgba(91,62,43,.08);color:var(--tx)}
+html:not(#_) .shop-list h3{color:var(--wn)}
+/* Cook screen sits behind the floating tab bar */
+html:not(#_) .cs{bottom:0}html:not(#_) .cs-in{padding-bottom:110px}
+html:not(#_) .ph-stamp{margin-top:12px}
+/* Sheets: grab handle, no iron brackets, round brass-ringed buttons */
+html:not(#_) .sheet-wrap,html:not(#_) .cook-wrap{background:rgba(58,40,25,.5)}
+html:not(#_) .irons{display:none}
+html:not(#_) .grab{width:40px;height:4px;border-radius:2px;background:var(--ln);border:0;box-shadow:none;margin:0 auto 10px}
+html:not(#_) .sheet .grab::before{background:none}
+html:not(#_) .sheet{border-top-width:0}
+html:not(#_) .icon-btn{background:var(--paper);color:var(--wn);border:1.5px solid var(--br);box-shadow:none}
+html:not(#_) .step-btn,html:not(#_) #sheetWrap .step-btn{background:linear-gradient(180deg,var(--br-hi),var(--br));color:#2E1F10;border:0;text-shadow:none;box-shadow:0 3px 0 #8E6A26}
+html:not(#_) .field label,html:not(#_) .alab{color:var(--wn)}
+html:not(#_) .s-tag{background:var(--sg);color:var(--ol)}
+html:not(#_) .s-tag.low{background:var(--rs);color:#fff}
+html:not(#_) .sheet::-webkit-scrollbar-thumb{background:var(--br)}
+html:not(#_) .sheet input,html:not(#_) .sheet select,html:not(#_) .sheet textarea{border:1.5px solid var(--ln);border-radius:12px;background:var(--paper);color:var(--tx);box-shadow:none}
+html:not(#_) .sheet input:focus{border-color:var(--ol);outline-color:var(--ol)}

@@ -70,3 +70,6 @@ The other files are plain top-level code in the shared scope.
 iPhone profile, opens the pantry and fridge, and writes screenshots plus console errors to `/tmp/shots`.
 Settled views (left wall, fridge, tabs) are pixel-identical before and after the split; idle camera drift makes Home and
 the first pantry frame differ slightly between any two runs.
+
+## Theme B (UI chrome)
+`css/theme-b.src.css` restyles the 2D chrome (tabs, sheets, buttons, cards, chips, headers) to the apartment look: cream, walnut, brass, olive. It loads last. `§ ` in the source is a placeholder for `html:not(#_) ` (beats older `html.h3d` rules); run `tools/build-theme.sh` to regenerate `css/theme-b.css` after editing. New sheets should use the shared classes (`.sheet`, `.btn-gold`, `.card`, `.chip`, `.icon-btn`, `.s-tag`) and the `--wn --br --ol --sg --paper` variables, not their own colours.

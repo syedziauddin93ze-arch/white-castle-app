@@ -60,8 +60,37 @@ function contentFor0(it) {
 // canvas texture for the glass wall side and the heap: drawn grain by grain so it reads as the real stuff, not a flat colour
 function rgbm(c, m) { return 'rgb(' + Math.min(255, Math.round(c.r * 255 * m)) + ',' + Math.min(255, Math.round(c.g * 255 * m)) + ',' + Math.min(255, Math.round(c.b * 255 * m)) + ')'; }
 var CTEXC = {};
+// ---- Blender-rendered grain tiles (tex/grains/<kind>.jpg, neutral grey with baked shading and gaps) tinted per item ----
+var GRT = { img: {}, ready: false, kinds: ['lens', 'round', 'bean', 'seedL', 'seedS', 'peppercorn', 'pod', 'clove', 'flake', 'grit', 'granule', 'nut', 'raisin'] };
+function grainTilesLoad() {
+  if (GRT.started) return; GRT.started = true; var left = GRT.kinds.length;
+  GRT.kinds.forEach(function (k) {
+    var im = new Image(); im.onload = function () { GRT.img[k] = im; if (--left === 0) done(); }; im.onerror = function () { if (--left === 0) done(); }; im.src = 'tex/grains/' + k + '.jpg';
+  });
+  function done() {
+    GRT.ready = true; CTEXC = {};
+    try { objs.forEach(function (o) { if (o.isJar && o.wakeTex && o.texAwake) o.wakeTex(); }); } catch (e) { }
+    if (typeof dirty !== 'undefined') dirty = true;
+  }
+}
+function tileTex(it, K, im) {
+  var S = LOWQ ? 256 : window.WCQ >= 2 ? 512 : 384, c = cv(S, S), x = c.getContext('2d'), cb = cv(S, S), xb = cb.getContext('2d');
+  x.drawImage(im, 0, 0, S, S); xb.drawImage(im, 0, 0, S, S);
+  var d = x.getImageData(0, 0, S, S), p = d.data, base = new THREE.Color(K.col), r = rnd(hash(it.id) % 99991 + 7), n = p.length, i;
+  var br = base.r * 255, bg = base.g * 255, bb = base.b * 255, v = K.vary || [.04, .12, .14];
+  // low-frequency colour drift so a jar is not one flat tone, then multiply the baked grey shading by the grain colour
+  var dr = [], gx = 8, j; for (j = 0; j < gx * gx; j++) dr.push(1 + (r() - .5) * (v[2] + .1));
+  for (i = 0; i < n; i += 4) {
+    var px = (i >> 2) % S, py = ((i >> 2) / S) | 0, g = p[i] / 160, drift = dr[((py * gx / S) | 0) * gx + ((px * gx / S) | 0)];
+    p[i] = Math.min(255, br * g * drift); p[i + 1] = Math.min(255, bg * g * drift); p[i + 2] = Math.min(255, bb * g * drift);
+  }
+  x.putImageData(d, 0, 0);
+  var t = ctex(c, [1, 1]), tb = ctex(cb, [1, 1], true); t.wrapS = t.wrapT = tb.wrapS = tb.wrapT = THREE.RepeatWrapping;
+  return { map: t, bump: tb };
+}
 function contentTex(it, K) {
   var key = it.id + K.kind + K.col; if (CTEXC[key]) return CTEXC[key];
+  if (GRT.img[K.kind]) return (CTEXC[key] = tileTex(it, K, GRT.img[K.kind]));
   var S = LOWQ ? 256 : window.WCQ >= 2 ? 512 : 384, SK = S / 256, c = cv(S, S), x = c.getContext('2d'), cb = cv(S, S), xb = cb.getContext('2d'), r = rnd(hash(it.id) % 99991 + 7), i, n;
   var base = new THREE.Color(K.col), dark = base.clone().multiplyScalar(K.kind === 'powder' || K.kind === 'cream' ? .9 : .5);
   x.fillStyle = rgbm(dark, 1); x.fillRect(0, 0, S, S);
@@ -294,7 +323,7 @@ function buildJar(it) {
   var small = !!it.small, sz = jarSize(it);
   var r = sz[0] * FSC, h = sz[1] * FSC, hb = h * .8, g = new THREE.Group(), obj = { it: it, g: g };
   var K = contentFor(it), fm = contentMat(it, K, lazyNow ? { map: null, bump: null } : contentTex(it, K)), lumpy = !(K.kind === 'powder' || K.kind === 'cream');
-  obj.K = K; obj.jr = r; obj.jh = h; obj.jhb = hb; obj.farT = 'jar'; obj.wakeTex = function () { var TX = contentTex(it, K); fm.map = TX.map; fm.bumpMap = TX.bump; fm.needsUpdate = true; };
+  obj.K = K; obj.jr = r; obj.jh = h; obj.jhb = hb; obj.farT = 'jar'; obj.texAwake = !lazyNow; obj.wakeTex = function () { obj.texAwake = true; var TX = contentTex(it, K); fm.map = TX.map; fm.bumpMap = TX.bump; fm.needsUpdate = true; };
   var glass = mesh(jarGeo(r, h, hb, true), jarGlassMat()); g.add(glass); obj.glass = glass; obj.lidM = null;
   var fill = new THREE.Mesh(G.cyl, fm); fill.scale.set(r * .885, .001, r * .885); fill.position.y = h * .07; g.add(fill);
   var heap = new THREE.Mesh(heapGeo(lumpy), fm); heap.position.y = h * .07; heap.scale.set(r * .885, h * (lumpy ? .05 : .035), r * .885); g.add(heap);

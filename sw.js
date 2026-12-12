@@ -1,5 +1,5 @@
 /* White Castle service worker.
-   - Pages and scripts: network-first, so a new deploy shows up the next time the app opens. Falls back to cache offline.
+   - Pages, scripts and styles: network-first, so a new deploy shows up the next time the app opens. Falls back to cache offline.
    - Everything else (textures, 3D models, fonts): stale-while-revalidate, so it opens fast and refreshes in the background.
    One long-lived cache, so a deploy never re-downloads the 30 MB of textures and models. Only rename CACHE to wipe it. */
 const CACHE = 'wc-v1';
@@ -14,7 +14,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  const isDoc = req.mode === 'navigate' || /\.(html|js|webmanifest)$/.test(url.pathname) && url.origin === location.origin && !url.pathname.includes('/tex/');
+  const isDoc = req.mode === 'navigate' || /\.(html|js|css|webmanifest)$/.test(url.pathname) && url.origin === location.origin && !url.pathname.includes('/tex/');
   if (isDoc) {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);

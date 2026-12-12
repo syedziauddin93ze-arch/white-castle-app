@@ -73,9 +73,12 @@ var TXDIR_H = 'tex/hdri/';
 function buildRoom() {
   var P = THREE, RW2 = RH * 2;
   registerNiches();
+  var nProc = roomG.children.length;
   wplane(RW2, RW2, M.floor, 0, 0, 0, 0, -Math.PI / 2, 1);
   wplane(RW2, RW2, M.ceil, 0, CH, 0, 0, Math.PI / 2, 2);
   buildWalls();
+  var procShell = roomG.children.slice(nProc);
+  loadBakedShell(procShell);
   // painted cabinets round the three shelf walls; the right-hand run carries the produce drawers
   buildCounter(0, -RH, 0, -2.4, 2.4, 0, null, 'cabB');   // the two corner bays sat under the side runs; the back run now stops where they begin
   buildCounter(-RH, 0, Math.PI / 2, -1.55, RH, 1, null, 'cabL', [6]);

@@ -18,9 +18,6 @@ APT.props = [
   // ---- DINING (east, x 3..6.2, z 6..9) ----
 
   // ---- KITCHEN (north wall, west of pantry door, z 2.5) ----
-  { f: 'polyhaven_cabinet_wood-modern_lite.glb', x: -4.6, z: 2.5, ry: 0, s: 1.0, obj: 'kitchen' },
-  { f: 'polyhaven_plant_table_lite.glb', x: -4.6, z: 2.5, y: 0.95, ry: 0, s: 0.3, obj: 'kitchen' },
-  { f: 'polyhaven_decor_vase-tall_lite.glb', x: -4.3, z: 2.5, y: 0.95, ry: 0, s: 0.35, obj: 'kitchen' },
   { f: 'proc_wall_calendar.glb', x: -1.8, z: 2.4, y: 1.5, ry: 0, s: 0.4, obj: 'calendar' },
 
   // ---- FRONT DOOR (south end wall, centre) ----
@@ -28,10 +25,6 @@ APT.props = [
 
 
   // ---- REALISTIC PBR models (Poly Haven, 1k textures; loaded lazily) ----
-  { f: 'ph/electric_stove/electric_stove.gltf', x: -3.6, z: 2.8, ry: 0, s: 0.9, obj: 'kitchen' },
-  { f: 'polyhaven_cabinet_wood-modern_lite.glb', x: -5.6, z: 2.6, ry: 0, s: 1.3, obj: 'kitchen' },
-  { f: 'ph/wooden_cutting_board/wooden_cutting_board.gltf', x: -4.6, z: 2.5, y: 0.9, ry: 0, s: 0.4, obj: 'kitchen' },
-  { f: 'ph/brass_pot_01/brass_pot_01.gltf', x: -2.7, z: 2.5, y: 0.9, ry: 0, s: 0.35, obj: 'kitchen' },
   { f: 'ph/standing_chalkboard_01/standing_chalkboard_01.gltf', x: -5.0, z: 10.3, ry: Math.PI / 2, s: 1.5, obj: 'gym' },
   { f: 'ph/ornate_mirror_01/ornate_mirror_01.gltf', x: 2.8, z: 10.75, y: 0.4, ry: Math.PI, s: 1.5, obj: 'mirror' },
   { f: 'ph/wall_clock/wall_clock.gltf', x: 6.35, z: 4.5, y: 1.9, ry: -Math.PI / 2, s: 0.4 },
@@ -62,6 +55,7 @@ APT.props = [
   { kind: 'jug', x: 4.5, z: 7.3, y: 0.77, ry: 0, s: 1.0, obj: 'dining' },
   { kind: 'dates', x: 4.95, z: 7.5, y: 0.77, ry: 0, s: 1.0, obj: 'dining' },
   { kind: 'rug', x: 4.7, z: 7.4, ry: 0, w: 2.8, l: 2.8 },
+  { kind: 'kitchen', x: -6.0, z: 2.34, ry: 0, n: 5, obj: 'kitchen' },
   // ---- DOORS (procedural) ----
   { kind: 'door', x: -6.35, z: 10.2, ry: Math.PI / 2, w: 1.0, h: 2.2, label: 'Bedroom', obj: 'bedroom' },
   { kind: 'door', x: 6.35, z: 10.2, ry: -Math.PI / 2, w: 1.0, h: 2.2, label: 'Washroom', obj: 'washroom' },

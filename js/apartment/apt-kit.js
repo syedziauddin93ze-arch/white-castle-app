@@ -154,6 +154,16 @@ window.APT = window.APT || {};
       var v = lathe([[0.001, 0], [0.04, 0], [0.06, 0.07], [0.04, 0.16], [0.025, 0.2], [0.04, 0.24], [0.001, 0.24]], M.brass, 24); v.position.set(0.3, 1.215, 0.0); g.add(v);
       g.scale.setScalar(it.s || 1); return g;
     },
+    // entrance shoe bench: walnut slatted shelf under a cushioned seat, shoes below
+    bench: function (it, p) {
+      P = p; var M = mats(), g = new P.Group(), W = 1.3, D = 0.38;
+      g.add(rb(W, 0.06, D, 0.02, M.walnut, 0, 0.46, 0)); g.add(rb(W - 0.04, 0.07, D - 0.04, 0.03, M.cream, 0, 0.51, 0));
+      g.add(rb(0.04, 0.44, D, 0.01, M.walnut, -W / 2 + 0.03, 0.22, 0), rb(0.04, 0.44, D, 0.01, M.walnut, W / 2 - 0.03, 0.22, 0), rb(W - 0.06, 0.03, D - 0.04, 0.01, M.walnut, 0, 0.16, 0));
+      for (var i = 0; i < 6; i++) g.add(rb(0.12, 0.012, D - 0.06, 0.004, M.walnut, -W / 2 + 0.16 + i * 0.2, 0.17, 0));
+      var shoe = new P.MeshStandardMaterial({ color: 0x3a2a1e, roughness: 0.5 });
+      [-0.3, 0.1, 0.38].forEach(function (x, k) { var sh = rb(0.11, 0.08, 0.28, 0.04, shoe, x, 0.215, 0); g.add(sh); var sh2 = rb(0.11, 0.08, 0.28, 0.04, shoe, x + 0.14, 0.215, 0); g.add(sh2); });
+      g.scale.setScalar(it.s || 1); return g;
+    },
     // dining set: pedestal table and four chairs, set as one piece
     dining: function (it, p) {
       P = p; var M = mats(), g = new P.Group();

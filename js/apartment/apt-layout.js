@@ -29,8 +29,6 @@ APT.props = [
   { f: 'polyhaven_plant_floor-tall_lite.glb', x: 6.1, z: 9.2, ry: 0, s: 1.3 },
   { kind: 'door', x: 0, z: 10.78, ry: Math.PI, w: 1.1, h: 2.2, label: 'Front door', obj: 'door' },
 
-  { f: 'ph/rubber_boots/rubber_boots.gltf', x: 1.6, z: 10.4, ry: Math.PI, s: 0.35, obj: 'door' },
-  { f: 'ph/worn_metal_rack/worn_metal_rack.gltf', x: 1.6, z: 10.6, ry: Math.PI, s: 1.0, obj: 'door' },
   { kind: 'mat', x: 5.0, z: 3.9, ry: -Math.PI / 4, w: 0.85, l: 1.35, col: ['#2f7a78', '#e8dcc2'], obj: 'prayer' },
   { kind: 'mat', x: 4.1, z: 3.5, ry: -Math.PI / 4, w: 0.85, l: 1.35, col: ['#b4583a', '#e8dcc2'], obj: 'prayer' },
   { kind: 'rehal', x: 5.7, z: 3.0, y: 0.0, ry: -Math.PI / 4 + 0.2, obj: 'prayer', s: 1.2 },
@@ -53,6 +51,7 @@ APT.props = [
   { kind: 'rug', x: 4.7, z: 7.4, ry: 0, w: 2.8, l: 2.8 },
   { kind: 'kitchen', x: -6.0, z: 2.34, ry: 0, n: 5, obj: 'kitchen' },
   { kind: 'bookshelf', x: 3.4, z: 2.5, ry: 0, s: 1.0, obj: 'books' },
+  { kind: 'bench', x: 1.6, z: 10.6, ry: Math.PI, s: 1.0, obj: 'door' },
   // ---- DOORS (procedural) ----
   { kind: 'door', x: -6.35, z: 10.2, ry: Math.PI / 2, w: 1.0, h: 2.2, label: 'Bedroom', obj: 'bedroom' },
   { kind: 'door', x: 6.35, z: 10.2, ry: -Math.PI / 2, w: 1.0, h: 2.2, label: 'Washroom', obj: 'washroom' },

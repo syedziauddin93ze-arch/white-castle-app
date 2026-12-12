@@ -115,7 +115,7 @@ APT.buildAreas = function (THREE, M) {
   floorPatch(3.2, 6.35, 2.4, 5.2, function (rx, ry) { return tileMat(0xE6DCC6, rx, ry); });
 
   // Gym: raw concrete.
-  floorPatch(-6.35, -3.2, 8.9, 10.8, function (rx, ry) { return concreteMat(0xBDB8AE, rx, ry); });
+  floorPatch(-6.35, -3.2, 8.9, 10.8, function (rx, ry) { return hardwoodMat(rx, ry, 0x4a3223); });
 
   // Entrance: neutral cream tile.
   floorPatch(-1.9, 1.9, 9.8, 10.8, function (rx, ry) { return tileMat(0xEEE3CF, rx, ry); });

@@ -79,3 +79,40 @@ body::before{background:var(--star),radial-gradient(ellipse at 50% 0,#FFFDF7,var
 § .sheet input,§ .sheet select,§ .sheet textarea{border:1.5px solid var(--ln);border-radius:12px;background:var(--paper);color:var(--tx);box-shadow:none}
 § .sheet input:focus{border-color:var(--ol);outline-color:var(--ol)}
 § .door-chip.alert{background:var(--rs);border-color:var(--rs);color:#fff}
+/* ===== Phase 2: item sheet, apartment sheets (Sunnah/dua), prayer, gym ===== */
+§ .arch-frame::before{background:linear-gradient(180deg,var(--br-hi),var(--br))}
+§ .arch-in{background:radial-gradient(circle at 50% 42%,#FFFDF7,var(--plaster) 78%)}
+§ .arch-frame{filter:drop-shadow(0 8px 14px rgba(91,62,43,.22))}
+§ .s-group,§ .amount-sub,§ .note{color:var(--wn2)}
+§ .amount{color:var(--wn)}
+§ .qbtn{border:1.5px solid var(--br);border-radius:16px;box-shadow:none}
+§ .qbtn.used{background:var(--paper);color:var(--wn)}
+§ .qbtn.rest{background:var(--ol);color:#fff;border-color:var(--ol)}
+§ .step-val{color:var(--wn)}
+/* apartment sheet (Sunnah / dua) */
+§ .apt-sheet{background:var(--cream-bg);color:var(--tx);border-radius:26px 26px 0 0;box-shadow:0 -10px 34px rgba(60,40,20,.3)}
+§ .apt-sheet-head{border-bottom:1px solid var(--ln)}
+§ .apt-sheet-name{font-family:'Alegreya',Georgia,serif;font-size:1.5rem;color:var(--wn)}
+§ .apt-sheet-blurb,§ .apt-card-when,§ .apt-note{color:var(--wn2)}
+§ .apt-sheet-close{background:var(--paper);border:1.5px solid var(--br);color:var(--wn);min-height:44px}
+§ .apt-sheet-close:focus-visible{outline-color:var(--ol)}
+§ .apt-card{background:var(--paper);border:1px solid var(--ln);border-radius:18px;box-shadow:0 2px 0 rgba(181,138,58,.16),0 6px 14px rgba(91,62,43,.08)}
+§ .apt-card-title{font-family:'Alegreya',Georgia,serif;font-size:1.15rem;color:var(--wn)}
+§ .apt-arabic{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:1.75rem;line-height:2.1;color:var(--wn)}
+§ .apt-translit{color:var(--ol)}
+§ .apt-source{color:var(--wn2);opacity:.8}
+§ .apt-tag{background:var(--sg);color:#4F5C33;border:0}
+§ .apt-section{color:var(--br);font-family:'Alegreya',Georgia,serif}
+§ .apt-error{color:var(--rs)}
+/* prayer + gym panels */
+§ .apt-prayer,§ .apt-gym{background:var(--paper);color:var(--tx);border:1px solid var(--ln);border-radius:18px}
+§ .apt-prayer h3,§ .apt-gym h2{font-family:'Alegreya',Georgia,serif;color:var(--wn)}
+§ .apt-gym h3,§ .apt-gym .label{color:var(--br)}
+§ .apt-prayer tr.apt-next td{color:var(--ol)}
+§ .apt-prayer td{border-bottom-color:var(--ln)}
+§ .apt-prayer button,§ .apt-gym button.on{background:var(--br);border-color:var(--br);color:#2E1F10}
+§ .apt-prayer input,§ .apt-prayer select,§ .apt-gym button,§ .apt-gym input,§ .apt-gym select{border-color:var(--ln);background:var(--cream-bg);color:var(--tx)}
+§ .apt-gym button.on{background:var(--ol);border-color:var(--ol);color:#fff}
+§ .apt-gym .note{background:var(--sg);border-left-color:var(--ol)}
+§ .apt-gym .log-form,§ .apt-gym .day{background:var(--cream-bg);border-color:var(--ln)}
+§ .apt-sheet input,§ .apt-sheet select{background:var(--cream-bg);box-shadow:none;border:1.5px solid var(--ln);border-radius:10px}

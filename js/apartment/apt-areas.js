@@ -112,7 +112,7 @@ APT.buildAreas = function (THREE, M) {
   floorPatch(2.3, 6.35, 5.6, 9.2, function (rx, ry) { return hardwoodMat(rx, ry, 0x4a3223); });
 
   // Prayer corner: soft green tile.
-  floorPatch(3.2, 6.35, 2.4, 5.2, function (rx, ry) { return tileMat(0xA8CBAA, rx, ry); });
+  floorPatch(3.2, 6.35, 2.4, 5.2, function (rx, ry) { return tileMat(0xE6DCC6, rx, ry); });
 
   // Gym: raw concrete.
   floorPatch(-6.35, -3.2, 8.9, 10.8, function (rx, ry) { return concreteMat(0xBDB8AE, rx, ry); });
@@ -133,21 +133,21 @@ APT.buildAreas = function (THREE, M) {
   trim(0.03, 0.025, 3.6, 6.36, 0.27, 7.4, plainMat(0x2f7a78, 0.4));
 
   // Prayer corner: north wall (z=2.35, faces south), x 3.2..6.35.
-  panel(3.15, 3.4, plainMat(0xB5D1B6), 4.775, 1.7, 2.35, 0);
+  panel(3.15, 3.4, plainMat(0xEFE4CE, 0.95), 4.775, 1.7, 2.35, 0);
   // Prayer corner: east wall (x=6.38, faces west), z 2.4..5.2.
-  panel(2.8, 3.4, plainMat(0xB5D1B6), 6.38, 1.7, 3.8, -Math.PI / 2);
+  panel(2.8, 3.4, plainMat(0xEFE4CE, 0.95), 6.38, 1.7, 3.8, -Math.PI / 2);
 
   // Thin gold trim line at y 2.2 along both prayer corner walls.
   var goldMat = new THREE.MeshStandardMaterial(Object.assign({}, PO, {
-    color: 0xC9A13A, metalness: 0.6, roughness: 0.4
+    color: 0xC19A4A, metalness: 0.55, roughness: 0.35
   }));
   trim(3.15, 0.03, 0.03, 4.775, 2.2, 2.365, goldMat);
   trim(0.03, 0.03, 2.8, 6.36, 2.2, 3.8, goldMat);
 
   // Gym west wall (x=-6.38, faces east), z 8.9..10.8.
-  panel(2.85, 3.4, plainMat(0xBDB8AE), -6.38, 1.7, 10.325, Math.PI / 2);
+  panel(2.85, 3.4, plainMat(0xEFE4CE, 0.95), -6.38, 1.7, 10.325, Math.PI / 2);
   // Gym south wall (z=10.8, faces north), x -6.35..-3.2.
-  panel(3.15, 3.4, plainMat(0xBDB8AE), -4.775, 1.7, 10.8, Math.PI);
+  panel(3.15, 3.4, plainMat(0xEFE4CE, 0.95), -4.775, 1.7, 10.8, Math.PI);
 
   // Entrance south wall (z=10.8, faces north), x -1.9..1.9.
   panel(3.8, 3.4, plainMat(0xEFE3CC), 0, 1.7, 10.8, Math.PI);

@@ -234,6 +234,7 @@ function buildScene() {
   var P = THREE;
   scene = new P.Scene(); scene.background = new P.Color(0x1B1613);
   initShared();
+  grainTilesLoad();
   buildEnv();
   hemi = new P.HemisphereLight(0xFFF0DC, 0x6A4A30, .3); scene.add(hemi);
   fillLight = new P.PointLight(0xFFE2B8, .3, 7, 1.2); fillLight.position.set(0, 2.2, 1.7); scene.add(fillLight);

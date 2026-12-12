@@ -7,11 +7,7 @@ APT.props = [
   // ---- LIVING (west, x -6.2..-2, z 4..8.5) ----
 
   // ---- BOOKS (north wall, east of pantry door) ----
-  { f: 'polyhaven_shelf_display-oak_lite.glb', x: 3.4, z: 2.5, ry: 0, s: 2.0, obj: 'books' },
-  { f: 'polyhaven_decor_vase-ceramic_lite.glb', x: 3.0, z: 2.5, y: 0.45, ry: 0, s: 0.3, obj: 'books' },
 
-  { f: 'polyhaven_decor_books_lite.glb', x: 3.7, z: 2.5, y: 1.0, ry: 0, s: 0.45, obj: 'books' },
-  { f: 'polyhaven_decor_books_lite.glb', x: 3.4, z: 2.5, y: 0.5, ry: 0, s: 0.4, obj: 'books' },
   // ---- PRAYER (north-east) ----
   { f: 'proc_window_arched.glb', x: 5.6, z: 2.36, y: 0.9, ry: 0, s: 1.8, obj: 'window' },
 
@@ -33,10 +29,8 @@ APT.props = [
   { f: 'polyhaven_plant_floor-tall_lite.glb', x: 6.1, z: 9.2, ry: 0, s: 1.3 },
   { kind: 'door', x: 0, z: 10.78, ry: Math.PI, w: 1.1, h: 2.2, label: 'Front door', obj: 'door' },
 
-  { f: 'ph/rubber_boots/rubber_boots.gltf', x: 1.6, z: 10.4, ry: Math.PI, s: 0.35, obj: 'door' },
-  { f: 'ph/worn_metal_rack/worn_metal_rack.gltf', x: 1.6, z: 10.6, ry: Math.PI, s: 1.0, obj: 'door' },
-  { kind: 'mat', x: 5.0, z: 3.9, ry: -Math.PI / 4, w: 0.85, l: 1.35, obj: 'prayer' },
-  { kind: 'mat', x: 4.1, z: 3.5, ry: -Math.PI / 4, w: 0.85, l: 1.35, col: ['#6a1f2e', '#e2c778'], obj: 'prayer' },
+  { kind: 'mat', x: 5.0, z: 3.9, ry: -Math.PI / 4, w: 0.85, l: 1.35, col: ['#2f7a78', '#e8dcc2'], obj: 'prayer' },
+  { kind: 'mat', x: 4.1, z: 3.5, ry: -Math.PI / 4, w: 0.85, l: 1.35, col: ['#b4583a', '#e8dcc2'], obj: 'prayer' },
   { kind: 'rehal', x: 5.7, z: 3.0, y: 0.0, ry: -Math.PI / 4 + 0.2, obj: 'prayer', s: 1.2 },
   { kind: 'tasbih', x: 4.6, z: 3.05, y: 0.0, ry: 0.4, s: 1.5, obj: 'prayer' },
   { kind: 'calig', x: 5.0, z: 2.36, y: 1.65, ry: 0, w: 0.7 },
@@ -56,6 +50,8 @@ APT.props = [
   { kind: 'dates', x: 4.95, z: 7.5, y: 0.77, ry: 0, s: 1.0, obj: 'dining' },
   { kind: 'rug', x: 4.7, z: 7.4, ry: 0, w: 2.8, l: 2.8 },
   { kind: 'kitchen', x: -6.0, z: 2.34, ry: 0, n: 5, obj: 'kitchen' },
+  { kind: 'bookshelf', x: 3.4, z: 2.5, ry: 0, s: 1.0, obj: 'books' },
+  { kind: 'bench', x: 1.6, z: 10.6, ry: Math.PI, s: 1.0, obj: 'door' },
   // ---- DOORS (procedural) ----
   { kind: 'door', x: -6.35, z: 10.2, ry: Math.PI / 2, w: 1.0, h: 2.2, label: 'Bedroom', obj: 'bedroom' },
   { kind: 'door', x: 6.35, z: 10.2, ry: -Math.PI / 2, w: 1.0, h: 2.2, label: 'Washroom', obj: 'washroom' },

@@ -121,6 +121,49 @@ window.APT = window.APT || {};
       var tb = new P.Mesh(new P.PlaneGeometry(L + 0.2, 0.5), new P.MeshStandardMaterial({ color: 0xffffff, map: (function () { var c = document.createElement('canvas'); c.width = 512; c.height = 128; var x = c.getContext('2d'); x.fillStyle = '#eadfc8'; x.fillRect(0, 0, 512, 128); for (var a = 0; a < 8; a++) for (var b = 0; b < 2; b++) { x.fillStyle = (a + b) % 2 ? '#2f7a78' : '#c98a62'; x.beginPath(); x.moveTo(a * 64 + 32, b * 64 + 18); x.lineTo(a * 64 + 46, b * 64 + 32); x.lineTo(a * 64 + 32, b * 64 + 46); x.lineTo(a * 64 + 18, b * 64 + 32); x.fill(); x.strokeStyle = '#d6c8a8'; x.lineWidth = 2; x.strokeRect(a * 64 + 1, b * 64 + 1, 62, 62); } var t = new P.CanvasTexture(c); t.encoding = P.sRGBEncoding; return t; })(), roughness: 0.4 })); tb.position.set(ox + (L - bw) / 2, 1.1, 0.011); g.add(tb);
       return g;
     },
+    bed: function (it, p) {
+      P = p; var M = mats(), g = new P.Group(), W = 1.6, L = 2.0;
+      g.add(rb(W + 0.1, 0.22, L + 0.1, 0.04, M.walnut, 0, 0.21, 0)); g.add(rb(W, 0.22, L, 0.07, M.cream, 0, 0.43, 0.02));
+      g.add(rb(W + 0.1, 1.05, 0.08, 0.04, M.walnut, 0, 0.62, -L / 2 - 0.04));
+      g.add(rb(W - 0.1, 0.5, 0.06, 0.06, M.cream, 0, 0.78, -L / 2 + 0.01));
+      [-1, 1].forEach(function (s2) { var pl = rb(0.62, 0.14, 0.4, 0.07, M.cream, s2 * 0.38, 0.62, -L / 2 + 0.3); pl.rotation.x = -0.25; g.add(pl); });
+      var th = rb(W + 0.02, 0.03, 0.55, 0.012, new P.MeshStandardMaterial({ color: 0xc98a62, roughness: 1 }), 0, 0.555, 0.5); g.add(th);
+      g.add(rb(W, 0.11, 0.3, 0.05, new P.MeshStandardMaterial({ color: 0x2f7a78, roughness: 1 }), 0, 0.57, 0.78));
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { g.add(leg(M.walnut, M.brass, q[0] * (W / 2 + 0.02), 0, q[1] * (L / 2 - 0.05), 0.1)); });
+      g.scale.setScalar(it.s || 1); return g;
+    },
+    nightstand: function (it, p) {
+      P = p; var M = mats(), g = new P.Group();
+      g.add(rb(0.5, 0.04, 0.4, 0.015, M.walnut, 0, 0.5, 0)); g.add(rb(0.46, 0.3, 0.36, 0.012, M.walnut, 0, 0.32, 0)); g.add(rb(0.4, 0.12, 0.012, 0.008, M.walnut, 0, 0.36, 0.19)); g.add(rb(0.08, 0.01, 0.01, 0.003, M.brass, 0, 0.36, 0.2));
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { g.add(leg(M.walnut, M.brass, q[0] * 0.2, 0, q[1] * 0.15, 0.17)); });
+      var lamp = new P.Group(); lamp.add(lathe([[0.001, 0], [0.07, 0], [0.09, 0.05], [0.11, 0.14], [0.08, 0.22], [0.05, 0.26], [0.001, 0.26]], M.brass, 32)); lamp.add(lathe([[0.001, 0.26], [0.06, 0.26], [0.13, 0.36], [0.11, 0.5], [0.07, 0.5], [0.001, 0.4]], M.glow, 24)); lamp.position.set(0, 0.52, 0); g.add(lamp);
+      g.scale.setScalar(it.s || 1); return g;
+    },
+    wardrobe: function (it, p) {
+      P = p; var M = mats(), g = new P.Group(), W = 1.8, H = 2.1, D = 0.6;
+      g.add(rb(W, H, D, 0.02, M.walnut, 0, H / 2 + 0.06, 0)); g.add(rb(W + 0.04, 0.05, D + 0.04, 0.015, M.walnut, 0, H + 0.085, 0)); g.add(rb(W - 0.1, 0.08, D - 0.1, 0.01, M.walnut, 0, 0.04, -0.02));
+      for (var i = 0; i < 3; i++) { var x = -W / 3 + i * W / 3; g.add(rb(W / 3 - 0.03, H - 0.16, 0.014, 0.008, M.walnut, x, H / 2 + 0.06, D / 2 + 0.004)); g.add(rb(0.014, 0.3, 0.02, 0.005, M.brass, x + (i === 1 ? 0.0 : (i === 0 ? 0.2 : -0.2)), 1.1, D / 2 + 0.02)); }
+      var ln = new P.Mesh(new P.PlaneGeometry(0.02, H - 0.2), M.brass); ln.position.set(-W / 6, H / 2 + 0.06, D / 2 + 0.013); g.add(ln); var l2 = ln.clone(); l2.position.x = W / 6; g.add(l2);
+      g.scale.setScalar(it.s || 1); return g;
+    },
+    bookshelf: function (it, p) {
+      P = p; var M = mats(), g = new P.Group(), W = 1.2, H = 2.0, D = 0.34, cols = ['#8a3b2a', '#2f5a58', '#c19a4a', '#e0d4bb', '#5b3a24', '#a1654a', '#37556b'];
+      g.add(rb(0.04, H, D, 0.01, M.walnut, -W / 2, H / 2, 0), rb(0.04, H, D, 0.01, M.walnut, W / 2, H / 2, 0), rb(W + 0.04, 0.04, D, 0.01, M.walnut, 0, H, 0), rb(W, 0.03, D - 0.03, 0.01, M.walnut, 0, 0.06, -0.01));
+      g.add(rb(W, H, 0.015, 0.005, M.terra, 0, H / 2, -D / 2 + 0.01));
+      for (var r = 0; r < 5; r++) { var y = 0.4 + r * 0.4; g.add(rb(W - 0.02, 0.03, D - 0.02, 0.008, M.walnut, 0, y, 0)); if (r === 4) break; var x = -W / 2 + 0.07; var seed = r * 7 + 3; while (x < W / 2 - 0.15) { var bw = 0.03 + ((seed * 13) % 5) * 0.008, bh = 0.22 + ((seed * 7) % 5) * 0.03; seed++; if (r === 2 && x > 0.1) break; var bk = rb(bw, bh, 0.22, 0.004, new P.MeshStandardMaterial({ color: cols[seed % cols.length], roughness: 0.85 }), x + bw / 2, y + 0.015 + bh / 2, 0); g.add(bk); x += bw + 0.004; } }
+      var v = lathe([[0.001, 0], [0.04, 0], [0.06, 0.07], [0.04, 0.16], [0.025, 0.2], [0.04, 0.24], [0.001, 0.24]], M.brass, 24); v.position.set(0.3, 1.215, 0.0); g.add(v);
+      g.scale.setScalar(it.s || 1); return g;
+    },
+    // entrance shoe bench: walnut slatted shelf under a cushioned seat, shoes below
+    bench: function (it, p) {
+      P = p; var M = mats(), g = new P.Group(), W = 1.3, D = 0.38;
+      g.add(rb(W, 0.06, D, 0.02, M.walnut, 0, 0.46, 0)); g.add(rb(W - 0.04, 0.07, D - 0.04, 0.03, M.cream, 0, 0.51, 0));
+      g.add(rb(0.04, 0.44, D, 0.01, M.walnut, -W / 2 + 0.03, 0.22, 0), rb(0.04, 0.44, D, 0.01, M.walnut, W / 2 - 0.03, 0.22, 0), rb(W - 0.06, 0.03, D - 0.04, 0.01, M.walnut, 0, 0.16, 0));
+      for (var i = 0; i < 6; i++) g.add(rb(0.12, 0.012, D - 0.06, 0.004, M.walnut, -W / 2 + 0.16 + i * 0.2, 0.17, 0));
+      var shoe = new P.MeshStandardMaterial({ color: 0x3a2a1e, roughness: 0.5 });
+      [-0.3, 0.1, 0.38].forEach(function (x, k) { var sh = rb(0.11, 0.08, 0.28, 0.04, shoe, x, 0.215, 0); g.add(sh); var sh2 = rb(0.11, 0.08, 0.28, 0.04, shoe, x + 0.14, 0.215, 0); g.add(sh2); });
+      g.scale.setScalar(it.s || 1); return g;
+    },
     // dining set: pedestal table and four chairs, set as one piece
     dining: function (it, p) {
       P = p; var M = mats(), g = new P.Group();

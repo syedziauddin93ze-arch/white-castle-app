@@ -47,6 +47,7 @@ function updateNet() {
 }
 
 function openSheet(id) {
+  document.body.classList.toggle("t-room", typeof inRoom === "function" && inRoom());
   editing = byId(id);
   if (!editing) return;
   draft = Object.assign({}, editing);

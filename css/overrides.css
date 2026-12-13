@@ -131,3 +131,9 @@ body.ph-on .shbar,body.cs-on .shbar,body.sh-open .shbar{visibility:hidden}
 .shrow .n{flex:none;min-width:30px;text-align:center;padding:3px 9px;border-radius:12px;background:rgba(110,74,46,.12);font:900 14px 'Nunito Sans',sans-serif}
 .shrow .lw{flex:none;padding:3px 9px;border-radius:12px;background:#C0354B;color:#fff;font:900 12.5px 'Nunito Sans',sans-serif}
 .shnone{padding:20px 8px;font-weight:700;opacity:.7}
+/* tap an item in the room: the camera zooms to it and a compact details sheet sits below, so the item stays visible above */
+body.t-room #sheetWrap .sheet{max-height:54svh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.t-room #sheetWrap .arch-frame{display:none}
+body.t-room #sheetWrap{background:transparent!important;pointer-events:none}
+body.t-room #sheetWrap .sheet{pointer-events:auto}
+body.t-room #sheetWrap .sheet{box-shadow:0 -3px 12px rgba(60,40,20,.25);will-change:auto}

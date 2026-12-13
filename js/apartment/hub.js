@@ -243,7 +243,7 @@ window.APT = window.APT || {};
     return true;
   }
   function exit(then) {
-    if (!on || leaving) return; leaving = true; entering = false; if (inRoom) { disposeRoom(); inRoom = null; var h0 = ui.querySelector('.apt-hint'); if (h0) h0.textContent = 'Drag to look around. Tap an object.'; fade.style.opacity = 0; } A.sheet.close(); zoomed = null; back = null;
+    if (!on || leaving) return; leaving = true; entering = false; if (inRoom) { disposeRoom(); inRoom = null; if (aptG) aptG.visible = true; var h0 = ui.querySelector('.apt-hint'); if (h0) h0.textContent = 'Drag to look around. Tap an object.'; fade.style.opacity = 0; } A.sheet.close(); zoomed = null; back = null;
     var m = homeMetrics(); fly({ x: 0, y: 1.55, z: 2.22 + DZ + m.d, yaw: 0, pitch: 0 }, 900, function () {
       on = false; document.body.classList.remove('apt-on'); ui.hidden = true; document.documentElement.style.overflow = '';
       dispose(); camera.rotation.order = 'XYZ'; camera.rotation.set(0, 0, 0); T.homeStart(); window.scrollTo(0, 0); leaving = false;

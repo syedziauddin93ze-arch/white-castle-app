@@ -79,8 +79,9 @@ window.APT = window.APT || {};
       fragmentShader: 'uniform sampler2D t;varying float vb;void main(){float a=texture2D(t,gl_PointCoord).a;gl_FragColor=vec4(vec3(1.,.93,.78),a*(.14+vb*.8));}'
     });
     var dust = new P.Points(dg, dustM); dust.frustumCulled = false; root.add(dust);
-    function apply() { try { low = localStorage.getItem('aptq') === 'low'; } catch (e) { } beam.visible = dust.visible = !low; }
-    apply();
+    var lastQ = 0;
+    function apply(force) { var now = Date.now(); if (!force && now - lastQ < 1000) return; lastQ = now; try { low = localStorage.getItem('aptq') === 'low'; } catch (e) { } beam.visible = dust.visible = !low; }
+    apply(true);
     function tick(dt, t) {
       var on = liv ? liv.tick(dt, t) : true; apply();
       if (!low) {
@@ -97,7 +98,7 @@ window.APT = window.APT || {};
     }
     function dispose() {
       dead = true; if (liv) liv.dispose(); soft.dispose();
-      hid.forEach(function (o) { o.visible = true; }); (window.hallOld || []).forEach(function (o) { o.visible = true; });
+      hid.forEach(function (o) { o.visible = true; });
       if (root.parent) root.parent.remove(root);
       root.traverse(function (o) { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); }); });
     }

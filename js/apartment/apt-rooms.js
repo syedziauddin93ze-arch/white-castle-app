@@ -6,7 +6,7 @@ window.APT = window.APT || {};
 APT.rooms = {
   bedroom: {
     name: 'Bedroom', bounds: { x0: -10.0, x1: -6.4, z0: 8.4, z1: 12.0 }, floor: 'hardwood2', wall: 'plaster', wallColor: 0xe9dcc3,
-    stand: { x: -4.9, z: 10.2 }, inside: { x: -7.1, z: 10.2 }, yawIn: Math.PI / 2,
+    stand: { x: -4.9, z: 9.7 }, inside: { x: -7.1, z: 9.7 }, yawIn: Math.PI / 2,
     props: [
       { kind: 'bed', x: -8.95, z: 9.9, ry: Math.PI / 2, s: 1.0, obj: 'bed' },
       { kind: 'nightstand', x: -9.65, z: 8.85, ry: Math.PI / 2, s: 1.0, obj: 'bed' },
@@ -26,7 +26,7 @@ APT.rooms = {
 
 APT.rooms.washroom = {
   name: 'Washroom', bounds: { x0: 6.4, x1: 10.0, z0: 8.4, z1: 12.0 }, floor: 'tile', wall: 'tile', wallColor: 0xe6efec,
-  stand: { x: 4.9, z: 10.2 }, inside: { x: 7.1, z: 10.2 }, yawIn: -Math.PI / 2,
+  stand: { x: 4.9, z: 9.7 }, inside: { x: 7.1, z: 9.7 }, yawIn: -Math.PI / 2,
   props: [
     { kind: 'basin', x: 8.6, z: 8.8, ry: 0, s: 1.0, obj: 'sink' },
     { f: 'ph/ornate_mirror_01/ornate_mirror_01.gltf', x: 8.6, z: 8.45, y: 1.25, ry: 0, s: 0.9, obj: 'sink' },

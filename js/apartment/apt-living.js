@@ -9,27 +9,14 @@ window.APT = window.APT || {};
   var A = window.APT;
   var OX = -7.2, OZ = 8.9, RD = 4.2, GAIN = 1.9;
 
-  A.rooms = A.rooms || {};
-  A.rooms.living = {
-    name: 'Living room', bounds: { x0: -11.4, x1: -7.2, z0: 3.5, z1: 8.9 }, baked: true,
-    stand: { x: -4.9, z: 6.1 }, inside: { x: -7.7, z: 6.0 }, yawIn: Math.PI / 2, props: [],
-    objs: {
-      sofa: { name: 'Guest seating', custom: { name: 'Guest seating', blurb: 'Guest manners and sneeze and yawn cards.', file: 'duas.json', filter: 'Guest seating' }, d: 2.6 },
-      mat: { name: 'Prayer corner', zone: 'prayer', d: 2.0 },
-      table: { name: 'Tea table', zone: 'dining', d: 2.2 },
-      window: { name: 'Window', custom: { name: 'Window', blurb: 'Weather and the view.', file: 'duas.json', filter: 'Window and weather' }, d: 2.4 },
-      fire: { name: 'Fireplace', d: 2.0 },
-      panel: { name: 'Calligraphy', d: 2.8 }
-    },
-    build: function (ctx) { return buildLiving(ctx); }
-  };
+  A.living = { build: function (ctx) { return buildLiving(ctx); } };
 
   // Blender (x, y, z up) to room-local glTF
   function L(x, y, z) { return [x, z, -y]; }
 
   function buildLiving(ctx) {
-    var P = ctx.P, roomG = ctx.roomG, ui = ctx.ui, camera = ctx.camera, W = new P.Group(), dead = false;
-    W.position.set(OX, 0, OZ); W.rotation.y = Math.PI / 2; roomG.add(W);
+    var P = ctx.P, roomG = ctx.parent || ctx.roomG, ui = ctx.ui, camera = ctx.camera, W = new P.Group(), dead = false;
+    W.position.set(ctx.ox != null ? ctx.ox : OX, 0, OZ); W.rotation.y = Math.PI / 2; roomG.add(W);
     var low = false; try { low = localStorage.getItem('aptq') === 'low'; } catch (e) { }
     var snd = true; try { snd = localStorage.getItem('aptsnd') !== 'off'; } catch (e) { }
     var live = new P.Group(); W.add(live);
@@ -45,6 +32,7 @@ window.APT = window.APT || {};
         o.material = new P.MeshBasicMaterial({ map: t || null, color: t ? 0xffffff : (m.color ? m.color.getHex() : 0x808080), side: P.DoubleSide, toneMapped: false });
         o.material.color.setRGB(GAIN * 1.06, GAIN * 0.98, GAIN * 0.86);
       });
+      (ctx.hide || []).forEach(function (n) { var o = s.getObjectByName(n); if (o) o.visible = false; });
       W.add(s); ctx.kick();
     }).catch(function (e) { console.warn('living glb ' + (e && (e.message || e))); });
 
@@ -54,11 +42,23 @@ window.APT = window.APT || {};
       m.visible = false; m.position.set(p[0], p[1], p[2]); g.add(m);
     }
     hit('sofa', [2.0, 3.65, 0.5], [2.5, 1.1, 1.0]);
-    hit('mat', [3.3, 2.0, 0.08], [1.0, 1.5, 0.2]);
-    hit('table', [2.0, 2.25, 0.35], [1.0, 1.0, 0.7]);
+    hit('sofa', [2.0, 2.25, 0.35], [1.0, 1.0, 0.7]);
     hit('window', [4.1, 4.1, 1.5], [1.2, 0.3, 2.1]);
     hit('fire', [0.22, 2.3, 0.6], [0.5, 1.4, 0.9]);
+    hit('tv', [0.07, 2.3, 1.75], [0.15, 1.2, 0.7]);
     hit('panel', [2.0, 4.12, 1.95], [1.7, 0.12, 1.1]);
+
+    // ---- flat screen TV above the fireplace (live Makkah and Madinah, muted; opens from the tap sheet) ----
+    (function () {
+      var c = document.createElement('canvas'); c.width = 256; c.height = 144; var x = c.getContext('2d');
+      var g = x.createLinearGradient(0, 0, 256, 144); g.addColorStop(0, '#0b0f16'); g.addColorStop(0.45, '#05070b'); g.addColorStop(1, '#0a0e14'); x.fillStyle = g; x.fillRect(0, 0, 256, 144);
+      var s2 = x.createLinearGradient(0, 144, 200, 0); s2.addColorStop(0.35, 'rgba(180,200,230,0)'); s2.addColorStop(0.5, 'rgba(180,200,230,.10)'); s2.addColorStop(0.62, 'rgba(180,200,230,0)'); x.fillStyle = s2; x.fillRect(0, 0, 256, 144);
+      var tt = new P.CanvasTexture(c); tt.encoding = P.sRGBEncoding;
+      var bz = L(0.04, 2.3, 1.75), body = new P.Mesh(new P.BoxGeometry(0.035, 0.67, 1.17), new P.MeshBasicMaterial({ color: 0x0b0c0e, toneMapped: false }));
+      body.position.set(bz[0], bz[1], bz[2]); live.add(body);
+      var scr = new P.Mesh(new P.PlaneGeometry(1.13, 0.636), new P.MeshBasicMaterial({ map: tt, toneMapped: false }));
+      scr.rotation.y = Math.PI / 2; scr.position.set(bz[0] + 0.0185, bz[1], bz[2]); live.add(scr);
+    })();
 
     // ---- shared sprite ----
     function sprite(stops) {

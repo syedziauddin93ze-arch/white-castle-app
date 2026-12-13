@@ -104,16 +104,43 @@ function buildBlock(it) {
   obj.apply = function (cur) { var k = Math.max(.15, Math.min(1, cur)); blk.scale.set(w * k, h, d); };
   return finish(obj, g, w, h + .05, d);
 }
+// Blender-modelled meat packs (tex/models/meat.glb): vertex-coloured so no textures to load; swapped in when the file arrives
+var MEATG = { tried: 0, list: [], src: null };
+function meatKind(it) {
+  var n = (it.id + ' ' + it.name).toLowerCase();
+  if (/ground|mince|keema/.test(n) || it.id === 'beef') return 'mince';
+  if (/chicken|tray|thigh|wing/.test(n)) return 'chicken';
+  if (/goat|lamb|mutton|chop/.test(n)) return 'chunks';
+  if (/tender|fillet/.test(n)) return 'tenderloin';
+  return 'steak';
+}
+function meatUpgrade(o) {
+  if (!MEATG.src || o.up) return; var src = MEATG.src[meatKind(o.it)]; if (!src) return; o.up = 1;
+  var m = src.clone(); m.material = MEATG.mat; o.base.visible = false; o.fill.visible = false; if (o.fr) o.fr.visible = false;
+  o.g.add(m); o.mesh = m; o.apply(o.cur == null ? 1 : o.cur);
+}
+function meatLoad() {
+  if (MEATG.tried || !window.WCModels || /[?&]nobake\b/.test(location.search)) return; MEATG.tried = 1;
+  WCModels.init().then(function (ok) {
+    if (!ok || !THREE.GLTFLoader) return;
+    new THREE.GLTFLoader().load('tex/models/meat.glb', function (g) {
+      MEATG.src = {}; MEATG.mat = new THREE.MeshPhongMaterial({ vertexColors: true, color: 0x7E7E7E, specular: 0x2a2a2a, shininess: 40 });
+      g.scene.traverse(function (o) { if (o.isMesh) MEATG.src[o.name.replace(/\.\d+$/, '')] = o; });
+      MEATG.list.forEach(meatUpgrade); if (typeof dirty !== 'undefined') dirty = true;
+    }, undefined, function () { });
+  });
+}
 function buildMeat(it) {
   var frozen = it.id === 'frozenbeef', g = new THREE.Group(), obj = { it: it, g: g }, w = .2, d = .14;
-  g.add(box(w, .026, d, bodyMat(0xF2EFE8), 0, .013, 0));
+  var base = box(w, .026, d, bodyMat(0xF2EFE8), 0, .013, 0); g.add(base);
   var bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(.5, 0, 0);
   var meat = new THREE.Mesh(bg, bodyMat(it.color)); meat.position.set(-w / 2 + .012, .026 + .018, 0); g.add(meat);
   var fr = null;
   if (frozen) { fr = new THREE.Mesh(bg, new THREE.MeshPhongMaterial({ color: 0xEAF4FA, transparent: true, opacity: .55, depthWrite: false })); fr.position.copy(meat.position); fr.position.y += .004; g.add(fr); }
   var film = new THREE.Mesh(G.box, filmMat()); film.scale.set(w + .004, .06, d + .004); film.position.y = .026 + .03; g.add(film);
-  g.add(nameCard(it, .13, 0, .045, d / 2 + .018));
-  obj.apply = function (cur) { var k = Math.max(.12, Math.min(1, cur)); meat.scale.set((w - .024) * k, .036, d - .03); if (fr) { fr.scale.set((w - .024) * k + .004, .04, d - .026); } };
+  g.add(nameCard(it, .12, 0, .022, d / 2 + .03));
+  obj.base = base; obj.fill = meat; obj.fr = fr; MEATG.list.push(obj); meatLoad(); meatUpgrade(obj);
+  obj.apply = function (cur) { var k = Math.max(.12, Math.min(1, cur)); obj.cur = cur; if (obj.mesh) { obj.mesh.scale.set(1, .5 + .5 * k, 1); } meat.scale.set((w - .024) * k, .036, d - .03); if (fr) { fr.scale.set((w - .024) * k + .004, .04, d - .026); } };
   return finish(obj, g, w, .08, d);
 }
 function pillowGeo(w, h, dep) {

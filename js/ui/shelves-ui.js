@@ -119,6 +119,9 @@ function onScenePick(r) {
   if (r.id) {
     var s = shelfOfItem(byId(r.id) || {});
     if (zoomed && s && s.id !== zoomed) { shelfGo(s.id); return; }
+    // tapping an item brings the camera to it, then shows its details
+    if (!zoomed && s && inRoom()) { flyToItem(r.id); setTimeout(function () { if (zoomed === s.id) openSheet(r.id); }, 2400); return; }
+    if (zoomed && s && T.focusItem(r.id)) T.zoomZoom(1.6, true);
     openSheet(r.id); if (T.pull) T.pull(r.id); return;
   }
   if (r.drawer) {

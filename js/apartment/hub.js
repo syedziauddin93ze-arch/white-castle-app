@@ -7,7 +7,7 @@ window.APT = window.APT || {};
   var A = window.APT, P = THREE;
   var on = false, aptG = null, areaG = null, groups = {}, ui = null, raf = 0, need = false, zoomed = null, ray = null, ndc = null, leaving = false;
   A.hubKick = function () { need = true; kick(); };
-  var inRoom = null, roomG = null, rgroups = {}, fade = null, rlive = null;
+  var inRoom = null, roomG = null, rgroups = {}, fade = null, rlive = null, hlive = null, entering = false;
   var cam = { x: 0, y: 1.6, z: 0, yaw: 0, pitch: 0 }, tw = null, back = null, lastT = 0;
   var drag = null, vel = { y: 0, p: 0 }, START = { x: 0, y: 1.6, z: 9.0, yaw: 0, pitch: -0.03 };
   var KY = 0.0042, PMAX = 0.62;
@@ -61,9 +61,10 @@ window.APT = window.APT || {};
       cam.yaw += vel.y * dt; cam.pitch = Math.max(-PMAX, Math.min(PMAX, cam.pitch + vel.p * dt));
       var f = Math.exp(-dt * 3.4); vel.y *= f; vel.p *= f; need = true;
     }
-    if (rlive && !tw) { if (rlive.tick(dt, n / 1000)) need = true; else if (!need) { raf = requestAnimationFrame(loop); return; } }
+    var lv = inRoom ? rlive : hlive;
+    if (lv && !tw) { if (lv.tick(dt, n / 1000)) need = true; else if (!need) { raf = requestAnimationFrame(loop); return; } }
     if (need) { need = false; apply(); renderer.render(scene, camera); }
-    if (rlive || tw || drag || Math.abs(vel.y) > 0.01 || Math.abs(vel.p) > 0.01) raf = requestAnimationFrame(loop); else lastT = 0;
+    if (lv || tw || drag || Math.abs(vel.y) > 0.01 || Math.abs(vel.p) > 0.01) raf = requestAnimationFrame(loop); else lastT = 0;
   }
 
   // ---- input (on the shared canvas) ----
@@ -131,14 +132,14 @@ window.APT = window.APT || {};
     roomG = null; rgroups = {};
   }
   function enterRoom(id) {
-    var R = A.rooms[id]; if (!R || tw || inRoom) return;
+    var R = A.rooms[id]; if (!R || tw || inRoom || entering) return; entering = true;
     A.sheet.close(); zoomed = null; back = null;
     var st = { x: R.stand.x, y: 1.6, z: R.stand.z + DZ }, door = { x: R.bounds.x0 < 0 ? R.bounds.x1 : R.bounds.x0, y: 1.5, z: R.stand.z + DZ };
     var a = lookTo(st, door); st.yaw = a.yaw; st.pitch = -0.02;
     fly(st, 800, function () {
       fadeTo(1, function () {
         roomG = new P.Group(); hallG.add(roomG); rgroups = {};
-        inRoom = id;
+        entering = false; inRoom = id; if (aptG) aptG.visible = false;
         if (R.build) rlive = R.build({ P: P, roomG: roomG, rgroups: rgroups, ui: ui, camera: camera, kick: function () { need = true; kick(); }, group: function (gid, parent) { if (!rgroups[gid]) { var g = new P.Group(); g.userData.aptObj = gid; rgroups[gid] = g; (parent || roomG).add(g); } return rgroups[gid]; } });
         else roomG.add(A.buildRoomShell(P, R, 3.0));
         (R.props || []).forEach(function (it) {
@@ -159,7 +160,7 @@ window.APT = window.APT || {};
     fadeTo(1, function () {
       var sx = R.stand.x, face = R.bounds.x0 < 0 ? -Math.PI / 2 : Math.PI / 2;
       cam.x = sx; cam.y = 1.6; cam.z = R.stand.z + DZ; cam.yaw = face; cam.pitch = -0.02; vel.y = vel.p = 0;
-      disposeRoom(); inRoom = null; need = true; kick();
+      disposeRoom(); inRoom = null; if (aptG) aptG.visible = true; need = true; kick();
       var h = ui.querySelector('.apt-hint'); if (h) { h.textContent = 'Drag to look around. Tap an object.'; h.style.opacity = 1; }
       wait(60, function () { fade.style.opacity = 0; });
     });
@@ -204,6 +205,10 @@ window.APT = window.APT || {};
   }
   function build() {
     aptG = new P.Group(); hallG.add(aptG); groups = {};
+    if (A.hall && A.hall.on && A.hall.build) {   // the baked hallway + drawing room (living area open at the west end)
+      try { hlive = A.hall.build({ P: P, parent: aptG, ui: ui, camera: camera, kick: function () { need = true; kick(); }, group: function (gid, parent) { var g = new P.Group(); g.userData.aptObj = gid; (parent || aptG).add(g); if (!groups[gid]) groups[gid] = g; return g; } }); } catch (e) { console.warn('hall build ' + (e && e.message)); hlive = null; }
+      if (hlive) return;
+    }
     function gr(id) { if (!groups[id]) { var g = new P.Group(); if (id !== 'decor') g.userData.aptObj = id; groups[id] = g; aptG.add(g); } return groups[id]; }
     if (A.buildAreas) { areaG = A.buildAreas(P, M); hallG.add(areaG); }
     (A.props || []).forEach(function (it) {
@@ -213,6 +218,7 @@ window.APT = window.APT || {};
     });
   }
   function dispose() {
+    if (hlive) { try { hlive.dispose(); } catch (e) { } hlive = null; }
     var keep = []; Object.keys(M).forEach(function (k) { keep.push(M[k]); });
     [aptG, areaG].forEach(function (g) {
       if (!g) return; if (g.parent) g.parent.remove(g);
@@ -237,7 +243,7 @@ window.APT = window.APT || {};
     return true;
   }
   function exit(then) {
-    if (!on || leaving) return; leaving = true; if (inRoom) { disposeRoom(); inRoom = null; var h0 = ui.querySelector('.apt-hint'); if (h0) h0.textContent = 'Drag to look around. Tap an object.'; fade.style.opacity = 0; } A.sheet.close(); zoomed = null; back = null;
+    if (!on || leaving) return; leaving = true; entering = false; if (inRoom) { disposeRoom(); inRoom = null; if (aptG) aptG.visible = true; var h0 = ui.querySelector('.apt-hint'); if (h0) h0.textContent = 'Drag to look around. Tap an object.'; fade.style.opacity = 0; } A.sheet.close(); zoomed = null; back = null;
     var m = homeMetrics(); fly({ x: 0, y: 1.55, z: 2.22 + DZ + m.d, yaw: 0, pitch: 0 }, 900, function () {
       on = false; document.body.classList.remove('apt-on'); ui.hidden = true; document.documentElement.style.overflow = '';
       dispose(); camera.rotation.order = 'XYZ'; camera.rotation.set(0, 0, 0); T.homeStart(); window.scrollTo(0, 0); leaving = false;

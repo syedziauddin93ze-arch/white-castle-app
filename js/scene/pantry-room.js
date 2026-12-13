@@ -42,8 +42,9 @@ function buildDoorway(wm) {
   haloM = new P.MeshBasicMaterial({ map: radialTex([[0, 'rgba(255,214,130,.9)'], [.4, 'rgba(255,196,100,.35)'], [1, 'rgba(255,180,80,0)']], 128), blending: P.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 });
   var ha = new P.Mesh(G.plane, haloM); ha.scale.set(3.2, 4.0, 1); ha.position.set(0, 1.45, 2.235); hallG.add(ha);
 }
+var hallOld = [];
 function buildHall() {
-  var P = THREE, len = LEND - 2, cz = 2 + len / 2;
+  var P = THREE, len = LEND - 2, cz = 2 + len / 2, n0 = hallG.children.length, s0 = scene.children.length;
   function pl(w, h, mat, x, y, z, ry, rx, t) { return wplane(w, h, mat, x, y, z, ry, rx, t || 1, null, scene); }
   pl(HALLW * 2, LEND - RH, M.floor, 0, 0, (RH + LEND) / 2, 0, -Math.PI / 2, 1);   // starts where the room floor ends: two coplanar floors fought (flicker in front of the sack arches)
   pl(HALLW * 2, LEND - RH, M.ceil, 0, HHT, (RH + LEND) / 2, 0, Math.PI / 2, 2);
@@ -60,6 +61,7 @@ function buildHall() {
   [[-1, 5.2], [1, 5.2], [-1, 7.6], [1, 7.6]].forEach(function (a) {
     var sc = makeLantern(.38, false, true); sc.g.position.set(a[0] * (HALLW - .3), 2.6, a[1]); hallG.add(sc.g);
   });
+  hallOld = hallG.children.slice(n0).concat(scene.children.slice(s0));
 }
 
 var glowTex;

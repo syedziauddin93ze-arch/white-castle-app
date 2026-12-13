@@ -44,7 +44,6 @@ APT.props = [
   { kind: 'bookshelf', x: 3.4, z: 2.5, ry: 0, s: 1.0, obj: 'books' },
   { kind: 'bench', x: 1.6, z: 10.6, ry: Math.PI, s: 1.0, obj: 'door' },
   // ---- DOORS (procedural) ----
-  { kind: 'door', x: -6.35, z: 6.1, ry: Math.PI / 2, w: 1.0, h: 2.2, label: 'Living room', obj: 'living' },
   { kind: 'door', x: -6.35, z: 10.2, ry: Math.PI / 2, w: 1.0, h: 2.2, label: 'Bedroom', obj: 'bedroom' },
   { kind: 'door', x: 6.35, z: 10.2, ry: -Math.PI / 2, w: 1.0, h: 2.2, label: 'Washroom', obj: 'washroom' },
   { kind: 'door', x: -3.6, z: 10.75, ry: Math.PI, w: 1.0, h: 2.2, label: 'Garage', obj: 'garage' },
@@ -69,7 +68,8 @@ APT.objs = {
   dining: { name: 'Dining', zone: 'dining', custom: null, d: 2.6, h: 0.8 },
   kitchen: { name: 'Kitchen', zone: 'kitchen', custom: null, d: 2.8, h: 1.2 },
   door: { name: 'Front door', zone: 'door', custom: null, d: 2.6, h: 1.2 },
-  living: { name: 'Living room', zone: null, custom: null, d: 2.4, h: 1.2 },
+  fire: { name: 'Fireplace', zone: null, custom: null, d: 2.0, h: 1.2 },
+  panel: { name: 'Calligraphy', zone: null, custom: null, d: 2.8, h: 1.7 },
   bedroom: { name: 'Bedroom', zone: 'bedroom', custom: null, d: 2.4, h: 1.2 },
   washroom: { name: 'Washroom', zone: 'washroom', custom: null, d: 2.4, h: 1.2 },
   garage: { name: 'Garage', zone: 'garage', custom: null, d: 2.6, h: 1.2 },
